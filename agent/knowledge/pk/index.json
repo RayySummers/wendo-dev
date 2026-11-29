@@ -1,0 +1,946 @@
+{
+  "market": "PK",
+  "market_name": "巴基斯坦",
+  "category": "small_appliances",
+  "category_name": "小家电",
+  "version": "2026-11-30-v0.1",
+  "scope": "只适用于巴基斯坦市场的小家电（厨房电器、清洁电器、环境电器、个护电器与风扇）。落在 PSQCA 强制清单内的品类须取得 PS 标志/CM 许可；风扇另须符合 NEECA 能效标签（S.R.O. 411(I)/2024）。本索引不复制法条正文，合规判定由 knowledge/legal/pk/rules.v0.1.json 负责。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PK-LANG-01",
+          "severity_hint": "medium",
+          "applies_to": "全部 SKU 的标题、卖点与规格区",
+          "rule": "巴基斯坦正式文案统一用英式拼写与 DD/MM/YYYY 日期格式，不要英美混用。",
+          "why": "巴基斯坦是英联邦成员，教育体系与官方文书以英式英语为标准；但美国媒体与科技品牌的影响让 color/colour 在同一页混排。本地读者会把混排当成没校对过的机翻稿。",
+          "fix": "拼写统一 colour / centre / organise / catalogue / travelled；日期写 06/03/2026 或 6 March 2026，不要写 March 6, 2026。",
+          "signals": [
+            "color",
+            "center",
+            "organize",
+            "catalog",
+            "personalized",
+            "mm/dd"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 3/7（英式拼写对照表）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-LANG-02",
+          "severity_hint": "medium",
+          "applies_to": "标题、品类导航与卖点",
+          "rule": "用巴基斯坦人日常说的英语词：mobile、petrol station、lift、flat、torch；不要直译中文品类名。",
+          "why": "巴基斯坦英语沿用英式词汇（mobile phone 而非 cell phone、petrol station 而非 gas station、lift 而非 elevator、torch 而非 flashlight、biscuit 而非 cookie）。直译词（Health Pot、Stew Cooker、Food Menu）既进不了本地搜索，也说不清用途。",
+          "fix": "品类用 Air Fryer、Rice Cooker、Electric Kettle、Pedestal Fan、Water Dispenser；养生壶写 Multifunction Glass Kettle，电炖锅写 Slow Cooker。",
+          "signals": [
+            "health pot",
+            "stew cooker",
+            "food menu",
+            "soy milk maker",
+            "electric medicine pot"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 3「词汇选择本地化要求」",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-LANG-03",
+          "severity_hint": "medium",
+          "applies_to": "全部文案与客服话术",
+          "rule": "「pants」在南亚指内裤，服装类描述要用 trousers；同理避免歧义词直接照搬美式用法。",
+          "why": "团队知识库明确记录：pants 在南亚可指内裤。小家电配件（如蒸笼布、围裙）与服饰赠品的英文描述若照搬美式，会产生尴尬误读。",
+          "fix": "服装类写 trousers；内衣写 underwear；配件描述用具体名词（steamer cloth、apron）而非泛称。",
+          "signals": [
+            "pants",
+            "pant",
+            "vest",
+            "rubber"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 3（pants 语义差异）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-LANG-04",
+          "severity_hint": "low",
+          "applies_to": "规格区与包装净含量",
+          "rule": "规格一律用公制与摄氏度；英制只能作公制之后的附加标注。",
+          "why": "本地规格区与包装通行公制（L、cm、W、kg、°C）；巴基斯坦历史上使用英制单位较多，页面若只给 oz / lbs 会让买家无法与我们自己的包装对照。",
+          "fix": "写 1.5 L、24 cm、1800 W、230V / 50Hz；确需并列英制时公制在前，例如 1.5 L (1.6 qt)。",
+          "signals": [
+            "oz",
+            "ounce",
+            "lbs",
+            "gallon",
+            "fahrenheit",
+            "°f"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PK-LANG-05",
+          "severity_hint": "low",
+          "applies_to": "FAQ、规格说明与客服话术",
+          "rule": "「kindly」在巴基斯坦英语里被过度使用，标准商务文案中要节制使用。",
+          "why": "团队知识库记录：kindly 在巴基斯坦英语中被广泛用作礼貌修饰词，但标准商务英语中应适度使用。一页出现五次 kindly 会让文案显得卑微而啰嗦。",
+          "fix": "把「Kindly revert back」改成「Please reply」；把「Kindly be informed」改成「Please note」。",
+          "signals": [
+            "kindly revert",
+            "kindly do the needful",
+            "kindly be informed"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 3（kindly 使用与 revert back 冗余）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "信任与合规资质",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PK-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "PSQCA 强制清单内的家电（电熨斗、微波炉、舒适风扇、自镇流 LED 灯）与电器附件（插头插座）",
+          "rule": "落在 PSQCA 强制清单内的产品，要能给出 CM 许可（PS 标志）编号并对应到在售型号；不能只写 certified。",
+          "why": "PSQCA Act 1996 s.14(1) 授权联邦政府公告禁止不符合巴基斯坦标准的商品销售；S.R.O. 46(KE)/2020 自 2020-12-31 起对附表商品生效；PSQCA 强制清单逐项列出电熨斗 PS:185、家用微波炉 PS:5254、舒适风扇 PS:1、自镇流 LED 灯 PS:5252、插头插座 PS IEC 60884-1。列入商品须取得 CM 许可并使用 PS 标志后方可销售/进口。",
+          "fix": "在规格区写「PS Mark / CM Licence No. XXXXX」并附标志照片；未取证就先删宣称、补证后再卖。清单外型号不要用「家电都要认证」一刀切。",
+          "signals": [
+            "ps mark",
+            "cm licence",
+            "cm license",
+            "certified",
+            "psqca",
+            "safety certified"
+          ],
+          "source": {
+            "type": "official",
+            "title": "PSQCA Act 1996 s.14 + S.R.O. 46(KE)/2020 + PSQCA 强制认证商品清单",
+            "url": "https://www.psqca.com.pk/confirmity-assessment-ca/list-of-compulsory-item-to-meet-pakistan-standards/"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PK-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "包装、详情页与 A+ 图中的标志使用",
+          "rule": "PSQCA 的标志（PS Mark / 符合性标志 / 安全标志）只能用在取得许可或证书的商品上；名称近似写法同样不允许。",
+          "why": "PSQCA Act 1996 s.10 禁止未取得该法下的许可或证书而在商品、工艺、商标或外观设计上使用 PSQCA 的标志；s.11 进一步禁止未经事先许可使用与该局名称近似的名称，或在商品上使用含「Pakistan standard」字样或其缩写的标志。",
+          "fix": "标志与许可编号必须同屏出现，并写清覆盖的型号与标准号；不要自创「Pakistan Standard Certified」这类近似表述。",
+          "signals": [
+            "pakistan standard",
+            "psqca certified",
+            "pakistan standards mark",
+            "quality mark"
+          ],
+          "source": {
+            "type": "official",
+            "title": "PSQCA Act 1996 s.10 / s.11：标志与名称使用限制",
+            "url": "https://pakistancode.gov.pk/pdffiles/administratorbf3c739041f23d1715243047f9bab24c.pdf"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PK-TRUST-03",
+          "severity_hint": "medium",
+          "applies_to": "风扇类（吊扇、台扇、落地扇、排气扇）",
+          "rule": "风扇必须展示巴基斯坦能源标签（含星级与注册信息），并符合 MEPS；不能只写 energy saving。",
+          "why": "S.R.O. 411(I)/2024（《Pakistan Energy Labels for Fans Regulations, 2023》）reg.3(1) 禁止销售不符合最低能效标准（MEPS）的风扇，reg.3(2) 要求加贴巴基斯坦能源标签；reg.2(1)(xvii) 把 seller 定义为「直接或通过线上流程在巴基斯坦境内销售」，是少见的明确覆盖线上卖家的准入条款。",
+          "fix": "风扇页给能源标签图片、星级与注册号；不能出示时写「energy label pending」，不要写「5-star energy saving」这类无编号的宣称。",
+          "signals": [
+            "energy label",
+            "energy saving",
+            "5 star",
+            "star rating",
+            "meps",
+            "inverter fan"
+          ],
+          "source": {
+            "type": "official",
+            "title": "NEECA：S.R.O. 411(I)/2024（Pakistan Energy Labels for Fans Regulations, 2023）reg.3、reg.4(7)",
+            "url": "https://neeca.pk/neecagov/regulations/SRO411(I)-2024.pdf"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PK-TRUST-04",
+          "severity_hint": "high",
+          "applies_to": "含 Wi-Fi / 蓝牙 / 蜂窝模块的家电与 3C",
+          "rule": "带无线模块的产品需 PTA 型号核准；本版未取得官方原文，只能写「页面未展示，需向商家核实」，不得推断未认证。",
+          "why": "巴基斯坦无线终端的型号核准依据 PT(Re-Org) Act 1996 s.29 与 PTA 型号核准规例，但 pta.gov.pk 在取证环境 TLS 握手失败、Wayback 亦不可用，未取得可引用的官方全文。按来源纪律，本版不建规则、不写结论，只登记为结构性缺口——这也是 3C 品类在 v0.1 不具备开放条件的唯一原因。",
+          "fix": "页面写清无线制式与频段，并向商家索取 PTA 核准编号；没有编号时写「approval pending」，不要写「PTA approved」。",
+          "signals": [
+            "pta approved",
+            "pta certified",
+            "type approval",
+            "wi-fi",
+            "bluetooth"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "knowledge/legal/pk/README.md 关键发现 5（PTA 官方文本未取得）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "待核"
+        },
+        {
+          "id": "PK-TRUST-05",
+          "severity_hint": "medium",
+          "applies_to": "页脚、About 页与保修页",
+          "rule": "页脚要能查到巴基斯坦本地地址、可用的电话与 WhatsApp 联系方式；纯线上、无实体存在的品牌信任度低。",
+          "why": "团队知识库把「提供巴基斯坦本地地址、电话号码和 WhatsApp 联系方式」列为信任信号，并指出纯线上无实体存在的品牌信任度较低；COD 与渐进式信任是本地成交路径的核心。",
+          "fix": "页脚给本地办公室或仓库地址、+92 电话与 WhatsApp Business 链接；跨境卖家写本地进口商/经销商。",
+          "signals": [
+            "about us",
+            "local office",
+            "registered address",
+            "whatsapp business"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 6（信任信号偏好）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "价格与促销表达",
+      "source_sections": [
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PK-PRICE-01",
+          "severity_hint": "high",
+          "applies_to": "划线价、折扣标签与「Save Rs. XX」",
+          "rule": "划线「原价」必须能对应真实成交历史；「原价」是否真实取决于该价格是否曾在合理期间实际成交。",
+          "why": "《Islamabad Consumers Protection Act, 1995》s.2(f)(viii) 把「就商品当时的通常售价误导公众」列为不公平交易行为；旁遮普《Consumer Protection Act, 2005》s.22(2) 要求以特定价格广告供货的须在合理期间、以合理数量按该价格实际可供货。先抬价再打折或用建议零售价充当原价，两条都可能命中。",
+          "fix": "保留该 SKU 过去 30/60 天的实际成交价与促销排期；达不到时改写成「MRP Rs. X，现价 Rs. Y」并注明 MRP 性质，或只留现价。",
+          "signals": [
+            "original price",
+            "mrp",
+            "save rs",
+            "% off",
+            "was rs",
+            "discount"
+          ],
+          "source": {
+            "type": "official",
+            "title": "ICPA 1995 s.2(f)(viii) / PCPA 2005 s.22(2)：价格与诱饵广告",
+            "url": "https://pakistancode.gov.pk/pdffiles/administratorbc4daf1cd281f7808ceb417c316f18ea.pdf"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PK-PRICE-02",
+          "severity_hint": "medium",
+          "applies_to": "全部价格与促销文案",
+          "rule": "价格用卢比标示，货币写法统一为 PKR 1,299 或 Rs. 1,299；不要只留一个数字或混用 $。",
+          "why": "巴基斯坦页面常用 Rs. / PKR / 裸数字混排，跨境卖家照抄后本地买家无法判断币种；美元标价还会引入汇率与结汇的不确定性，与 COD 为主的成交路径不匹配。",
+          "fix": "统一 Rs. 1,299 或 PKR 1,299；分期写清每月金额与总价；不要用 $。",
+          "signals": [
+            "usd",
+            "us$",
+            "$",
+            "exchange rate",
+            "price in dollars"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PK-PRICE-03",
+          "severity_hint": "high",
+          "applies_to": "促销 banner、限时折扣与「特价」",
+          "rule": "以特价招揽就必须能在合理期间、以合理数量按该价格供货；否则构成诱饵广告。",
+          "why": "旁遮普 PCPA 2005 s.22(2) 与伊斯兰堡 ICPA 1995 s.2(f)(xii) 都直接禁止「以特价招揽但并不打算按该价格供货」。巴基斯坦的促销常见「limited stock」制造紧迫感，一旦实际无货即命中。",
+          "fix": "促销前确认库存与履约能力，写清数量上限与替代方案；不要用「only 1 left」这类无法核实的稀缺表述。",
+          "signals": [
+            "bait",
+            "limited stock",
+            "only 1 left",
+            "while stocks last",
+            "special price"
+          ],
+          "source": {
+            "type": "official",
+            "title": "PCPA 2005 s.22(2) / ICPA 1995 s.2(f)(xii)：诱饵广告",
+            "url": "http://punjablaws.gov.pk/laws/477.html"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PK-PRICE-04",
+          "severity_hint": "medium",
+          "applies_to": "首屏、商品卡与结算页",
+          "rule": "首屏给到手价：现价 + 运费 + COD 手续费，不要让买家到结算页才算总价。",
+          "why": "巴基斯坦电商以 COD 为主，运费与 COD 手续费是购物车放弃的高频原因；把费用留到最后一步，「Rs. 12,999 的空气炸锅」会变成 Rs. 14,000 才到手。",
+          "fix": "商品卡写「Rs. 12,999 · Free delivery over Rs. 15,000 · COD available」，结算页按小计 / 运费 / 折扣 / 应付总额分项。",
+          "signals": [
+            "shipping charges",
+            "delivery charges",
+            "cod fee",
+            "handling fee",
+            "total at checkout"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PK-PRICE-05",
+          "severity_hint": "medium",
+          "applies_to": "促销抽奖与赠品活动",
+          "rule": "促销活动的规则、期间与参与方式要写全；本版未取得巴基斯坦促销事前许可的官方条文，只作披露要求提示。",
+          "why": "巴基斯坦联邦层没有统一的促销许可制度，省消费者法覆盖的是「不得误导」这一层。因此可要求的是披露完整（期间、资格、奖品、发放方式），不能凭本库判断是否需要事前许可。",
+          "fix": "写清 start / end date、参与资格、奖品与发放方式、争议处理；未核到许可要求时不要写「government approved promotion」。",
+          "signals": [
+            "lucky draw",
+            "raffle",
+            "giveaway",
+            "contest",
+            "prize"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付与结算习惯",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PK-PAY-01",
+          "severity_hint": "high",
+          "applies_to": "结算页与商品页支付区",
+          "rule": "必须提供货到付款（COD）；只放信用卡会直接排除绝大多数客群。",
+          "why": "巴基斯坦仅约 21% 的成年人报告接受过数字支付，银行卡普及率有限，COD 仍是电商主要支付方式。只列 Visa/Mastercard 等于把「能不能买」变成「有没有卡」。",
+          "fix": "支付区把 Cash on Delivery 放在第一位，并列 JazzCash、Easypaisa 与银行卡；COD 覆盖地区与手续费单独说明。",
+          "signals": [
+            "cash on delivery",
+            "cod",
+            "pay on delivery",
+            "collect on delivery"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 1（支付方式与 COD 主导）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-PAY-02",
+          "severity_hint": "high",
+          "applies_to": "结算页与支付说明",
+          "rule": "要列出 JazzCash 与 Easypaisa 两个移动钱包；只给银行卡与 PayPal 不符合本地支付习惯。",
+          "why": "JazzCash（Mobilink Microbank）与 Easypaisa（Telenor Microfinance Bank）是巴基斯坦两大主导移动钱包，覆盖没有银行账户但有手机的客群；PayPal 在巴基斯坦不受支持，列出来反而暴露对本地市场的不了解。",
+          "fix": "支付区并列 JazzCash、Easypaisa、Visa/Mastercard 与 COD；不要列 PayPal 或 Stripe 作为可选支付。",
+          "signals": [
+            "jazzcash",
+            "easypaisa",
+            "paypal",
+            "stripe",
+            "mobile wallet"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 1/7（JazzCash、Easypaisa 为主导）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "中高客单价小家电",
+          "rule": "分期要写清期数、手续费与参与银行；不能只放一个「installments available」。",
+          "why": "巴基斯坦的分期主要走银行卡分期（bank instalment plans）与少量 BNPL；不写期数与手续费，买家无法判断每月负担，也无法确认自己的卡是否在名单内。",
+          "fix": "写「0% instalment for 6/12 months on HBL, Meezan, UBL credit cards; minimum Rs. 20,000」，并给计算示例。",
+          "signals": [
+            "installment",
+            "instalment",
+            "0% interest",
+            "monthly payment",
+            "bank plan"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PK-PAY-04",
+          "severity_hint": "medium",
+          "applies_to": "结算页与信任条",
+          "rule": "支付安全说明要具体（3-D Secure / 支付服务商），不要写「100% secure」；COD 订单要说明验货流程。",
+          "why": "「100% secure」既不可核也无法自证；COD 订单的真正争议点在「能不能开箱验货」，写清验货流程比安全口号更能降低退货率。",
+          "fix": "写「Card payments use 3-D Secure」；COD 写「Open-box check allowed before payment on orders above Rs. 20,000」。",
+          "signals": [
+            "100% secure",
+            "fully secured",
+            "secure payment",
+            "open box",
+            "inspect before payment"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送与退换",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "PK-LOG-01",
+          "severity_hint": "high",
+          "applies_to": "全部配送说明与促销 banner",
+          "rule": "写清卡拉奇、拉合尔、伊斯兰堡与非都市区的时效差异，以及是否覆盖农村地区。",
+          "why": "巴基斯坦仅约 34.7% 人口居住在城市，城乡二元市场显著；同一句「3–5 天送达」在卡拉奇与农村地区意味着完全不同的成本。笼统写 nationwide 会让非都市买家下单后才发现不配送。",
+          "fix": "分区写时效：Karachi / Lahore / Islamabad 2–4 个工作日，其他城市 4–7 个，偏远地区 7–12 个；不覆盖地区直接列出。",
+          "signals": [
+            "nationwide",
+            "free shipping nationwide",
+            "2-3 days",
+            "same day delivery",
+            "rural"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 1（城乡二元市场）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-LOG-02",
+          "severity_hint": "medium",
+          "applies_to": "配送方式与承运商说明",
+          "rule": "写明承运商与运单查询入口，让买家能预期「谁送货、怎么查」。",
+          "why": "巴基斯坦本地配送由 TCS、Leopards Courier、M&P（Mulphi）、Pakistan Post 等主导；不写承运商，非都市买家无法判断可达性，也无法自行追踪 COD 订单。",
+          "fix": "写「Ships via TCS / Leopards」并给运单查询入口；COD 订单写明现金准备与身份核验要求。",
+          "signals": [
+            "tcs",
+            "leopards",
+            "mp courier",
+            "pakistan post",
+            "courier",
+            "tracking"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 1/6（物流与 COD）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-LOG-03",
+          "severity_hint": "medium",
+          "applies_to": "免运门槛与促销文案",
+          "rule": "「Free delivery」必须写清门槛与适用区域；跨省无条件免运在巴基斯坦不可信。",
+          "why": "巴基斯坦的跨省履约成本高，且主要城市与农村的最后一公里差异大。无条件 free delivery 的表述一旦在结算页落空，就是价格披露不一致。",
+          "fix": "写「Free delivery on orders over Rs. 15,000 within Karachi, Lahore and Islamabad」，其余地区给实际运费。",
+          "signals": [
+            "free delivery",
+            "free shipping",
+            "delivery promo",
+            "shipping promo"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PK-LOG-04",
+          "severity_hint": "low",
+          "applies_to": "配送时效与活动排期",
+          "rule": "斋月与开斋节期间要预告时效变化，不要承诺固定到达日。",
+          "why": "斋月期间工作时间缩短、开斋节前后物流集中爆发，是巴基斯坦全年最明显的履约波动；写死到达日会持续产生投诉。",
+          "fix": "写「Orders placed during Ramadan and Eid may be delayed by 2–4 days」，并在公告条说明当期截单时间。",
+          "signals": [
+            "guaranteed delivery",
+            "arrives by",
+            "eid delivery",
+            "ramadan"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 2/5（斋月节奏）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-LOG-05",
+          "severity_hint": "high",
+          "applies_to": "退换货政策页与商品页",
+          "rule": "退换与退款政策要在购买点清楚披露；线上页面必须能看到，不能只写在包装里。",
+          "why": "旁遮普《Consumer Protection Act, 2005》s.20 要求卖家在交易完成前以购买点标识的方式清楚披露退换与退款政策。线上交易的「购买点」即商品页与结算页；把政策只写在包装内不满足该披露义务。",
+          "fix": "商品页与结算页各放一份退换政策摘要（窗口、商品状态、运费归属、退款方式），并链接完整条款。",
+          "signals": [
+            "return policy",
+            "refund",
+            "exchange",
+            "no return",
+            "no exchange"
+          ],
+          "source": {
+            "type": "official",
+            "title": "PCPA 2005 s.20：购买点披露退换与退款政策",
+            "url": "http://punjablaws.gov.pk/laws/477.html"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PK-SVC-01",
+          "severity_hint": "high",
+          "applies_to": "全部页面的联系入口",
+          "rule": "客服首选 WhatsApp，并给可一键发起的 wa.me 链接；只留邮箱或表单不符合本地习惯。",
+          "why": "WhatsApp 是巴基斯坦最重要的通信工具，团队知识库把「Chat with us on WhatsApp」列为响应率显著高于 email 的 CTA；WhatsApp Business 是首选客服渠道。",
+          "fix": "页脚与商品页给 wa.me 链接 + 电话 + 电邮，并写服务时间 PKT（UTC+5）。",
+          "signals": [
+            "whatsapp",
+            "wa.me",
+            "live chat",
+            "email us",
+            "contact us"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 6/7（WhatsApp 首选 CTA 渠道）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-SVC-02",
+          "severity_hint": "medium",
+          "applies_to": "页脚、联系页与保修页的电话号码",
+          "rule": "电话号码必须是完整可拨的巴基斯坦号码：手机 +92 3XX XXXXXXX，固话 +92 21 / 42 / 51 加 8 位。",
+          "why": "缺位号码等同模板占位符；巴基斯坦手机号为 10 位（3 开头），卡拉奇 21、拉合尔 42、伊斯兰堡 51 为常见区号，位数与 SG/AE 不同，照抄别国模板最容易出错。",
+          "fix": "写 +92 300 1234567（手机）或 +92 21 3456 7890（卡拉奇固话），并给 tel: 链接。",
+          "signals": [
+            "+92",
+            "tel:",
+            "call us",
+            "hotline",
+            "landline"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（巴基斯坦编号计划位数与区号）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PK-SVC-03",
+          "severity_hint": "medium",
+          "applies_to": "联系页与 FAQ",
+          "rule": "客服响应要给时效承诺，并说明周五主麻礼拜时段与周末不计。",
+          "why": "巴基斯坦的周末为周六周日，周五午后有主麻礼拜时段；不说明这些口径，买家会把正常等待当成失联。",
+          "fix": "写「We reply within 1 business day (Mon–Sat, 10:00–19:00 PKT); closed Friday 12:30–14:30」。",
+          "signals": [
+            "response time",
+            "business day",
+            "support hours",
+            "24/7",
+            "opening hours"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PK-SVC-04",
+          "severity_hint": "medium",
+          "applies_to": "订阅、注册与结算页",
+          "rule": "不要把「隐私政策」写成合规必需项；巴基斯坦没有生效的综合性数据保护法。",
+          "why": "巴基斯坦至今没有生效的综合性数据保护法（Personal Data Protection Bill 2023 未通过），现行只有 PECA 2016 的刑事条款与部门规则。团队法律库已确立负向结论：报告中不得出现「未提供隐私政策，违反数据保护法」这类表述。",
+          "fix": "把隐私说明作为信任与体验项呈现（收集什么、怎么用、如何退订），不要写成法定义务；营销短信要提供退订方式。",
+          "signals": [
+            "privacy policy",
+            "data protection law",
+            "gdpr",
+            "personal data"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "knowledge/legal/pk/README.md 关键发现 6（隐私：负向结论）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "name": "文化语境与节庆",
+      "source_sections": [
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "PK-CUL-01",
+          "severity_hint": "high",
+          "applies_to": "全部图片、视频与食谱内容",
+          "rule": "不得出现猪肉、酒精与犬类形象；斋月白天不推送饮食场景。",
+          "why": "96% 以上人口为穆斯林，猪肉及其制品绝对禁止，酒精不得用于商务礼品或招待，犬类在伊斯兰文化中被视为不洁动物。小家电的食谱示例与厨房场景最容易踩到这三条。",
+          "fix": "食谱与示例只用 halal 食材；斋月期间营销集中到日落后（iftar）与深夜；素材不出现狗。",
+          "signals": [
+            "pork",
+            "bacon",
+            "ham",
+            "wine",
+            "beer",
+            "alcohol",
+            "dog"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 5（伊斯兰教禁忌）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-CUL-02",
+          "severity_hint": "high",
+          "applies_to": "人物图、手持产品图与开箱视频",
+          "rule": "递接物品一律用右手或双手；不展示鞋底或脚底朝向镜头。",
+          "why": "左手被视为不洁，绝不能用左手递交名片、产品、合同、食物或金钱；将鞋底或脚底朝向他人被视为严重侮辱。开箱视频与人物图是高发场景。",
+          "fix": "素材中改用右手或双手递接；坐姿镜头避免鞋底朝向观众；产品摆拍不要让脚部入镜。",
+          "signals": [
+            "left hand",
+            "shoe",
+            "sole",
+            "feet"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 5（左手与鞋底禁忌）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-CUL-03",
+          "severity_hint": "high",
+          "applies_to": "品牌叙事、节庆素材与社媒",
+          "rule": "避免涉及克什米尔争议、印巴关系与宗教比较；地图不得出现争议边界。",
+          "why": "克什米尔争议与印巴关系是高度敏感的政治话题；对伊斯兰教作任何批评或比较、展示先知形象都是绝对禁区。配送范围地图是最容易出问题的地方。",
+          "fix": "配送地图只画服务城市点位，不画国界；节庆素材用开斋节、古尔邦节、斋月，不用排灯节等印度教节日做主力。",
+          "signals": [
+            "kashmir",
+            "india",
+            "diwali",
+            "hindu",
+            "prophet"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 5（政治与宗教敏感）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-CUL-04",
+          "severity_hint": "medium",
+          "applies_to": "食品接触类小家电（电饭锅、空气炸锅、搅拌机、电水壶）",
+          "rule": "halal 合规是日用品与食品接触场景的基础，但未经认证不得使用 halal 标志或写「halal certified」。",
+          "why": "团队知识库把「清真合规是基础」列为品牌形象要求，并指出食品、化妆品与日用品必须明确展示清真合规性；但 halal 标志本身受认证机构管理，未取得认证而标注会同时触发虚假表示与宗教敏感。",
+          "fix": "食谱与材质说明写「halal-friendly materials / no pork or alcohol contact」；halal 标志只在有认证编号时使用，并写清认证机构。",
+          "signals": [
+            "halal",
+            "halal certified",
+            "muslim",
+            "food contact"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 5（清真合规与信任信号）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-CUL-05",
+          "severity_hint": "medium",
+          "applies_to": "品牌视觉与本地化素材",
+          "rule": "卡车艺术（truck art）、苏菲文化、板球与本地美食是有效母题；但引用要尊重文化背景，不做猎奇化处理。",
+          "why": "团队知识库指出卡车艺术是世界闻名的民间艺术形式，在品牌视觉中引用可增强本地共鸣，但需确保使用方式尊重文化背景；苏菲文化、板球与本地美食同属安全话题。",
+          "fix": "用卡车艺术元素做节庆视觉；品牌故事引用本地谚语与历史参照；避免把「南亚风情」当作泛化标签。",
+          "signals": [
+            "truck art",
+            "sufi",
+            "cricket",
+            "desi",
+            "chaqdar"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 5/7（卡车艺术与安全话题）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "PK-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首屏 hero 区",
+          "rule": "首屏要回答「卖什么、为什么选你、下一步做什么」；「Welcome to our store」占首屏是转化损失。",
+          "why": "巴基斯坦消费者几乎完全通过移动设备访问互联网，首屏空间极其有限；只放品牌欢迎语会让买家在 3 秒内找不到品类与价格。",
+          "fix": "首屏给产品名 + 一句用途 + 价格 + 一个主 CTA（Order on WhatsApp / Buy now）；欢迎语移到 About。",
+          "signals": [
+            "welcome to",
+            "our store",
+            "home",
+            "more"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 6（移动优先与信息层级）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-CONT-02",
+          "severity_hint": "medium",
+          "applies_to": "文案语气与模板句",
+          "rule": "避免中式英语与机械模板句，改用自然的本地英语。",
+          "why": "团队知识库列出的一批高频中式英语（Welcome to call us / Please kindly reply ASAP / Quality is our life / Our price is very favourable）在巴基斯坦会读成不专业或过度推销；本地更常用 Get in touch / Looking forward to your response。",
+          "fix": "把「Welcome to call us for any question」改成「Get in touch」；「Quality is our life」改成「Quality you can trust」；「Hope for your early reply」改成「Looking forward to hearing from you」。",
+          "signals": [
+            "please kindly",
+            "welcome to call",
+            "hope for your early reply",
+            "quality is our life",
+            "favourable price"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 4（Chinglish 对照表）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "价格区与规格区",
+          "rule": "价格、运费与 COD 选项要在首屏可见；隐藏费用是购物车放弃的主要原因。",
+          "why": "团队知识库把「价格透明度前置」列为信息层级要求，并指出隐藏费用是购物车放弃的主要原因。在 COD 为主的巴基斯坦，运费与手续费的不确定比商品价格本身更影响决策。",
+          "fix": "首屏放现价、运费门槛与 COD 说明；规格用 3–5 条要点，详情控制在两屏内。",
+          "signals": [
+            "hidden charges",
+            "extra charges",
+            "additional charges",
+            "long description"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 6（价格透明度前置）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-CONT-04",
+          "severity_hint": "high",
+          "applies_to": "商品页与评价区",
+          "rule": "社会证明要可核对：真实评价、买家图、销量；「Bestsellers」「Trusted by thousands」本身不构成证据。",
+          "why": "巴基斯坦消费者在购买决策前高度依赖评论与用户生成内容，社群与家族网络（khandaan）的推荐权重极高；但编造的评分与无来源的销量会同时触发竞争法 s.10(2)(b) 的「缺乏合理依据」。",
+          "fix": "展示带图评价与真实销量；「Join thousands of happy customers」要有可核对的订单量或评价数支撑。",
+          "signals": [
+            "bestsellers",
+            "trusted by thousands",
+            "no.1",
+            "best selling"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 1/6（社会证明与口碑）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-CONT-05",
+          "severity_hint": "medium",
+          "applies_to": "CTA 与促销话术",
+          "rule": "CTA 落到本地成交路径：Order on WhatsApp / Cash on Delivery；避免「Hurry!」「Limited time only!」这类高压话术。",
+          "why": "团队知识库明确记录：过度急迫感在巴基斯坦市场效果有限，甚至可能引发对诈骗的警觉；COD 支付选项是必需 CTA。",
+          "fix": "主 CTA 用「Order on WhatsApp」「Cash on Delivery available」；次 CTA 用 Learn more；不用倒计时压迫。",
+          "signals": [
+            "hurry",
+            "limited time only",
+            "buy now!",
+            "last chance",
+            "click here"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 pakistan.md Section 5/6（CTA 与急迫感）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/pakistan.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PK-CONT-06",
+          "severity_hint": "medium",
+          "applies_to": "规格区与对比模块",
+          "rule": "规格要以表格或对比方式呈现，容量、功率、电压、尺寸、噪音要能一眼比较。",
+          "why": "巴基斯坦的购买决策高度价格敏感，参数对比是「值不值」的核心依据；长段落堆参数会推高阅读成本，也让买家无法横向比较型号。",
+          "fix": "用 4–6 行表格列 Capacity / Power / Voltage / Dimensions / Noise；同系列型号给对比列。",
+          "signals": [
+            "specification",
+            "specs",
+            "compare",
+            "capacity",
+            "power consumption"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    }
+  ]
+}

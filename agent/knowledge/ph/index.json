@@ -1,0 +1,951 @@
+{
+  "market": "PH",
+  "market_name": "菲律宾",
+  "category": "small_appliances",
+  "category_name": "小家电",
+  "version": "2026-11-30-v0.1",
+  "scope": "只适用于菲律宾市场的小家电（厨房电器、清洁电器、环境电器、个护电器）。电子产品中受 DTI-BPS 强制认证清单覆盖的品类（电风扇、电熨斗、电饭锅、微波炉等）须先取得 PS 许可证或 ICC 证书；带无线模块的产品还需 NTC 型号核准（本版未取证，见 trust 维度）。本索引不复制法条正文，合规判定由 knowledge/legal/ph/rules.v0.1.json 负责。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PH-LANG-01",
+          "severity_hint": "medium",
+          "applies_to": "全部 SKU 的标题、卖点与规格区",
+          "rule": "菲律宾正式文案统一用美式拼写与日期格式，不要英美混用。",
+          "why": "菲律宾英语以美式拼写与语法为基准（美国殖民时期建立的教育体系延续至今），但本地页面常因参考英联邦素材出现 colour / centre / organise 与美式写法并存的混排，读者会当成没校对过的机翻稿。",
+          "fix": "拼写统一 color / center / organize / catalog / personalize；日期写 07/18/2026 或 July 18, 2026，不要写 18/07/2026。",
+          "signals": [
+            "colour",
+            "centre",
+            "organise",
+            "catalogue",
+            "personalised",
+            "18/07"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 3/7（英美拼写对照表）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-LANG-02",
+          "severity_hint": "low",
+          "applies_to": "包装、说明书与商品页语言版本",
+          "rule": "英文单语页面在菲律宾已满足法定语言要求，不要为「合规」硬塞机翻菲语。",
+          "why": "RA 11967 s.23(c)(1) 只要求包装、印刷或书面信息以 Filipino and/or English 表述——「和/或」意味着纯英文即可。菲律宾语不是强制版本；机翻 Tagalog 反而会降低可信度。",
+          "fix": "英文写清楚即可；确需菲语时由母语者改写关键触点（客服话术、退换说明），不要整站机翻。",
+          "signals": [
+            "tagalog",
+            "filipino version",
+            "translated by",
+            "machine translation"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 11967 Internet Transactions Act of 2023 s.23(c)(1)：包装/书面信息以菲律宾语和/或英语表述",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-LANG-03",
+          "severity_hint": "medium",
+          "applies_to": "标题、品类导航与卖点",
+          "rule": "用菲律宾人日常说的英语词：aircon、comfort room、ballpen、load；不要直译中文品类名。",
+          "why": "菲律宾英语有一批稳定的本地词汇（aircon 而非 air conditioner、comfort room/CR 而非 restroom、ballpen 而非 ballpoint、load 而非 prepaid credit、baon 而非 packed lunch）。直译词（Health Pot、Stew Cooker、Food Menu）既不进本地搜索，也说不清用途。",
+          "fix": "品类用 Air Fryer、Rice Cooker、Electric Kettle、Stand Fan、Air Cooler；养生壶写 Multifunction Glass Kettle，电炖锅写 Slow Cooker。",
+          "signals": [
+            "health pot",
+            "stew cooker",
+            "food menu",
+            "soy milk maker",
+            "electric medicine pot"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 3「词汇选择本地化要求」",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-LANG-04",
+          "severity_hint": "high",
+          "applies_to": "全部文案、图片说明与客服话术",
+          "rule": "不得在产品文案里使用 salvage / salvaged，这个词在菲律宾英语里指「法外处决」。",
+          "why": "菲律宾英语中 salvage 的常用义是法外处决或私刑杀害，不是「打捞/回收」。用在「salvage value」「salvaged parts」「we salvage old units」这类句子里，本地读者读到的是完全不同的意思。",
+          "fix": "回收/翻新写 refurbished、trade-in、recycled parts；维修配件写 spare parts；不要用 salvage 的任何形式。",
+          "signals": [
+            "salvage",
+            "salvaged",
+            "salvage value"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 3/5（salvage 语义警告）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-LANG-05",
+          "severity_hint": "medium",
+          "applies_to": "规格区与包装净含量",
+          "rule": "净含量与规格一律用公制；英制只能作公制之后的附加标注。",
+          "why": "RA 7394 Art. 77 要求消费品标签载明净含量，且本库收录的条文明定以公制标示；公制也是本地电商规格区的通行写法。只给 oz / lbs / gallon 会让买家无法与我们自己的包装对照。",
+          "fix": "写 1.5 L、500 g、1800 W、220V / 60Hz；确需并列英制时公制在前，例如 1.5 L (1.6 qt)，字号不得大于公制数值。",
+          "signals": [
+            "oz",
+            "ounce",
+            "fl oz",
+            "lbs",
+            "gallon",
+            "quart"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 7394 Consumer Act Art. 77：标签须载明净含量（公制）",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "信任与合规资质",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PH-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "DTI-BPS 强制认证清单内的家电（电风扇、电熨斗、电饭锅、微波炉、冰箱、空调、洗衣机等）",
+          "rule": "落在 BPS 强制认证清单内的产品，必须能给出 PS 许可证号或 ICC 证书号，且能对应到在售型号；不能只写 certified。",
+          "why": "BPS 强制认证清单逐项列出电风扇、电熨斗、电饭锅、微波炉、冰箱、空调、洗衣机，以及插头、插座、延长线、断路器、LED 灯等；不论本地生产或进口，未取得 PS 许可证或 ICC 证书并加贴对应标志不得在菲律宾市场分销。",
+          "fix": "在规格区写「PS License No. XXXXX」或「ICC No. XXXXX」，并附标志照片；未取证就先删宣称、补证后再卖。清单外型号不要套用「小家电都要认证」的一刀切说法。",
+          "signals": [
+            "icc",
+            "ps license",
+            "certified",
+            "certification",
+            "dti accredited",
+            "safety certified"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DTI-BPS Mandatory Product Certification（PS / ICC 制度说明页）",
+            "url": "https://bps.dti.gov.ph/product-certification/product-certification-schemes"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "包装、详情页与 A+ 图中的标志使用",
+          "rule": "Philippine Product Standard Mark / PS 标志只能用在确实通过对应 PNS 认证的产品上。",
+          "why": "RA 7394 Art. 78 只允许经主管部门认证通过相应消费品标准的产品在标签上使用 Philippine Product Standard Mark；未获认证而标注该标志不成立，并会同时触发 Art. 50(a) 的虚假表示。",
+          "fix": "标志与证书号必须同屏出现，并写清覆盖的型号与标准号；代工厂证书不能直接套用到品牌方在售型号。",
+          "signals": [
+            "philippine product standard",
+            "pns mark",
+            "ps mark",
+            "standard mark"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 7394 Consumer Act Art. 78：PS 标志仅限经认证产品使用",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-TRUST-03",
+          "severity_hint": "medium",
+          "applies_to": "全部电器的规格区",
+          "rule": "规格区要写明 220V / 60Hz 与 A/B 型插头（部分地区 C 型）；写 110V 或只配欧规插头，买家会直接判断不能用。",
+          "why": "菲律宾民用电为 220V / 60Hz，插座以 A 型（两扁脚）与 B 型（两扁脚 + 圆地脚）为主，部分地区见 C 型。60Hz 与美国同为 60Hz 但电压翻倍，只标 110V 或只给欧规双圆脚都会造成「买回来不能用」。",
+          "fix": "写 220V / 60Hz、Type A / B plug；宽压产品写 100–240V 并注明随机附 A/B 型插头或转接头。",
+          "signals": [
+            "110v",
+            "120v",
+            "type g",
+            "type f",
+            "eu plug",
+            "2-pin round"
+          ],
+          "source": {
+            "type": "secondary",
+            "title": "Electrical Safety First：Philippines travel adaptor（电压/频率/插头型式）",
+            "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/travel-advice/philippines/"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-TRUST-04",
+          "severity_hint": "medium",
+          "applies_to": "含 Wi-Fi / 蓝牙 / 蜂窝模块的家电与 3C",
+          "rule": "带无线模块的产品需 NTC 型号核准；本版未取得官方原文，只能写「页面未展示，需向商家核实」，不得推断未认证。",
+          "why": "菲律宾无线/电信终端设备的型号核准由 NTC 主管，但 ntc.gov.ph 在取证环境全站返回 403，未取得可引用的官方全文。按来源纪律，本版不把 NTC 核准写成结论，只登记为结构性缺口。",
+          "fix": "页面写清无线制式与频段（2.4 GHz Wi-Fi、Bluetooth 5.x），并向商家索取 NTC 核准编号；没有编号时写「认证信息待补充」，不要写「已通过 NTC 认证」。",
+          "signals": [
+            "ntc",
+            "type approval",
+            "wi-fi",
+            "bluetooth",
+            "wireless module"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "knowledge/legal/ph/README.md 八、Open Questions #1（NTC 官方文本未取得）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "待核"
+        },
+        {
+          "id": "PH-TRUST-05",
+          "severity_hint": "medium",
+          "applies_to": "页脚、About 页与保修页",
+          "rule": "页脚要能查到菲律宾本地企业名称、实体地址与可用的联系电话/邮箱；只写「local team」不足以证明售后存在。",
+          "why": "RA 11967 s.23(f)(1) 要求网络零售商在首页公布企业名称与商号、实体店铺或营业地地址、以及含手机或座机号码与有效邮箱的联系方式。纯线上、无本地地址的品牌在菲律宾信任度明显偏低。",
+          "fix": "页脚给公司全称、注册地址（含楼层/单元）、+63 电话与客服邮箱；跨境卖家写本地授权经销商或进口商信息。",
+          "signals": [
+            "about us",
+            "local team",
+            "registered address",
+            "company address"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 11967 Internet Transactions Act of 2023 s.23(f)(1)：首页须公布企业名称、地址与联系方式",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "价格与促销表达",
+      "source_sections": [
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PH-PRICE-01",
+          "severity_hint": "high",
+          "applies_to": "全部商品页与结算页",
+          "rule": "零售商品必须公开标示价格，且结算不得高于标示价；「私信问价」在菲律宾本身就是价格披露缺口。",
+          "why": "RA 7394 Art. 81 要求零售消费品以价签、标签或标记公开标示每件商品价格，不得高于标示价格出售，也不得对买家差别定价。把价格藏进 DM 或「contact us for price」既不满足标价义务，也直接压低转化。",
+          "fix": "商品卡与详情页直接给 ₱ 价格；促销价与原价并列且都可见；结算页的总价不得高于商品页标示价（运费与 COD 手续费需提前分项列出）。",
+          "signals": [
+            "price on request",
+            "contact for price",
+            "inquire for price",
+            "dm for price",
+            "message us for price"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 7394 Consumer Act Art. 81：零售须公开标价且不得高于标价出售",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-PRICE-02",
+          "severity_hint": "medium",
+          "applies_to": "全部价格与促销文案",
+          "rule": "价格用比索与分标示，货币写法统一为 ₱1,299.00 或 PHP 1,299.00，不要只留一个数字。",
+          "why": "RA 7394 Art. 82 要求价签、标签或标记以 pesos and centavos 清晰标示单位商品价格。菲律宾页面常用 $ 或直接省略币种，跨境卖家照抄后本地买家无法判断是比索还是美元。",
+          "fix": "统一 ₱1,299.00（或 PHP 1,299.00），小数位保留两位；不要混用 ₱1299 / PHP1299 / $21.9。",
+          "signals": [
+            "usd",
+            "us dollar",
+            "us$",
+            "exchange rate",
+            "price in dollars"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 7394 Consumer Act Art. 82：以比索与分标价",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-PRICE-03",
+          "severity_hint": "high",
+          "applies_to": "划线价、折扣标签与「Save ₱XX」",
+          "rule": "划线「原价」必须能对上 90 天内的实际成交：该商品在广告日前 90 天内以该价售出过，或在该 90 天内至少 4 周处于该价；否则要披露该价格所属时段。",
+          "why": "RA 7394 Art. 111(a) 对比较价给了可量化的门槛（90 天 / 4 周），是全库最容易做成规则级判断的一条；Art. 50(h) 另外禁止表示存在实际并不存在的具体价格优势。先抬价再打折、或用厂商建议零售价充当「原价」，两条都会命中。",
+          "fix": "保留该 SKU 过去 90 天的实际成交价记录；达不到门槛时改写成「SRP ₱X，现价 ₱Y」并注明 SRP 的性质，或直接删掉划线价只留现价。",
+          "signals": [
+            "original price",
+            "regular price",
+            "srp",
+            "save ₱",
+            "% off",
+            "was ₱"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 7394 Consumer Act Art. 111(a)：比较价须对应 90 天内实际成交",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-PRICE-04",
+          "severity_hint": "medium",
+          "applies_to": "抽奖、赠品、限时折扣与全国性促销",
+          "rule": "面向大众的促销要写明起止时间、参赛截止时间与评选标准；由制造企业赞助的全国性销售活动须提前 30 个日历日取得许可。",
+          "why": "RA 7394 Art. 118 要求通过大众媒体、面向广泛消费者参与的促销标明活动期间（开始与结束）、参赛截止时间与适用评选标准或程序；Art. 116 要求制造企业赞助并推广的全国性销售活动在开始前至少 30 个日历日取得主管部门许可。",
+          "fix": "促销 banner 与活动页同时写 start / end date、promo mechanics 与评选方式；「while supplies last」「until further notice」不构成起止时间。全国性活动先确认许可状态。",
+          "signals": [
+            "promo",
+            "raffle",
+            "giveaway",
+            "contest",
+            "until supplies last"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 7394 Consumer Act Art. 118 / Art. 116：促销期间与事前许可",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-PRICE-05",
+          "severity_hint": "medium",
+          "applies_to": "首屏、商品卡与结算页",
+          "rule": "首屏给到手价：现价 + 运费门槛 + COD 是否加收手续费，不要让买家到结算页才算总价。",
+          "why": "菲律宾电商仍以价格敏感为主，运费与 COD 手续费是购物车放弃的高频原因；把费用留到最后一步，等于把「₱1,299 的空气炸锅」变成「₱1,499 才到手」，与标示价不一致时还会触及 Art. 81。",
+          "fix": "商品卡写「₱1,299.00 · Free shipping over ₱1,500 · COD available (+₱50)」，并在结算页按小计 / 运费 / 折扣 / 应付总额分项。",
+          "signals": [
+            "shipping fee",
+            "delivery fee",
+            "cod fee",
+            "handling fee",
+            "total at checkout"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付与结算习惯",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PH-PAY-01",
+          "severity_hint": "high",
+          "applies_to": "结算页与商品页支付区",
+          "rule": "应展示 GCash 与 Maya 两个电子钱包，以及 Visa/Mastercard；只放国际卡与 PayPal 会明显流失。",
+          "why": "2024 年菲律宾已有约 54% 的零售支付实现数字化，GCash 与 Maya 是两大主流电子钱包；本地买家把「有没有 GCash」当成能不能顺手付款的判据，只给信用卡会排除大量没有卡的客群。",
+          "fix": "支付区并列 GCash、Maya、Visa/Mastercard，并给对应图标；如接 ShopeePay 或 GrabPay 一并列出。",
+          "signals": [
+            "gcash",
+            "maya",
+            "shopeepay",
+            "grabpay",
+            "visa",
+            "mastercard",
+            "payment method"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1/6（数字支付与信任信号）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-PAY-02",
+          "severity_hint": "high",
+          "applies_to": "结算页与配送说明",
+          "rule": "货到付款（COD）要写清覆盖地区与是否加收手续费；在非都市区，COD 仍是主要成交方式。",
+          "why": "菲律宾数字支付增长集中在都市区，COD 在非都市地区仍是重要支付方式。页面只写「cash on delivery available」而不说覆盖范围与费用，非都市买家无法判断自己能不能用，都市买家也可能在收货时才发现加价。",
+          "fix": "写「COD available in Metro Manila and provincial Luzon/Visayas/Mindanao — ₱50 handling fee」这类明确表述；不覆盖的地区直接说明。",
+          "signals": [
+            "cash on delivery",
+            "cod",
+            "pay upon delivery",
+            "collect on delivery"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1「货到付款仍占一席」/ Section 6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "中高客单价小家电",
+          "rule": "分期/BNPL 要写清期数、最低消费与是否 0% 利息，不能只放一个平台图标。",
+          "why": "菲律宾中高客单价家电的分期需求集中在 BillEase、Atome 与平台侧 SPayLater 一类服务；只放图标回答不了「每月付多少、有没有利息、我符不符合资格」。",
+          "fix": "价格旁写「or 4 payments of ₱325 with BillEase」，并在 FAQ 写最低消费、可选期数、参与银行与卡种、逾期条款以平台当期页面为准。",
+          "signals": [
+            "billease",
+            "atome",
+            "spaylater",
+            "installment",
+            "instalment",
+            "0% interest",
+            "monthly payment"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1/6（数字支付与分期）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-PAY-04",
+          "severity_hint": "medium",
+          "applies_to": "结算页与信任条",
+          "rule": "支付安全说明要具体（3-D Secure、PCI DSS 服务商），不要写「100% secure」。",
+          "why": "「100% secure」既不可核也无法自证；写清 3-D Secure 验证与 PCI DSS 合规的支付服务商，才是买家能核对的信息。",
+          "fix": "写「Payments processed by <provider> (PCI DSS Level 1) with 3-D Secure」；不要承诺绝对安全。",
+          "signals": [
+            "100% secure",
+            "secure payment",
+            "payment security",
+            "fully secured"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送与退换",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "PH-LOG-01",
+          "severity_hint": "high",
+          "applies_to": "全部配送说明与促销 banner",
+          "rule": "写清 Metro Manila、吕宋、米沙鄢、棉兰老四个区域的时效差异，以及是否覆盖偏远岛屿。",
+          "why": "菲律宾是 7,000 多个岛屿组成的群岛国家，同一句「3–5 天送达」在大马尼拉与棉兰老偏远省份意味着完全不同的成本与时效；笼统写 nationwide 会让外岛买家在下单后才发现不配送或运费翻倍。",
+          "fix": "分区写时效：Metro Manila 1–3 个工作日、吕宋其他地区 3–5 个、米沙鄢/棉兰老 5–10 个；不覆盖的地区（如部分岛屿省份）直接列出。",
+          "signals": [
+            "nationwide",
+            "free shipping nationwide",
+            "3-5 days",
+            "same day delivery",
+            "island"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1（群岛与城乡差异）/ Section 6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-LOG-02",
+          "severity_hint": "medium",
+          "applies_to": "配送方式与取件说明",
+          "rule": "写明承运商与可用的自取/集货点，让买家能预期「谁送货、去哪里取」。",
+          "why": "菲律宾本地配送由 J&T Express、LBC、Ninja Van、2GO 等承运商主导，Shopee/Lazada 另有集货点与平台取件机制；不写承运商，买家无法判断偏远地区是否可达，也无法自行追踪。",
+          "fix": "写「Ships via J&T / LBC」并给运单查询入口；有线下门店或授权经销商的写清自提可用性与库存查询。",
+          "signals": [
+            "j&t",
+            "lbc",
+            "ninja van",
+            "2go",
+            "courier",
+            "pickup point"
+          ],
+          "source": {
+            "type": "secondary",
+            "title": "团队国家知识库 philippines.md Section 6（平台保障与配送）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-LOG-03",
+          "severity_hint": "medium",
+          "applies_to": "免运门槛与促销文案",
+          "rule": "「Free shipping」必须写清门槛与适用区域；群岛国家无条件免运不可信。",
+          "why": "免运费在菲律宾是按区域计价的：大马尼拉与吕宋的履约成本远低于米沙鄢与棉兰老。无条件 free shipping 的表述一旦在结算页落空，就是价格披露不一致。",
+          "fix": "写「Free shipping on orders over ₱1,500 within Metro Manila」，其余地区给实际运费或到付说明。",
+          "signals": [
+            "free delivery",
+            "free shipping",
+            "shipping promo",
+            "delivery promo"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-LOG-04",
+          "severity_hint": "low",
+          "applies_to": "配送时效说明与活动 banner",
+          "rule": "台风季（约 6–11 月）与圣诞季（9–12 月）的延误要提前预告，不要承诺固定到达日。",
+          "why": "菲律宾每年约有 20 个热带气旋影响，台风期间港口与省内陆运中断是常态；圣诞季（Ber months）又是全年最长消费旺季，承运商普遍爆仓。写死到达日在这些时段会持续产生投诉。",
+          "fix": "写「Orders placed during typhoon season may be delayed by 1–3 days」，并在公告条给出当期承运商状态。",
+          "signals": [
+            "guaranteed delivery",
+            "arrives by",
+            "next day delivery",
+            "rainy season"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-LOG-05",
+          "severity_hint": "high",
+          "applies_to": "退换货政策页与商品页",
+          "rule": "写清退换窗口、商品状态要求、退货运费归属与退款渠道，并说明这是商家政策；不要把平台保障当成自己的政策。",
+          "why": "菲律宾对网上下单没有通用的法定冷静期（RA 7394 的救济针对不符合合同或存在缺陷的商品），退货窗口通常是商家自愿提供的政策；Shopee Guarantee、Lazada Buyer Protection 是平台机制，不等于商家承诺。页面把两者混写，买家会在争议时找不到责任主体。",
+          "fix": "写「7-day returns on unused items in original packaging; return shipping is borne by the buyer unless the item is defective」，并单列缺陷商品的处理路径与本地寄修/换货入口。",
+          "signals": [
+            "return policy",
+            "refund",
+            "exchange",
+            "7-day return",
+            "no return no exchange"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 6（退货政策清晰度与平台保障）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PH-SVC-01",
+          "severity_hint": "high",
+          "applies_to": "全部页面的联系入口",
+          "rule": "客服渠道至少要有 Messenger（或 Viber）与电邮/表单两条，并写服务时段；只留一个邮箱不符合本地习惯。",
+          "why": "Messenger 与 Viber 是菲律宾消费者最常用的售前咨询渠道，Messenger 月活与 Facebook 同量级；只给 email 会把大量咨询挡在门外，只给 Messenger 又会让需要留痕的售后与 B2B 客户没法沟通。",
+          "fix": "页脚与商品页给 Messenger（m.me 链接）+ 电邮/表单，并写服务时间 PHT（UTC+8）。",
+          "signals": [
+            "messenger",
+            "viber",
+            "live chat",
+            "email us",
+            "contact us"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1/6（Messenger、Viber 为首选客服渠道）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-SVC-02",
+          "severity_hint": "medium",
+          "applies_to": "页脚、联系页与保修页的电话号码",
+          "rule": "电话号码必须是完整可拨的菲律宾号码：手机 +63 9XX XXX XXXX，大马尼拉固话 +63 2 XXXX XXXX。",
+          "why": "缺位号码（+63 123 4567）等同模板占位符，会直接削弱信任；菲律宾手机号为 10 位（9 开头），大马尼拉固话为 8 位（2 开头），区号写法与位数与 SG/AE 完全不同，照抄别国模板最容易出错。",
+          "fix": "写 +63 917 123 4567（手机）或 +63 2 8123 4567（固话），并给可点击的 tel: 链接。",
+          "signals": [
+            "+63",
+            "tel:",
+            "call us",
+            "hotline",
+            "landline"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（菲律宾编号计划位数与区号）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-SVC-03",
+          "severity_hint": "medium",
+          "applies_to": "联系页与 FAQ",
+          "rule": "客服响应要给时效承诺，并说明周末与法定假日不计。",
+          "why": "菲律宾的公共假日数量多（含圣周、亡人节、圣诞季连休），不说明「business day」口径，买家会把周末与长假的沉默当成没人管。",
+          "fix": "写「We reply within 1 business day (Mon–Fri, 9:00–18:00 PHT), excluding public holidays」。",
+          "signals": [
+            "response time",
+            "business day",
+            "support hours",
+            "24/7",
+            "opening hours"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-SVC-04",
+          "severity_hint": "high",
+          "applies_to": "订阅、注册与结算页的隐私告知",
+          "rule": "收集个人信息前须告知：收集什么、目的、处理范围与方法、接收方、控制者身份与联系方式、保存期限，以及查阅/更正/申诉的权利。",
+          "why": "RA 10173（Data Privacy Act 2012）s.16(b) 给出一份可逐项对照的告知清单（信息描述、处理目的、范围与方法、接收方或接收方类别、自动化访问方式、控制者身份与联系方式、存储期限、权利的存在）。隐私页只有一句「we value your privacy」不构成告知。",
+          "fix": "隐私页按 s.16(b) 的 8 项逐条写，并给 DPO 或隐私联系人邮箱；营销订阅与第三方广告 cookie 要与「履行合同所必需」的结账信息分开告知。",
+          "signals": [
+            "privacy policy",
+            "personal data",
+            "data privacy",
+            "cookie",
+            "dpo"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 10173 Data Privacy Act of 2012 s.16(b)：收集前的告知清单",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/50253"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "name": "文化语境与节庆",
+      "source_sections": [
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "PH-CUL-01",
+          "severity_hint": "high",
+          "applies_to": "全部图片、视频与节庆素材",
+          "rule": "避免对天主教、圣母、圣徒的轻视或幽默化处理；圣诞季（9–12 月）是全年最长旺季，要单独排期。",
+          "why": "约 86% 人口信仰天主教，宗教渗透到日常生活的程度高于多数东南亚市场；菲律宾的圣诞季从 9 月（Ber months）开始，是全岛最长的消费旺季，错过这段等于错过全年最大窗口。",
+          "fix": "节庆素材从 9 月起切换圣诞主题；宗教元素只作正面、尊重性使用，不做玩梗或反差幽默。",
+          "signals": [
+            "christmas",
+            "simbang gabi",
+            "holy week",
+            "religion",
+            "catholic"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 5（宗教敏感与节庆）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CUL-02",
+          "severity_hint": "high",
+          "applies_to": "对比文案、评价区与促销话术",
+          "rule": "不要写让人丢面子（hiya）或公开贬低买家的文案；比较性语言要指向产品，不指向人。",
+          "why": "hiya（羞耻/面子）是菲律宾社会的核心约束，公开批评、让人尴尬或丢面子被视为严重失礼。营销里「你还在用那种老掉牙的电饭锅？」这类写法会被读成对买家的贬低，而竞争对手对比也容易越界成 Art. 50 的虚假比较。",
+          "fix": "改写成「Upgrade to even cooking」这类正向表述；对比只写可核对的参数差异，不写「比 XX 品牌更聪明」这类无依据结论。",
+          "signals": [
+            "still using",
+            "old fashioned",
+            "cheap looking",
+            "you should have"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 2/5（hiya 与间接沟通）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CUL-03",
+          "severity_hint": "medium",
+          "applies_to": "品牌故事、About 页与首屏视觉",
+          "rule": "家庭、bayanihan（互助）与 pasalubong（伴手礼）是高效的叙事母题；素材要出现真实的多代同堂场景。",
+          "why": "家庭是菲律宾社会的核心，购买决策常涉及家庭协商；bayanihan（社区互助）与 pasalubong（归国/旅行带礼）是本地特有的高频消费场景，用它们组织叙事比「全球领导品牌」更有共鸣。",
+          "fix": "About 页写具体的创业与社区故事；素材用多代同堂、邻里互助场景；礼品场景直接对应 pasalubong。",
+          "signals": [
+            "family",
+            "bayanihan",
+            "pasalubong",
+            "community",
+            "ofw"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 2/4/5（家庭、bayanihan、pasalubong）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CUL-04",
+          "severity_hint": "high",
+          "applies_to": "食品接触类小家电（电饭锅、空气炸锅、破壁机、电水壶）",
+          "rule": "面向棉兰老穆斯林客群时避开猪肉与酒精内容；未经认证不得使用 halal 标志或写「halal certified」。",
+          "why": "棉兰老岛有显著的穆斯林人口（约 5–10%），在当地营销需尊重伊斯兰习俗；halal 标志在菲律宾由伊斯兰事务主管机构与认证机构管理，未取得认证而标注会同时触发虚假表示与宗教敏感问题。",
+          "fix": "食谱与示例避开猪肉、酒精；halal 相关宣称只在有认证编号时使用，并写清认证机构。",
+          "signals": [
+            "halal",
+            "muslim",
+            "pork",
+            "lard",
+            "alcohol"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 5（棉兰老穆斯林地区差异）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CUL-05",
+          "severity_hint": "medium",
+          "applies_to": "品牌叙事、社媒与 KOL 合作",
+          "rule": "避免涉及马科斯家族、杜特尔特政治遗产与殖民历史；这些话题高度两极化，卷入即失去一半客群。",
+          "why": "菲律宾政治高度人格化且两极分化，马科斯家族与杜特尔特的政治遗产是社交媒体上最容易引战的议题；西班牙与美国殖民历史同样是复杂话题。品牌在这些议题上「表态」没有收益，只有风险。",
+          "fix": "社媒内容避开政治人物、选举与历史评价；KOL 合作前核查其近期政治言论，避免被绑定。",
+          "signals": [
+            "political",
+            "election",
+            "marco",
+            "duterte",
+            "colonial"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 5（政治与殖民历史敏感）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "PH-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首屏 hero 区",
+          "rule": "首屏要回答「卖什么、为什么选你、下一步做什么」；「Welcome to our store」占首屏是转化损失。",
+          "why": "菲律宾消费者几乎完全通过手机访问互联网与电商平台，首屏空间极其有限；只放品牌欢迎语与轮播图，会让买家在 3 秒内找不到品类与价格。",
+          "fix": "首屏给产品名 + 一句用途 + 价格 + 一个主 CTA（Shop now / Message us）；欢迎语移到 About。",
+          "signals": [
+            "welcome to",
+            "our store",
+            "home",
+            "more"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 6（信息层级与扫描习惯）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CONT-02",
+          "severity_hint": "medium",
+          "applies_to": "文案语气与模板句",
+          "rule": "避免中式英语与机械模板句，改用自然的本地英语。",
+          "why": "团队国家知识库列出的一批高频中式英语（Welcome to call us / Please kindly reply ASAP / Quality is our life / Our price is very favourable）在菲律宾会读成不专业或过度推销，本地更常用 Get in touch / Reach out / Looking forward to hearing from you。",
+          "fix": "把「Welcome to call us for any question」改成「Get in touch」；「Quality is our life」改成「Quality you can count on」；「Please kindly reply ASAP」改成「Looking forward to hearing from you」。",
+          "signals": [
+            "please kindly",
+            "welcome to call",
+            "hope for your early reply",
+            "quality is our life",
+            "favourable price"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 4（Chinglish 对照表）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "移动端详情页与商品卡",
+          "rule": "按小屏设计信息层级：价格与优惠前置，参数用要点，长段落扫描率低。",
+          "why": "菲律宾移动连接数约为总人口的 122%，电商访问几乎全部来自手机；长段落与密集表格在手机上会被直接跳过，价格与折扣是否在首屏决定是否继续看。",
+          "fix": "首屏放价格、折扣与免运门槛；参数用 3–5 条要点或表格；详情描述控制在两屏内。",
+          "signals": [
+            "mobile",
+            "desktop",
+            "long description",
+            "read more"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1/6（移动优先与价格前置）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CONT-04",
+          "severity_hint": "high",
+          "applies_to": "商品页与评价区",
+          "rule": "社会证明要可核对：真实评价、买家图、销量或平台评分；「Bestsellers」标签本身不构成证据。",
+          "why": "菲律宾消费者购买前高度依赖同伴评价与 KOL 推荐，46% 的社媒用户关注网红；但编造评分或把「Bestsellers」当证据，会同时触发 Art. 50 的虚假表示。",
+          "fix": "展示带图评价、平台评分与销量；KOL 内容标注合作性质；不要写没有来源的「No.1」。",
+          "signals": [
+            "bestsellers",
+            "no.1",
+            "number one",
+            "best selling",
+            "trusted by thousands"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1/6（社交证明与 KOL 背书）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CONT-05",
+          "severity_hint": "medium",
+          "applies_to": "CTA 与促销话术",
+          "rule": "CTA 要落到本地实际成交路径：Shopee/Lazada 店铺、Messenger 下单；避免「Buy now!」「Limited time only!」这类硬推。",
+          "why": "菲律宾消费者习惯在 Facebook、Instagram 与 TikTok 上直接购物，Shopee、Lazada、TikTok Shop 是核心成交平台；温和引导（Explore more / See what's new）比高压话术更有效，过度紧迫感反而触发对诈骗的警觉。",
+          "fix": "主 CTA 用「Shop on Shopee」「Message us on Messenger」「Order on Lazada」；次 CTA 用 Learn more；避免倒计时压迫。",
+          "signals": [
+            "buy now!",
+            "limited time only",
+            "hurry",
+            "last chance",
+            "click here"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 6（CTA 本地习惯）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CONT-06",
+          "severity_hint": "medium",
+          "applies_to": "规格区与对比模块",
+          "rule": "规格要以表格或对比方式呈现，容量、功率、电压、尺寸、噪音要能一眼比较。",
+          "why": "小家电的购买决策集中在容量、功率与耗电；菲律宾电价在东南亚偏高，能效与功率是实际决策变量。长段落堆参数会推高阅读成本，也让买家无法横向比较型号。",
+          "fix": "用 4–6 行表格列 Capacity / Power / Voltage / Dimensions / Noise；同系列型号给对比列。",
+          "signals": [
+            "specification",
+            "specs",
+            "compare",
+            "capacity",
+            "power consumption",
+            "dimensions"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    }
+  ]
+}

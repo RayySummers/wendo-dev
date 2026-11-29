@@ -1,0 +1,991 @@
+{
+  "market": "PH",
+  "market_name": "菲律宾",
+  "category": "consumer_electronics",
+  "category_name": "3C 数码",
+  "version": "2026-11-30-v0.1",
+  "scope": "只适用于菲律宾市场的 3C 数码（手机、平板、耳机、智能手表、充电与线材、路由与音箱）。插头/插座/延长线/断路器类落在 DTI-BPS 强制清单内须有 PS/ICC；无线设备的 NTC 型号核准在 v0.1 未取得官方原文，只作「待补充」提示，不据此判断准入。本索引不复制法条正文，合规判定由 knowledge/legal/ph/rules.v0.1.json 负责。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PH-CE-LANG-01",
+          "severity_hint": "medium",
+          "applies_to": "全部 3C SKU 的标题、卖点与规格区",
+          "rule": "统一美式拼写与 MM/DD/YYYY 日期格式，不要英美混用。",
+          "why": "菲律宾英语以美式拼写为基准，3C 类目又大量参考美国站素材；同一页出现 colour 与 color，会被读成直接搬运的机翻页面。",
+          "fix": "统一 color / center / organize / catalog；日期写 07/18/2026，不要 18/07/2026。",
+          "signals": [
+            "colour",
+            "centre",
+            "organise",
+            "catalogue",
+            "18/07"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 3（美式拼写与日期）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CE-LANG-02",
+          "severity_hint": "medium",
+          "applies_to": "型号命名与地区版本",
+          "rule": "写清菲律宾版型号（PH set / local warranty set）与频段支持，不要只给美国或欧洲型号号。",
+          "why": "菲律宾的无线频段分配、保修适用地区与插头型式都与美版/欧版不同；只给一个全球型号，买家无法判断能不能本地保修、5G 频段是否可用。",
+          "fix": "规格区给 Model（PH）、支持的 LTE/5G 频段、盒内清单与保修适用地区；水货/平行进口要单独标注。",
+          "signals": [
+            "model code",
+            "region code",
+            "us version",
+            "global version",
+            "part number"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-LANG-03",
+          "severity_hint": "low",
+          "applies_to": "规格区与包装信息",
+          "rule": "规格用公制与摄氏度；英制只能作附加标注。",
+          "why": "本地规格区与包装通行公制（cm、g、W、mAh、°C）；3C 的屏幕尺寸习惯用 inch，但应与 cm 并列而非只给 inch。",
+          "fix": "写 6.1-inch (15.5 cm) display、5000 mAh、25 W；重量用 g，温度用 °C。",
+          "signals": [
+            "oz",
+            "lbs",
+            "°f",
+            "fahrenheit",
+            "gallon"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-LANG-04",
+          "severity_hint": "medium",
+          "applies_to": "标题与品类导航",
+          "rule": "不要直译中文 3C 品类词或营销词（hand machine、digital product、machine king），用本地通行的 phone / tablet / earbuds / power bank。",
+          "why": "直译词既不进本地搜索，也说不清是什么产品；菲律宾 3C 搜索词高度英语化且沿用美式说法（cellphone / mobile phone、power bank、earbuds、charger）。",
+          "fix": "用 Cellphone、Tablet、Earbuds、Power Bank、Charger、Smartwatch；不要用 Hand Machine、Digital Product 这类直译。",
+          "signals": [
+            "hand machine",
+            "digital product",
+            "machine king",
+            "electronic product",
+            "mobile telephone"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 3/4（词汇与直译问题）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CE-LANG-05",
+          "severity_hint": "high",
+          "applies_to": "全部文案与图片说明",
+          "rule": "不得使用 salvage / salvaged；这个词在菲律宾英语里指法外处决。",
+          "why": "3C 的翻新机、回收计划、旧机折抵文案最容易出现 salvage（salvage value、salvaged unit），而该词在菲律宾英语中的常用义是法外处决或私刑杀害。",
+          "fix": "翻新写 refurbished / pre-owned；折抵写 trade-in；回收写 recycle / buy-back。",
+          "signals": [
+            "salvage",
+            "salvaged",
+            "salvage value"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 3/5（salvage 语义警告）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "name": "产品规格与兼容性",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PH-CE-SPEC-01",
+          "severity_hint": "high",
+          "applies_to": "含无线模块的 3C（手机、耳机、手表、路由、音箱）",
+          "rule": "无线产品要写清支持的频段与 NTC 型号核准状态；本版未取得 NTC 官方原文，只能写「待补充」，不得写「已通过 NTC 认证」。",
+          "why": "菲律宾无线/电信终端设备的型号核准由 NTC 主管，但 ntc.gov.ph 在取证环境全站返回 403，未取得可引用的官方全文。按来源纪律，本版不把 NTC 核准写成结论，只登记为结构性缺口。",
+          "fix": "写清 2.4/5 GHz Wi-Fi、Bluetooth 版本、LTE/5G 频段；核准编号向商家索取后再展示。",
+          "signals": [
+            "ntc",
+            "type approval",
+            "5g",
+            "lte",
+            "bands",
+            "global bands"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "knowledge/legal/ph/README.md 八、Open Questions #1（NTC 官方文本未取得）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "待核"
+        },
+        {
+          "id": "PH-CE-SPEC-02",
+          "severity_hint": "high",
+          "applies_to": "充电器、适配器、延长线与插头类",
+          "rule": "充电类产品写 220V / 60Hz 与 A/B 型插头；若在 BPS 强制清单内（插头、插座、延长线、断路器），须给 PS/ICC 编号。",
+          "why": "BPS 强制认证清单明确包含插头、插座、延长线与断路器；菲律宾民用电为 220V / 60Hz、插座以 A/B 型为主，写 110V 或只配欧规插头会直接导致退货。",
+          "fix": "写 Input 100–240V ~ 50/60 Hz、Output 5V/3A、Type A/B plug；插头/延长线类给 PS License 或 ICC 编号。",
+          "signals": [
+            "110v",
+            "120v",
+            "type g",
+            "type f",
+            "eu plug",
+            "adapter",
+            "charger"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DTI-BPS Mandatory Product Certification（PS / ICC 制度说明页）",
+            "url": "https://bps.dti.gov.ph/product-certification/product-certification-schemes"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-CE-SPEC-03",
+          "severity_hint": "high",
+          "applies_to": "全部 3C 商品页",
+          "rule": "型号、地区版本、盒内清单与保修适用地区必须成套出现，不能只给一个产品名。",
+          "why": "3C 是强型号驱动的品类，同系列不同型号在频段、充电协议与保修政策上差异明显；缺盒内清单会直接产生「少了充电头」的纠纷。",
+          "fix": "规格区给 Model、Region（PH）、What's in the box、Warranty region 四项；盒内清单按实物逐项列。",
+          "signals": [
+            "what's in the box",
+            "in the box",
+            "box contents",
+            "package includes",
+            "warranty region"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-SPEC-04",
+          "severity_hint": "medium",
+          "applies_to": "配件、兼容性与代际说明",
+          "rule": "兼容性要写清 OS 版本、充电协议与配件代际，不要写「compatible with all devices」。",
+          "why": "「compatible with all devices」既不可核也容易触发虚假表示；菲律宾 3C 用户换机周期长，配件代际（USB-C PD 版本、Lightning 与 USB-C 混用）是实际退货原因。",
+          "fix": "写「Supports USB-C PD 3.0 (up to 25 W); requires Android 12+ / iOS 16+」这类可核对表述，并列出不兼容的旧代际。",
+          "signals": [
+            "compatible with all",
+            "universal",
+            "works with any",
+            "usb-c",
+            "requires"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-SPEC-05",
+          "severity_hint": "medium",
+          "applies_to": "电池与续航相关表述",
+          "rule": "电池容量用 mAh/Wh、充电功率用 W、防护等级用 IP 代码；不要用「all-day battery」「fast charge」代替可核对数字。",
+          "why": "绝对化的续航与充电表述属 RA 7394 Art. 115 的特别声称，需要可核实的测试依据；给出 mAh/Wh、W 与测试工况才是能自证的写法。",
+          "fix": "写 5000 mAh (19.25 Wh)、25 W fast charge、IP68；续航写「up to X hours under Y conditions」。",
+          "signals": [
+            "battery",
+            "mah",
+            "wh",
+            "charging",
+            "watt",
+            "ip68",
+            "ip67",
+            "fast charge",
+            "all-day"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 7394 Consumer Act Art. 115：特别声称须能被证实",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "name": "保修与售后服务",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PH-CE-WAR-01",
+          "severity_hint": "high",
+          "applies_to": "保修页与商品页",
+          "rule": "保修要写清期限、覆盖部件、是否国际保修、索赔流程与维修网点；只写「1-year warranty」不算完成。",
+          "why": "3C 的保修争议集中在「哪些部件不保」「水货能不能保」「去哪里修」；只给年限等于把三个问题都留给客服。",
+          "fix": "写「12 months, parts and labour, excludes accidental damage; service at <address>; claim requires serial number and proof of purchase」。",
+          "signals": [
+            "warranty period",
+            "limited warranty",
+            "coverage",
+            "claim",
+            "serial number"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-WAR-02",
+          "severity_hint": "high",
+          "applies_to": "保修页、About 页与经销商列表",
+          "rule": "要区分官方保修、授权经销商保修与平行进口（水货），并给序列号查询与授权服务商入口。",
+          "why": "菲律宾 3C 市场水货比例高，官方保修与店铺保修混写会让买家在送修时才发现不适用；给序列号查询入口是最低成本的信任工具。",
+          "fix": "写明「Authorised units carry <brand> Philippines warranty; units bought from parallel importers are covered by the seller only」，并给 IMEI/序列号查询页。",
+          "signals": [
+            "authorised reseller",
+            "authorized reseller",
+            "parallel import",
+            "grey market",
+            "warranty check"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-WAR-03",
+          "severity_hint": "medium",
+          "applies_to": "维修/换机与延保服务",
+          "rule": "维修、换机与延保要写清响应时效、覆盖范围与自付额，不要只放一个服务名。",
+          "why": "3C 的售后体验由周转时间决定；只写「official repair service」而不写天数与自付额，买家无法判断值不值得买延保。",
+          "fix": "写「Repairs within 5 business days; loaner unit available; accidental damage excess ₱2,500」，并给维修网点地址。",
+          "signals": [
+            "extended warranty",
+            "repair",
+            "replacement",
+            "turnaround",
+            "excess",
+            "accidental damage"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-WAR-04",
+          "severity_hint": "high",
+          "applies_to": "保修条款与退换政策页",
+          "rule": "不要用「no refund」「no warranty」这类绝对免责话术覆盖法定救济；写清商业保修与法定权利的边界。",
+          "why": "RA 7394 下的缺陷商品救济（修理、更换、退款）不能被商家条款排除；写「no refund / no exchange」既误导消费者，也属于 Art. 50(i) 禁止的虚假权利表示。",
+          "fix": "写「This warranty is in addition to your rights under RA 7394 (the Consumer Act)」，并单列缺陷商品的换货/退款路径。",
+          "signals": [
+            "no refund",
+            "no warranty",
+            "no returns",
+            "sold as is",
+            "statutory rights"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 7394 Consumer Act Art. 50(i)：不得虚假表示权利救济的存在或排除",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付、分期与 trade-in",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PH-CE-PAY-01",
+          "severity_hint": "high",
+          "applies_to": "结算页与商品页支付区",
+          "rule": "结算区应展示 GCash、Maya 与 Visa/Mastercard；3C 高客单价下缺电子钱包的流失比小家电更大。",
+          "why": "菲律宾约 54% 的零售支付已数字化，GCash 与 Maya 覆盖绝大多数成年人口；3C 客单价高，缺钱包选项会把没有信用卡的年轻客群直接排除。",
+          "fix": "支付区并列 GCash、Maya、Visa/Mastercard；高单价机型另给分期通道。",
+          "signals": [
+            "gcash",
+            "maya",
+            "visa",
+            "mastercard",
+            "payment method"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1/6（数字支付）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CE-PAY-02",
+          "severity_hint": "medium",
+          "applies_to": "商品页价格区与结算页",
+          "rule": "价格须含运费口径清晰，COD 是否加收手续费要提前写明。",
+          "why": "3C 配件常以低价引流、再把运费加成主要成本；把费用留到结算页会同时触发价格披露不一致与购物车放弃。",
+          "fix": "商品卡写「₱12,999.00 · Free shipping over ₱1,500 · COD +₱50」，结算页分项列出。",
+          "signals": [
+            "shipping fee",
+            "delivery fee",
+            "cod fee",
+            "handling fee"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-PAY-03",
+          "severity_hint": "high",
+          "applies_to": "中高客单价 3C",
+          "rule": "0% 分期要写清最低消费、可选期数、参与银行与卡种；不要只写「0% interest」或只放银行图标。",
+          "why": "3C 的分期是成交主路径，只写 0% 而不写资格条件，买家会默认自己不符合；隐含手续费还会构成价格披露问题。",
+          "fix": "写「0% interest for 6/12/24 months on BPI, BDO, Metrobank credit cards; minimum ₱5,000」，并给计算示例。",
+          "signals": [
+            "0% interest",
+            "installment",
+            "instalment",
+            "participating banks",
+            "epp",
+            "24 months"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1/6（分期与支付）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CE-PAY-04",
+          "severity_hint": "medium",
+          "applies_to": "Trade-in 与以旧换新",
+          "rule": "Trade-in 要写清合作方、估价与最终价差异、可抵扣范围、数据清除与资格条件；不要把最高估价写成保证价。",
+          "why": "3C 折抵的争议集中在「估价与实际不符」与「旧机数据没清」；写「up to ₱X」而不写条件，会被读成承诺价。",
+          "fix": "写「Up to ₱8,000 depending on model and condition; final quote after inspection; data wiped on acceptance」，并说明合作方。",
+          "signals": [
+            "trade in",
+            "trade-in",
+            "buyback",
+            "recycle",
+            "estimated value"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送、退换与渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "PH-CE-LOG-01",
+          "severity_hint": "high",
+          "applies_to": "全部配送说明",
+          "rule": "「Free delivery」必须写清门槛、适用区域与时效；高单价 3C 建议给签收与保价选项。",
+          "why": "3C 高单价商品的丢件与损坏争议成本高；菲律宾群岛配送跨区时效差异大，不写区域与保价，买家无法评估风险。",
+          "fix": "写「Free delivery over ₱1,500 within Metro Manila; insured shipping available for orders above ₱10,000」。",
+          "signals": [
+            "free shipping",
+            "free delivery",
+            "insured",
+            "signature",
+            "courier"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1/6（配送与信任）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CE-LOG-02",
+          "severity_hint": "medium",
+          "applies_to": "取件与自提说明",
+          "rule": "应提供自取点或集货点选项，并说明取件期限与逾期处理。",
+          "why": "菲律宾的上班族与学生客群常用商场自提或平台集货点；只给送货上门会漏掉这部分需求，并增加二次派送成本。",
+          "fix": "写自提点地址、营业时间、保留天数（常见 7 天）与逾期退回规则。",
+          "signals": [
+            "pickup point",
+            "self-collect",
+            "collection point",
+            "store pickup",
+            "locker"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-LOG-03",
+          "severity_hint": "high",
+          "applies_to": "退换政策页与商品页",
+          "rule": "退货要写清窗口、未拆封/已激活条件、退货运费与退款方式；已激活设备的条件必须单独写。",
+          "why": "3C 的激活状态直接决定能否二次销售，也是退货争议的核心；不区分「未拆封」与「已激活」，商家与买家会各自按有利解释执行。",
+          "fix": "写「7-day returns for unopened units; activated devices accepted only for manufacturer defects; return shipping borne by buyer unless defective」。",
+          "signals": [
+            "return",
+            "refund",
+            "exchange",
+            "unopened",
+            "activated",
+            "14 days"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 6（退货政策清晰度）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CE-LOG-04",
+          "severity_hint": "medium",
+          "applies_to": "有线下渠道的品牌页",
+          "rule": "有门店或授权经销商的要写清可用性、库存查询与自提流程；纯线上品牌写清发货仓与截单时间。",
+          "why": "菲律宾 3C 仍有相当比例在商场门店成交，线上页面的作用是导流到门店或确认库存；不写库存状态会让买家白跑一趟。",
+          "fix": "写门店列表（含商场名与楼层）、库存查询入口、自提所需证件；纯线上写发货仓与每日截单时间。",
+          "signals": [
+            "find a store",
+            "store locator",
+            "availability",
+            "stock",
+            "warehouse"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-LOG-05",
+          "severity_hint": "medium",
+          "applies_to": "订单与物流追踪",
+          "rule": "订单状态与配送进度要可查；至少提供订单查询入口与客服兜底，不要只写「we will contact you」。",
+          "why": "3C 买家在等待期会反复查看物流；只写「we will contact you」会让咨询集中到客服，也掩盖真实的承运商信息。",
+          "fix": "给订单查询页 + 承运商运单号 + 客服兜底入口；状态节点写成可读的中文/英文描述。",
+          "signals": [
+            "order status",
+            "track order",
+            "dispatch",
+            "delivery status",
+            "tracking number"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "认证、隐私与本地信任",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PH-CE-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "充电器、适配器、插头、延长线与受管制家电类 3C",
+          "rule": "认证要按产品类型写对：充电/插头类核对 BPS 强制清单的 PS/ICC，无线类核对 NTC 核准；不能用「safety certified」一句覆盖全部。",
+          "why": "BPS 强制认证清单逐项列出插头、插座、延长线、断路器与 LED 灯；无线设备的核准机关是 NTC。把两类混成一句「certified」，既不可核也容易构成 Art. 50(a) 的虚假表示。",
+          "fix": "按品类分别写「PS License No. XXXXX」「ICC No. XXXXX」或「NTC approval pending」；标志照片与型号同屏。",
+          "signals": [
+            "safety certified",
+            "certified",
+            "compliance",
+            "certification label"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DTI-BPS Mandatory Product Certification（PS / ICC 制度说明页）",
+            "url": "https://bps.dti.gov.ph/product-certification/product-certification-schemes"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-CE-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "隐私政策、注册与结算页",
+          "rule": "要有 RA 10173 口径的隐私告知：收集哪些资料、用途、处理范围与方法、接收方、保存期限、控制者与联系方式，以及查阅/更正/申诉权利；不要写「100% secure」。",
+          "why": "RA 10173 s.16(b) 给出一份可逐项对照的告知清单；3C 站点还会收集设备标识、位置与通讯录权限，这些超出「履行合同所必需」的收集尤其需要单独说明。",
+          "fix": "隐私页按 s.16(b) 逐项写，并单列 app 权限清单（相机、位置、通讯录、通知）与关闭方式；给 DPO 联系邮箱。",
+          "signals": [
+            "privacy policy",
+            "dpa",
+            "personal data",
+            "cookie",
+            "dpo",
+            "100% secure"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 10173 Data Privacy Act of 2012 s.16(b)：收集前的告知清单",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/50253"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-CE-TRUST-03",
+          "severity_hint": "high",
+          "applies_to": "页脚与 About 页",
+          "rule": "页脚要有菲律宾本地企业实体、地址、客服邮箱与 +63 电话；跨境卖家写本地授权经销商或进口商。",
+          "why": "RA 11967 s.23(f)(1) 要求网络零售商在首页公布企业名称、实体地址与含手机或座机与有效邮箱的联系方式，并把上述信息连同身份证明提交电子商务局。只有「global brand」的页面在菲律宾信任度最低。",
+          "fix": "页脚给公司全称、注册地址、+63 电话与客服邮箱；跨境卖家写本地进口商/经销商与保修责任方。",
+          "signals": [
+            "registered address",
+            "contact us",
+            "distributor",
+            "about us",
+            "local office"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 11967 Internet Transactions Act of 2023 s.23(f)(1)：首页身份与联系方式披露",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-CE-TRUST-04",
+          "severity_hint": "medium",
+          "applies_to": "评价区与媒体背书",
+          "rule": "社会证明要可核对：真实评价、买家图、平台评分或媒体测评；不要编造评分，也不要把官方品牌资产当成 SME 的必备项。",
+          "why": "菲律宾消费者购买 3C 前高度依赖评论与 KOL 实测；编造评分或伪造奖项会同时触发 Art. 50 的虚假表示与平台处罚。",
+          "fix": "展示带图评价、平台评分与媒体测评链接；KOL 内容标注合作性质；不要用「award-winning」而不给奖项名与年份。",
+          "signals": [
+            "reviews",
+            "rating",
+            "testimonial",
+            "media review",
+            "award-winning"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1/6（KOL 与社会证明）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "PH-CE-SVC-01",
+          "severity_hint": "high",
+          "applies_to": "全部页面的联系入口",
+          "rule": "本地 3C 零售商应提供 Messenger 一键联系；全球品牌可用官方热线/在线支持，但必须给明确的人工入口与服务时间。",
+          "why": "菲律宾消费者的售前咨询几乎全部走 Messenger 与 Viber；只有全球 support 表单而没有本地人工入口，会让「能不能本地保修」这类问题无人回答。",
+          "fix": "给 Messenger（m.me）+ 本地电话 + 电邮三选二，并写服务时间 PHT；全球品牌补本地授权服务商联系方式。",
+          "signals": [
+            "messenger",
+            "viber",
+            "contact",
+            "chat",
+            "hotline"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 1/6（Messenger、Viber 为首选）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CE-SVC-02",
+          "severity_hint": "medium",
+          "applies_to": "页脚、联系页与保修页的电话号码",
+          "rule": "电话号码必须是完整可拨的菲律宾号码（+63 9XX XXX XXXX 或 +63 2 XXXX XXXX），不要留缺位模板号。",
+          "why": "缺位号码等同模板占位符；菲律宾手机号为 10 位（9 开头），大马尼拉固话为 8 位（2 开头），照抄别国位数会直接拨不通。",
+          "fix": "写 +63 917 123 4567 或 +63 2 8123 4567，并给 tel: 链接。",
+          "signals": [
+            "+63",
+            "tel:",
+            "phone",
+            "call us"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（菲律宾编号计划位数与区号）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-SVC-03",
+          "severity_hint": "medium",
+          "applies_to": "客服页与 FAQ",
+          "rule": "客服要给响应时效与服务时段，并说明周末/法定假日；不要只写「24/7」却没有渠道。",
+          "why": "菲律宾的法定假日与长周末密集，不写 business day 口径会让买家把正常等待当成失联；「24/7」若没有对应渠道，等于没有承诺。",
+          "fix": "写「Mon–Fri 9:00–18:00 PHT, replies within 1 business day; hotline 24/7 for warranty emergencies」。",
+          "signals": [
+            "response time",
+            "business day",
+            "opening hours",
+            "24/7",
+            "support hours"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-SVC-04",
+          "severity_hint": "low",
+          "applies_to": "客服渠道语言说明",
+          "rule": "客服语言至少英文可通；菲语是加分项，不要写成唯一渠道。",
+          "why": "菲律宾商务与客服的默认语言是英语（与菲语同为官方语言），把 Tagalog 写成唯一客服语言会排除外籍与 BPO 客群，也与 ITA s.23(c)(1) 的「和/或」口径不符。",
+          "fix": "写「Support in English and Filipino」；不要写「Tagalog only」。",
+          "signals": [
+            "support language",
+            "tagalog only",
+            "filipino only",
+            "english only"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 11967 Internet Transactions Act of 2023 s.23(c)(1)：菲律宾语和/或英语",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "brand",
+      "name": "品牌语气与本地化边界",
+      "source_sections": [
+        "Section 2",
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "PH-CE-BRAND-01",
+          "severity_hint": "medium",
+          "applies_to": "全球品牌页与本地商品页",
+          "rule": "全球统一的品牌语气可以保留，但价格、可购买性、配送与售后必须本地化；不要为了「本地化」改写全球 slogan。",
+          "why": "3C 的品牌资产建立在全球一致性上，改写 slogan 会削弱识别；本地买家真正关心的是能不能买、多少钱、坏了找谁。",
+          "fix": "保留全球 slogan 与产品名；把价格、库存、配送、保修四处全部本地化。",
+          "signals": [
+            "slogan",
+            "global",
+            "worldwide",
+            "brand"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-BRAND-02",
+          "severity_hint": "medium",
+          "applies_to": "多语言页面与本地化文案",
+          "rule": "全球 slogan 与产品名不要机翻；只翻译描述性文字，品牌名、系列名、功能名保持原文。",
+          "why": "机翻会把产品名与功能名翻成无法检索的词（如把 AirPods 类产品名直译），既丢失品牌资产也破坏搜索；菲律宾买家对机翻英文的容忍度也很低。",
+          "fix": "只翻描述与说明；品牌名、系列名、功能名保留英文原文；确需菲语时由母语者改写。",
+          "signals": [
+            "tagline",
+            "machine translation",
+            "translated by",
+            "auto-translate"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-BRAND-03",
+          "severity_hint": "high",
+          "applies_to": "标题、卖点与对比模块",
+          "rule": "「world's best」「No.1」「most accurate」这类最高级宣称必须有可核对依据；没有依据就改成可验证的具体表述。",
+          "why": "RA 7394 Art. 115 要求特别声称能被证实，Art. 50(a) 禁止表示商品具有其并不具有的性能或功效；3C 的最高级宣称（最快充电、最准定位）是最容易被抽查的一类。",
+          "fix": "改成可核对的表述，例如「25 W charging, 0–50% in 30 minutes (internal test, 25 °C)」，并注明测试条件。",
+          "signals": [
+            "world's best",
+            "no.1",
+            "number one",
+            "most accurate",
+            "fastest",
+            "leading"
+          ],
+          "source": {
+            "type": "official",
+            "title": "RA 7394 Consumer Act Art. 115：特别声称须能被证实",
+            "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "PH-CE-BRAND-04",
+          "severity_hint": "medium",
+          "applies_to": "节庆与礼品场景",
+          "rule": "节庆可以用圣诞季与 9.9/11.11/12.12 大促，但不要把 3C 硬套进宗教叙事；3C 的本地化重点是「送礼/升级/以旧换新」。",
+          "why": "菲律宾的圣诞季从 9 月开始，是全年最长的送礼窗口；但把 3C 产品与宗教场景强行绑定会显得不尊重，而 pasalubong（伴手礼）与升级换代才是真实的购买动机。",
+          "fix": "节庆素材用「gift idea / upgrade / trade-in」组织；宗教元素只作背景氛围，不做产品卖点。",
+          "signals": [
+            "christmas",
+            "gift",
+            "festive",
+            "9.9",
+            "11.11",
+            "12.12"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 5/6（节庆与送礼文化）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "PH-CE-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首屏 hero 区",
+          "rule": "首屏要回答「卖什么、为什么选它、下一步做什么」；产品 hero 可以极简，但 Buy / Learn more 必须成对出现。",
+          "why": "3C 的决策路径是「看参数 → 比价 → 看评价 → 下单」，首屏缺 CTA 会让买家卡在第一步；菲律宾移动端占比极高，首屏空间更紧。",
+          "fix": "首屏给产品名 + 一句核心差异 + 价格 + 主次 CTA（Buy / Learn more）。",
+          "signals": [
+            "learn more",
+            "buy",
+            "shop",
+            "pre-order",
+            "discover"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 6（信息层级）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CE-CONT-02",
+          "severity_hint": "medium",
+          "applies_to": "规格区与对比模块",
+          "rule": "规格要用可扫描的表格/对比，不要用长段落堆参数；关键差异（屏幕、电池、相机、充电）要能一眼对比。",
+          "why": "3C 的对比决策依赖横向排列；长段落会让「这台和那台差在哪」变成阅读负担，也让平台比价工具无法抓取结构化参数。",
+          "fix": "用表格列 Display / Chipset / Battery / Camera / Charging；同系列给对比列与「差异高亮」。",
+          "signals": [
+            "compare",
+            "specs",
+            "technical specifications",
+            "chipset",
+            "camera",
+            "display"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "CTA 与促销话术",
+          "rule": "CTA 要明确、克制：Buy / Learn more / Trade in 优于「限时抢购」「最后机会」这类高压话术。",
+          "why": "菲律宾消费者对过度紧迫感会联想到诈骗（团队知识库记录了这一反应）；3C 的客单价高，冲动型话术的边际收益低而信任成本高。",
+          "fix": "主 CTA 用 Buy now / Add to cart / Trade in；避免倒计时与「只剩 2 件」的伪造稀缺。",
+          "signals": [
+            "buy now",
+            "limited time",
+            "hurry",
+            "last chance",
+            "click here"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 philippines.md Section 6（CTA 本地习惯）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/philippines.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "PH-CE-CONT-04",
+          "severity_hint": "medium",
+          "applies_to": "首页与商品入口",
+          "rule": "首页可以不标价（品牌站常见），但必须能一步进入商店并看到比索价格；不要让「了解产品」与「购买」断开。",
+          "why": "3C 品牌站常以产品故事为主，但菲律宾的成交主要发生在 Shopee/Lazada/TikTok Shop；首页若不能一步跳到可购买的比索价格页，流量会停在「了解」阶段。",
+          "fix": "每个产品区块给「Buy / Where to buy」直达链接（官网商店或平台店铺），并显示比索价格或「See price」。",
+          "signals": [
+            "see price",
+            "where to buy",
+            "price list",
+            "from ₱"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "PH-CE-CONT-05",
+          "severity_hint": "low",
+          "applies_to": "页脚与帮助中心",
+          "rule": "页脚要能直达 Order Status、Returns & Refunds、Warranty、Privacy；不要把这些藏在多层菜单里。",
+          "why": "3C 的售后咨询集中在订单状态、退换与保修三类；把这三项放在页脚一级入口，能显著降低客服工单量，也让 RA 11967 s.23 要求的披露更容易被找到。",
+          "fix": "页脚一级入口给 Order Status / Returns & Refunds / Warranty / Privacy Policy；每页有搜索。",
+          "signals": [
+            "returns and refunds",
+            "terms of service",
+            "help center",
+            "footer links"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于本地电商页面观察，不构成法规）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    }
+  ]
+}

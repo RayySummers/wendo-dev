@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MarketError, resolveMarket } from "../src/market.js";
+import { MarketError, knowledgeRoot, resolveMarket } from "../src/market.js";
 import { clearLegalLibraryCache } from "../src/compliance/library.js";
 import { analyzeCompliance } from "../src/compliance/analyze.js";
 import { matchersFor } from "../src/compliance/rules.js";
@@ -256,26 +257,54 @@ test("MY 基线：默认市场与显式 MY 一致，法规规则库同源", asyn
   assert.equal(meta.generated_at, "2026-11-18T00:41:12+08:00");
 });
 
-// RAY-755 之后 SG / AE / US 已有生产知识库，缺知识库的用例改用尚未补库的 PH。
-test("缺国家知识库：PH 直接 market_kb_missing，不回退 MY", async () => {
+/**
+ * 缺知识库的用例不能写死某个市场：RAY-755 之后 SG / AE / US 补库，RAY-882 又补了 PH / PK，
+ * 每补一国，写死的断言就红一次（旧用例从 SG 改到 PH，正是因为这一条）。
+ * 这里改为从 legal/index.json 里现找「已声明 open 但没有 knowledge/<cc>/」的市场；
+ * 全部补齐时用 `context.skip` 跳过，而不是让用例失败——被测行为不变，只是换了一个样本。
+ */
+function firstMarketWithoutKb(): { code: string; name: string } | null {
+  const knowledge = knowledgeRoot();
+  const index = JSON.parse(readFileSync(join(knowledge, "legal", "index.json"), "utf8")) as {
+    markets: Array<{ market: string; market_name: string; open?: boolean }>;
+  };
+  for (const entry of index.markets) {
+    if (!entry.open) continue;
+    if (!existsSync(join(knowledge, entry.market.toLowerCase(), "index.json"))) {
+      return { code: entry.market, name: entry.market_name };
+    }
+  }
+  return null;
+}
+
+test("缺国家知识库：直接 market_kb_missing，不回退 MY", async (context) => {
+  const target = firstMarketWithoutKb();
+  if (!target) {
+    context.skip("legal/index.json 里 open 的市场都已有国家知识库");
+    return;
+  }
+  const cc = target.code.toLowerCase();
   await assert.rejects(
-    retrieveKb({ pageText: PAGE_TEXT, market: "PH" }),
+    retrieveKb({ pageText: PAGE_TEXT, market: target.code }),
     (error: unknown) => {
       assert.ok(error instanceof MarketError);
       assert.equal(error.code, "market_kb_missing");
-      assert.match(error.message, /市场 PH（菲律宾）/);
+      assert.ok(error.message.includes(`市场 ${target.code}（${target.name}）`));
       assert.match(error.message, /未回退到 MY/);
-      assert.ok(error.details.some((detail) => detail.includes("knowledge/ph/philippines.md")));
-      assert.ok(error.details.some((detail) => detail.includes("knowledge/ph/index.json")));
-      assert.ok(error.details.some((detail) => detail.includes("knowledge/ph/small-appliances.md")));
+      assert.ok(error.details.some((detail) => detail.includes(`knowledge/${cc}/`)));
       return true;
     },
   );
 });
 
-test("pipeline 在抓取前就拒绝缺知识库的市场，不联网、不调用模型", async () => {
+test("pipeline 在抓取前就拒绝缺知识库的市场，不联网、不调用模型", async (context) => {
+  const target = firstMarketWithoutKb();
+  if (!target) {
+    context.skip("legal/index.json 里 open 的市场都已有国家知识库");
+    return;
+  }
   await assert.rejects(
-    runDiagnosis({ url: "https://example.com/product", market: "PH" }),
+    runDiagnosis({ url: "https://example.com/product", market: target.code }),
     (error: unknown) => error instanceof MarketError && error.code === "market_kb_missing",
   );
 });
