@@ -1,0 +1,974 @@
+{
+  "market": "UK",
+  "market_name": "英国",
+  "category": "consumer_electronics",
+  "category_name": "3C 数码",
+  "version": "2026-11-30-v0.1",
+  "scope": "只适用于英国（GB）市场的 3C 数码（手机、平板、笔记本、穿戴、耳机、影像、配件）。不包含小家电的食品接触与厨房场景规则；语言、支付、物流、退换、客服、价格等共用规则可复用。北爱尔兰适用 EU 规则（CE/UKNI），本索引不覆盖。全球品牌的规模优势不等于中小企业必须项：不要照抄「Apple 有所以我们也要有」。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "UK-CE-LANG-01",
+          "severity_hint": "medium",
+          "applies_to": "全部 3C 页面的标题、功能描述与规格区",
+          "rule": "面向英国市场的 3C 文案统一用英式拼写，功能名与界面术语保留厂商原文但正文不得英美混用。",
+          "why": "3C 页面的英文往往来自全球 master，最容易残留美式拼写（color profile、customize、center）；英国买家对这一点尤其敏感，因为产品本身就是英语语境产品。",
+          "fix": "统一 colour / customise / centre / organise / catalogue；保留 USB-C、Wi-Fi、Bluetooth 这类不随地区变化的写法。",
+          "signals": [
+            "color",
+            "customize",
+            "center",
+            "organize",
+            "personalized",
+            "optimize",
+            "analyze"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CE-LANG-02",
+          "severity_hint": "medium",
+          "applies_to": "卖点、场景文案与配件命名",
+          "rule": "美式日常词要换成本地说法：mobile 而非 cell phone、torch 而非 flashlight、flat 而非 apartment。",
+          "why": "3C 配件的场景文案最容易搬美式词；这类词单独看不影响理解，但会持续给出\"这不是给英国市场的版本\"的信号。",
+          "fix": "mobile phone、charger、torch、headphones、earbuds、power bank、smartwatch；避免 cell phone / flashlight / powerbank 连写。",
+          "signals": [
+            "cell phone",
+            "flashlight",
+            "powerbank",
+            "power bank",
+            "apartment",
+            "vacation"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CE-LANG-03",
+          "severity_hint": "high",
+          "applies_to": "功能名、卖点标题与品类导航",
+          "rule": "中文直译的功能名与品类词在英国没有对应认知，要换成本地常用说法。",
+          "why": "\"Charging Treasure\"（充电宝）、\"Bluetooth Ear Machine\"（蓝牙耳机）、\"Visual Screen\"（显示屏）这类直译既不进本地搜索词，也读不懂；英国市场对应的是 power bank、wireless earbuds、display。",
+          "fix": "改成 power bank、wireless earbuds、smartwatch、dash cam、display / screen；品类导航用 Chargers、Earbuds、Smartwatches、Cameras。",
+          "signals": [
+            "charging treasure",
+            "bluetooth ear",
+            "visual screen",
+            "hand machine",
+            "digital product"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国 3C 品类词观察）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-LANG-04",
+          "severity_hint": "medium",
+          "applies_to": "规格表、电池与充电参数",
+          "rule": "规格用公制与 SI 单位：mAh / Wh、W、V、mm、g、°C；日期写 DD/MM/YYYY，价格写 £。",
+          "why": "3C 规格里英制与美式写法最常见（inches for screen size、oz for weight、°F for operating temperature）；英国页面用公制，屏幕尺寸可以并列 inch 但要标为屏幕对角线。",
+          "fix": "写 6.1-inch display (15.5 cm)、5000 mAh / 19.25 Wh、20 W USB-C PD、0–40 °C；价格 £ 与千分位。",
+          "signals": [
+            "fahrenheit",
+            "oz",
+            "lbs",
+            "inches only",
+            "mm/dd",
+            "us$"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国单位书写惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-LANG-05",
+          "severity_hint": "medium",
+          "applies_to": "跨境卖家的多语页面与语言切换",
+          "rule": "英文是英国市场的交易语言，英文主文案可以保留，但交易与售后信息（配送、保修、退货、客服）必须有一眼可见的完整英文说明，不要只给图标或短标签。",
+          "why": "英国没有\"必须用英语\"的成文语言强制条款，但 EESR 2016 reg.9 与 Radio Equipment Regulations 2017 reg.13(1) 对说明书与安全信息明确要求\"易于理解的英语\"；交易信息只有图标时，出问题买家找不到可执行的说法。",
+          "fix": "英文主文案不动；商品页底部与保修页补齐完整的 delivery / warranty / returns / support 英文段落，并提供英文说明书下载。",
+          "signals": [
+            "warranty",
+            "support",
+            "说明书",
+            "仅中文"
+          ],
+          "source": {
+            "type": "official",
+            "title": "EESR 2016 reg.9；Radio Equipment Regulations 2017 reg.13(1)",
+            "url": "https://www.legislation.gov.uk/uksi/2016/1101/regulation/9"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "name": "产品规格与兼容性",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "UK-CE-SPEC-01",
+          "severity_hint": "high",
+          "applies_to": "商品页规格区与包装清单",
+          "rule": "3C 是型号驱动品类：规格区必须给具体型号、地区版本（UK 版）与盒内清单，只给一个产品名不算完成。",
+          "why": "同一款产品在不同地区有不同的频段、插头、保修范围与固件；英国买家买 3C 前会核对型号后缀与频段，写不清就会被当成水货或错版。",
+          "fix": "写 Model: XYZ-1000 (UK)；In the box: device, 20 W USB-C charger (UK plug), USB-C cable, quick start guide；并列频段与 Wi-Fi 制式。",
+          "signals": [
+            "model",
+            "型号",
+            "in the box",
+            "box contents",
+            "package includes"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 5/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CE-SPEC-02",
+          "severity_hint": "medium",
+          "applies_to": "兼容性说明与配件页",
+          "rule": "兼容性要写清操作系统版本、充电协议与配件代际，不要写 compatible with all devices。",
+          "why": "compatible with all devices 是 3C 页面最常见的无效表述：既无法核对，也在出问题时成为争议点；写明 PD 3.0 / Qi 15 W / iOS 17+ 才是可核对信息。",
+          "fix": "写 Supports USB-C PD 3.0 (up to 20 W), Qi 15 W, iOS 17 or later / Android 12 or later；列出不兼容的例外。",
+          "signals": [
+            "compatible with all",
+            "universal",
+            "works with everything",
+            "通用"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 5/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CE-SPEC-03",
+          "severity_hint": "medium",
+          "applies_to": "电池、续航与充电参数",
+          "rule": "电池写 mAh 与 Wh、充电写 W 与协议、续航写测试条件；all-day battery、fast charge 不能代替数字。",
+          "why": "英国买家会把续航与充电功率横向对比，只给形容词等于放弃比较位；而\"all-day\"在不同使用强度下差异极大，写出来容易被当作误导性表述。",
+          "fix": "写 5000 mAh (19.25 Wh), up to 12 h video playback (tested at 50% volume, 200 nits)；充电写 20 W USB-C PD, 0–50% in 30 min。",
+          "signals": [
+            "all-day battery",
+            "long lasting",
+            "fast charge",
+            "超长续航",
+            "闪充"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 5/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CE-SPEC-04",
+          "severity_hint": "high",
+          "applies_to": "无线产品的规格区与合规声明",
+          "rule": "带无线发射功能的产品（Wi-Fi、蓝牙、蜂窝、无线充电）须随附英文说明并写明频段与最大射频功率，同时完成 Radio Equipment Regulations 2017 的符合性评估。",
+          "why": "Radio Equipment Regulations 2017 reg.13(1) 明确要求英文说明包含按预期用途使用所需信息，可有意发射无线电波的设备还要说明频段与最大射频功率；这两项缺失是英国市场监督最常见的下架理由之一。",
+          "fix": "写 Frequency band: 2400–2483.5 MHz; Max RF power: 10 dBm (EIRP)；并给出 UKCA (or CE) 符合性声明与技术文件位置。",
+          "signals": [
+            "frequency band",
+            "rf power",
+            "eirp",
+            "mhz",
+            "ghz",
+            "wireless"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Radio Equipment Regulations 2017 reg.13(1)",
+            "url": "https://www.legislation.gov.uk/uksi/2017/1206/regulation/13"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-CE-SPEC-05",
+          "severity_hint": "high",
+          "applies_to": "电源适配器、充电器与插头规格",
+          "rule": "随附充电器必须是 BS 1363 三脚插头、230 V / 50 Hz 适用，并符合 EMC 2016 与电气安全要求；宽压产品写 100–240 V。",
+          "why": "英国插座是 BS 1363 三脚，欧标或美标插头即使配转换头也不满足 Plugs Regulations 1994 reg.12(1)；充电器本身还要过 EMC 2016 reg.7 的基本要求。",
+          "fix": "写 AC 100–240 V, 50/60 Hz, UK 3-pin plug (BS 1363) fitted；并列 CE/UKCA 与 EMC 符合性声明。",
+          "signals": [
+            "eu plug",
+            "us plug",
+            "adapter",
+            "schuko",
+            "110v",
+            "120v",
+            "2-pin"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Plugs Regulations 1994 reg.12(1)；EMC Regulations 2016 reg.7",
+            "url": "https://www.legislation.gov.uk/uksi/1994/1768/regulation/12"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "name": "保修与售后服务",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "UK-CE-WAR-01",
+          "severity_hint": "high",
+          "applies_to": "保修页、商品页与包装内保修卡",
+          "rule": "保修要写期限、覆盖部件、索赔流程与维修网点；只写 1-year warranty 不算完成。",
+          "why": "3C 的保修争议集中在\"哪些部件不保\"（屏幕、电池、进水）与\"怎么送修\"；不写清就只能在售后阶段逐单解释，成本更高。",
+          "fix": "写 24-month manufacturer warranty covering hardware defects; excludes accidental damage, liquid damage and normal battery wear；并列索赔入口与寄修地址。",
+          "signals": [
+            "warranty",
+            "guarantee",
+            "保修",
+            "1-year warranty"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 5/6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CE-WAR-02",
+          "severity_hint": "high",
+          "applies_to": "保修条款与免责声明",
+          "rule": "不能以保修条款排除 CRA 2015 的法定权利：不退不换、保修作废这类表述对消费者不具约束力。",
+          "why": "CRA 2015 s.31(1) 规定排除或限制 s.9-17 责任的条款不具约束力；s.62 进一步把显著失衡的条款判为不公平。写上去不生效，还会成为贸易标准部门的执法线索。",
+          "fix": "写 This warranty is in addition to your statutory rights under the Consumer Rights Act 2015；法定救济路径单列一段。",
+          "signals": [
+            "no refund",
+            "warranty void",
+            "no returns",
+            "保修作废",
+            "不退不换"
+          ],
+          "source": {
+            "type": "official",
+            "title": "CRA 2015 s.31(1)、s.62",
+            "url": "https://www.legislation.gov.uk/ukpga/2015/15/section/31"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-CE-WAR-03",
+          "severity_hint": "medium",
+          "applies_to": "跨境卖家的保修范围说明",
+          "rule": "写清是否国际保修、寄修目的地与运费归属；跨境寄修的关税与时效要提前说明。",
+          "why": "英国买家买中国直邮 3C 最担心的是\"坏了寄回哪里\"；不写清国际保修，等于把售后争议全部留到收货后。",
+          "fix": "写 24-month warranty, repairs handled at our UK service partner；跨境寄修时写清 RMA 流程、运费与再入境关税由谁承担。",
+          "signals": [
+            "international warranty",
+            "global warranty",
+            "国际保修",
+            "return to base"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（跨境 3C 售后惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-WAR-04",
+          "severity_hint": "medium",
+          "applies_to": "延保、意外损坏与订阅式服务",
+          "rule": "延保与意外损坏服务要写覆盖年限、次数、自付额与维修时效；不得把付费延保说成\"延长法定保修\"。",
+          "why": "英国消费者对\"延保\"有明确的戒备，因为法定权利本身已经覆盖制造缺陷；把付费服务包装成法定权利延期，容易落入 DMCCA 2024 s.226 的误导性信息。",
+          "fix": "写 Optional 12-month accidental damage cover: £X, £Y excess per claim, max 2 claims；并说明它不改变法定权利。",
+          "signals": [
+            "extended warranty",
+            "applecare",
+            "accidental damage",
+            "延保",
+            "意外保"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国延保表述边界）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付、分期与 trade-in",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "UK-CE-PAY-01",
+          "severity_hint": "medium",
+          "applies_to": "商品页支付图标区与结算页",
+          "rule": "3C 高客单价下至少提供银行卡、Apple Pay / Google Pay 与 PayPal，并说明是否支持分期。",
+          "why": "3C 客单价高，支付方式的缺失对转化的影响比小家电更大；英国移动端结算基本默认 Apple Pay / Google Pay。",
+          "fix": "支付区并列 Visa / Mastercard / Apple Pay / Google Pay / PayPal；FAQ 写清 American Express 与分期是否可用。",
+          "signals": [
+            "visa",
+            "mastercard",
+            "paypal",
+            "apple pay",
+            "google pay"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国 3C 支付习惯）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-PAY-02",
+          "severity_hint": "medium",
+          "applies_to": "先买后付与分期文案",
+          "rule": "Klarna / Clearpay 要写期数、每期金额、是否免息与逾期后果；不得暗示所有客户都能获得分期。",
+          "why": "3C 是 BNPL 使用率最高的品类之一，但资格由合作方风控决定；写成\"人人都能 0% 分期\"会产生大量下单后失败与投诉。",
+          "fix": "写 3 interest-free payments of £X with Klarna, subject to eligibility；并列逾期费与合作方条款链接。",
+          "signals": [
+            "klarna",
+            "clearpay",
+            "pay later",
+            "0% interest",
+            "分期免息"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国 BNPL 披露惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "以旧换新与回收抵扣",
+          "rule": "Trade-in 要写合作方、估价与最终价的差异原因、可抵扣范围与数据清除责任；最高估价不能写成保证价。",
+          "why": "3C 以旧换新的投诉集中在\"估价 200 实际 40\"；不写清复检标准与差异原因，等于把纠纷前置到营销页。",
+          "fix": "写 Up to £200 trade-in, final value confirmed after inspection；并列数据清除说明与不接受的情形。",
+          "signals": [
+            "trade-in",
+            "trade in",
+            "以旧换新",
+            "up to £"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国 trade-in 披露）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-PAY-04",
+          "severity_hint": "high",
+          "applies_to": "结算页与价格分项",
+          "rule": "结算页按小计 / 运费 / VAT (20%) / 应付总额分项，总额与商品页一致；不得在最后一步新增手续费。",
+          "why": "DMCCA 2024 s.230 要求总价含 VAT 与必然发生的费用；3C 常见的\"包装费 / 环保回收费\"若在结算页才出现，属于把重要信息藏到最后一步。",
+          "fix": "结算页固定四行并显示 VAT 金额；包装与回收费用前置到商品页。",
+          "signals": [
+            "subtotal",
+            "handling fee",
+            "service fee",
+            "packaging fee",
+            "手续费"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DMCCA 2024 s.230(2)(b)、(g)、(4)",
+            "url": "https://www.legislation.gov.uk/ukpga/2024/13/section/230"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送、退换与渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "UK-CE-LOG-01",
+          "severity_hint": "medium",
+          "applies_to": "配送说明与订单确认",
+          "rule": "写清承运商、时效区间与截单时间；高价值 3C 要写明签收要求。",
+          "why": "3C 丢件与错投的成本远高于小家电；不写签收要求，出问题后很难界定责任。",
+          "fix": "写 Free UK delivery in 1–3 working days with DPD, signature required on delivery。",
+          "signals": [
+            "fast delivery",
+            "free shipping",
+            "3-5 days",
+            "次日达"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国 3C 配送惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-LOG-02",
+          "severity_hint": "medium",
+          "applies_to": "高价值订单与保价",
+          "rule": "高价值 3C 建议提供保价或签收选项，并写清丢件理赔流程与时限。",
+          "why": "英国承运商对高价值件的默认赔付上限通常远低于 3C 客单价；不写保价，丢一件就吃掉多单利润。",
+          "fix": "写 Insured delivery available at checkout; claims must be raised within 14 days。",
+          "signals": [
+            "insured",
+            "signature",
+            "保价",
+            "签收"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国高价值件惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-LOG-03",
+          "severity_hint": "high",
+          "applies_to": "退货政策与已激活设备的条件",
+          "rule": "已激活或已拆封的 3C 退货条件要单独写（数据清除、账号解绑、配件齐全），不能与未拆封共用一套规则。",
+          "why": "3C 退货争议几乎都发生在\"已激活\"这一步；不写清数据清除与账号解绑，商家收回的是锁死的设备。",
+          "fix": "分两栏写 Unopened（full refund）与 Opened/activated（subject to inspection, 15% restocking fee where permitted）；并列 iCloud / Google 账号解绑要求。",
+          "signals": [
+            "activated",
+            "unopened",
+            "restocking fee",
+            "已激活",
+            "拆封"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国 3C 退货惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-LOG-04",
+          "severity_hint": "high",
+          "applies_to": "退货政策页与结算页",
+          "rule": "网上下单的消费者有 14 天法定取消权；退货运费归属必须在购买前告知，否则由商家承担。",
+          "why": "SI 2013/3134 reg.29-31 规定 14 天取消权与告知义务；未告知的取消期可延长至最长 12 个月。3C 退货率高，这一条直接决定退货成本由谁承担。",
+          "fix": "写 You have 14 days from delivery to cancel; we pay return postage（或明确写由消费者承担）；放在商品页而不只是政策页。",
+          "signals": [
+            "no returns",
+            "no cancellation",
+            "final sale",
+            "不退不换"
+          ],
+          "source": {
+            "type": "official",
+            "title": "SI 2013/3134 reg.29-31（Consumer Contracts Regulations 2013）",
+            "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/30"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CE-LOG-05",
+          "severity_hint": "medium",
+          "applies_to": "含锂电池产品的配送说明",
+          "rule": "含锂电池的 3C 要写清可用的运输方式与限制（航空禁运或限运、需陆运），并说明电池随附或内置。",
+          "why": "锂电池属受管制危险品，英国承运商对内置电池与随附电池的接受度不同；页面不写清，结算后才告知无法空运，等于强制取消订单。",
+          "fix": "写 Contains a lithium-ion battery — shipped by road within the UK; not available for express air delivery。",
+          "signals": [
+            "lithium",
+            "battery",
+            "锂电池",
+            "air freight"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（锂电池运输限制）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "认证、隐私与本地信任",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "UK-CE-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "合规声明与认证区",
+          "rule": "3C 按功能对号入座：带无线发射的走 Radio Equipment Regulations 2017，普通电气走 EESR 2016，两者都要求英文说明与 UKCA 或 CE 标志。",
+          "why": "3C 最常见的错误是用一句 CE certified 覆盖全部合规义务；无线产品的频段与射频功率说明、EMC 测试报告、电气安全评估是三套不同的证据。",
+          "fix": "按功能列出适用法规与对应证据（Radio / EESR / EMC），并给符合性声明与技术文件位置。",
+          "signals": [
+            "ce certified",
+            "fcc",
+            "rohs",
+            "ukca",
+            "compliance"
+          ],
+          "source": {
+            "type": "official",
+            "title": "EESR 2016；Radio Equipment Regulations 2017；EMC Regulations 2016",
+            "url": "https://www.legislation.gov.uk/uksi/2017/1206/regulation/13"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-CE-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "英文说明书、包装与安全信息",
+          "rule": "投放 GB 市场必须随附清晰、易读、易理解的英文说明与安全信息；无线产品还要写频段与最大射频功率。",
+          "why": "EESR 2016 reg.9 与 Radio Equipment Regulations 2017 reg.13(1) 是硬性义务；3C 说明书常只翻译了快速上手部分，安全警示与合规声明仍是中文。",
+          "fix": "提供完整英文说明书（含安全警示与合规声明）与快速上手卡；无线产品补频段与 RF 功率。",
+          "signals": [
+            "manual",
+            "instruction",
+            "说明书",
+            "quick start"
+          ],
+          "source": {
+            "type": "official",
+            "title": "EESR 2016 reg.9；Radio Equipment Regulations 2017 reg.13(1)",
+            "url": "https://www.legislation.gov.uk/uksi/2016/1101/regulation/9"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-CE-TRUST-03",
+          "severity_hint": "high",
+          "applies_to": "隐私政策、账号注册与 Cookie",
+          "rule": "收集账号、设备与位置信息时，须在收集时告知控制者身份与联系方式、目的与法律依据、接收方类别、跨境传输与保障措施、保存期限与权利行使渠道；Cookie 与像素须先取得同意。",
+          "why": "UK GDPR Article 13(1) 规定了收集时的告知清单，PECR 2003 reg.6(1) 管 Cookie 与像素；3C 常默认开启分析像素并只给一句 By using this site you agree。",
+          "fix": "按 Article 13 清单写隐私政策；Cookie banner 分类同意后再加载分析/广告像素；列出 DPO 或隐私联系人。",
+          "signals": [
+            "privacy policy",
+            "cookie",
+            "gdpr",
+            "by using this site",
+            "隐私政策"
+          ],
+          "source": {
+            "type": "official",
+            "title": "UK GDPR Article 13(1)；PECR 2003 reg.6(1)",
+            "url": "https://www.legislation.gov.uk/eur/2016/679/article/13"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-CE-TRUST-04",
+          "severity_hint": "high",
+          "applies_to": "评测引用、奖项与认证徽章",
+          "rule": "引用的评测、奖项与认证必须能对应到真实、有效、覆盖该型号的授权；不得展示未获授权的信任标志或暗示官方背书。",
+          "why": "DMCCA 2024 Schedule 20 para 3 与 para 4 把未获授权展示信任标志、虚假声称获得批准或背书列为在任何情况下都不公平的清单行为；3C 页面堆砌徽章是最常见的踩点处。",
+          "fix": "每个徽章留授权凭证与覆盖型号；评测引用标媒体名与日期，并链到原文。",
+          "signals": [
+            "award",
+            "winner",
+            "certified",
+            "trusted by",
+            "as seen in"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DMCCA 2024 Sch.20 para 3-4",
+            "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20/paragraph/3"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "UK-CE-SVC-01",
+          "severity_hint": "medium",
+          "applies_to": "联系我们页、页脚与订单邮件",
+          "rule": "至少并列邮箱与电话，服务时间用 UK 时间（GMT/BST）标注；只给社媒私信不够。",
+          "why": "3C 售后问题技术性强，邮件与电话是主要通道；只留社媒会让问题在公开评论区发酵。",
+          "fix": "写 Mon–Fri 9:00–17:30 (UK time)；并列 support@ 邮箱、+44 电话与在线表单。",
+          "signals": [
+            "contact",
+            "dm us",
+            "whatsapp only",
+            "联系我们"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 1/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CE-SVC-02",
+          "severity_hint": "low",
+          "applies_to": "页脚电话与保修卡",
+          "rule": "电话用 +44 与合规号段（0800 免费、03 按市话计费）；不要用 090 高费率号段或占位号码。",
+          "why": "3C 买家会拿页脚电话判断是不是正规英国站点；090 号段与占位号码是最直接的两个不信任信号。",
+          "fix": "写 +44 20 7946 0958 或 0330 123 4567；避免 090 / 084 号段。",
+          "signals": [
+            "+44 1234",
+            "090",
+            "0844",
+            "0845"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国电话号段惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-SVC-03",
+          "severity_hint": "medium",
+          "applies_to": "保修验证与序列号查询",
+          "rule": "提供序列号或 IMEI 查询入口，让买家能自行确认保修状态与真伪。",
+          "why": "3C 水货与串货是英国买家的核心顾虑；一个可用的序列号查询入口，比任何\"100% genuine\"的文案都有效。",
+          "fix": "写 Check your warranty status with your serial number；并列查询入口与保修起算方式（按发票日期或激活日期）。",
+          "signals": [
+            "serial number",
+            "imei",
+            "序列号",
+            "warranty check"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（3C 保修验证惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-SVC-04",
+          "severity_hint": "high",
+          "applies_to": "订阅、推送与短信营销",
+          "rule": "邮件与短信营销须事先取得同意，每封都要有可用退订；推送通知同样要事前同意。",
+          "why": "PECR 2003 reg.22(2) 管直销邮件，reg.6(1) 管终端设备上的存储与访问（含推送与像素）；默认勾选的同意框不满足同意要求。",
+          "fix": "用未预勾选的 opt-in，写明频率与内容；每封带一键退订；推送权限在解释用途后再请求。",
+          "signals": [
+            "newsletter",
+            "subscribe",
+            "push notification",
+            "订阅",
+            "推送"
+          ],
+          "source": {
+            "type": "official",
+            "title": "PECR 2003 reg.6(1)、reg.22(2)",
+            "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/22"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "brand",
+      "name": "品牌语气与本地化边界",
+      "source_sections": [
+        "Section 2",
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "UK-CE-BRAND-01",
+          "severity_hint": "medium",
+          "applies_to": "品牌语气、系列命名与全球素材",
+          "rule": "3C 的全球 master 品牌资产可以保留（产品名、系列名、视觉体系），本地化预算优先给价格、库存、配送、保修与支付。",
+          "why": "3C 的品牌一致性来自产品名与设计语言；把预算花在改品牌调性上，却让保修与配送仍是中文思维，是本末倒置。",
+          "fix": "保留系列名与产品名；把本地化资源投到商品页的交易信息与售后条款。",
+          "signals": [
+            "brand story",
+            "brand voice",
+            "品牌故事"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（3C 本地化优先级）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-BRAND-02",
+          "severity_hint": "medium",
+          "applies_to": "产品名、功能名与界面文案",
+          "rule": "产品名与功能名保留原文，不机翻；只翻译描述性文字，并保证界面术语与说明书一致。",
+          "why": "把 AirPods 式产品名硬翻成中文再翻回英文，会产生两套不一致的术语；3C 买家会拿页面术语去搜教程与配件，术语不一致直接影响售后。",
+          "fix": "产品名与功能名保留原文；描述性文字人工翻译；术语表统一（如 earbuds 不混用 earphones / headsets）。",
+          "signals": [
+            "机翻",
+            "translated by",
+            "自动翻译"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（3C 术语一致性）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-BRAND-03",
+          "severity_hint": "high",
+          "applies_to": "标题、卖点与比较页",
+          "rule": "最高级与性能宣称必须有可核查证据（测试机构、样本、日期）；发布前就要持有书面证据。",
+          "why": "DMCCA 2024 s.226(1) 禁止虚假或误导性信息；CAP Code rule 3.7 要求发布前持有书面证据；CMA 可依 s.195 要求举证。3C 的\"最快充电\"\"最强信号\"是最容易被要求举证的一类。",
+          "fix": "把最强 / 最快换成可核对参数（20 W、Wi-Fi 6、-40 dB）；确需最高级时写清测试机构与日期。",
+          "signals": [
+            "fastest",
+            "most powerful",
+            "best",
+            "no.1",
+            "world's",
+            "100%"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DMCCA 2024 s.226(1)；CAP Code rule 3.7",
+            "url": "https://www.asa.org.uk/type/non_broadcast/code_section/03.html"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-CE-BRAND-04",
+          "severity_hint": "low",
+          "applies_to": "节庆场景与礼赠文案",
+          "rule": "3C 的节庆场景用送礼、升级、以旧换新，不硬套厨房或宗教叙事。",
+          "why": "3C 在英国的主峰是 Christmas 送礼与 1 月新年换新；把家电的厨房场景套到 3C 上，读者会觉得错位。",
+          "fix": "写 The Christmas gift for tech lovers；1 月写 New year, new setup；不写宗教或家庭聚餐叙事。",
+          "signals": [
+            "christmas gift",
+            "valentine",
+            "节庆",
+            "送礼"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 5/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "UK-CE-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首页与商品页首屏",
+          "rule": "首屏要回答卖什么、为什么选你、下一步做什么；用 Welcome to our store 占首屏是纯转化损失。",
+          "why": "3C 的首屏决策更快：买家在几秒内判断是不是自己要的型号与价位；把首屏用来写欢迎语，等于把比较信息推迟到第二屏。",
+          "fix": "首屏放型号 + 一个可核对卖点 + 主 CTA（如 5000 mAh, 20 W USB-C PD, free UK delivery）。",
+          "signals": [
+            "welcome to our store",
+            "welcome to our website",
+            "欢迎光临"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 4/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CE-CONT-02",
+          "severity_hint": "high",
+          "applies_to": "全部英文文案与客服话术",
+          "rule": "中式英语套话要换成本地自然说法，逐句改而不是整段机翻。",
+          "why": "3C 页面的英文常由全球 master 与工厂资料拼接，最容易出现 Please kindly revert、Welcome to consult 这类句子；英国读者会直接判断为不可信卖家。",
+          "fix": "Welcome to consult → Talk to our team；Please kindly revert → Let us know；Quality is our life → Built to last。",
+          "signals": [
+            "welcome to consult",
+            "kindly",
+            "revert",
+            "do the needful",
+            "don't hesitate"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 4/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CE-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "CTA 与促销文案",
+          "rule": "用 Learn more / Compare models / Buy now（单个感叹号以内）这类清晰 CTA；避免 Hurry! Last chance! 类施压。",
+          "why": "英国消费者偏好非侵入式引导，虚假紧迫感还受 DMCCA 2024 Schedule 20 para 7 约束；3C 的降价节奏快，真实的活动结束时间本身就是最好的紧迫感。",
+          "fix": "主 CTA 用 Compare models / Learn more / Add to basket；限时活动写真实结束日期与时间。",
+          "signals": [
+            "buy now",
+            "hurry",
+            "last chance",
+            "don't miss",
+            "抢购"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CE-CONT-04",
+          "severity_hint": "medium",
+          "applies_to": "规格区与型号对比",
+          "rule": "规格用表格横排可比较项（屏幕、电池、充电、重量、频段、保修），并提供型号对比入口。",
+          "why": "3C 买家在多个型号间比较，长段落堆参数会推高阅读成本；可横向比较的表格是英国 3C 页面的标准做法。",
+          "fix": "用表格列 Display / Battery / Charging / Weight / Connectivity / Warranty；给 Compare models 入口。",
+          "signals": [
+            "specifications",
+            "compare",
+            "规格",
+            "参数"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（3C 规格呈现）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CE-CONT-05",
+          "severity_hint": "high",
+          "applies_to": "评价区、UGC 与达人合作内容",
+          "rule": "评论必须真实；不得提交或委托虚假评论、隐瞒被激励事实，并须采取合理措施防止与删除此类评论。",
+          "why": "DMCCA 2024 Schedule 20 para 13 把虚假评论与隐瞒激励事实的评论列为禁止行为，并要求商家采取合理、相称的措施防止和删除；3C 是刷评最集中的品类。",
+          "fix": "标注 Incentivised review；保留评论来源与时间；建立删除机制；不买评、不代写、不编辑负面评论。",
+          "signals": [
+            "review",
+            "testimonial",
+            "5-star",
+            "好评",
+            "刷单"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DMCCA 2024 Sch.20 para 13",
+            "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20/paragraph/13"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    }
+  ]
+}
