@@ -1,0 +1,768 @@
+{
+  "market": "SA",
+  "market_name": "沙特阿拉伯",
+  "category": "consumer_electronics",
+  "category_name": "3C 数码",
+  "version": "2026-11-29-v0.2-draft1",
+  "scope": "只适用于沙特阿拉伯市场的 3C 数码（手机、平板、笔记本、穿戴、耳机、影像、配件）。不包含小家电的厨房与食品接触场景规则；语言、支付、物流、退换、客服、价格等共用规则可复用。含无线模块的设备须先取得 CST 设备许可（进口人必须是持 CR 的沙特主体），且合格证书不等于海关放行。全球品牌的规模优势不等于中小企业必须项：不要照抄「Apple 有所以我们也要有」。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": ["Section 3", "Section 4", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-CE-LANG-01",
+          "severity_hint": "high",
+          "applies_to": "3C 规格表、保修条款与安全信息",
+          "rule": "3C 的规格、保修与安全信息也必须有阿拉伯语版本；不能只在营销页做阿语而让规格与保修条款只有英文。",
+          "why": "通信与信息技术设备技术法规第 5(2) 条要求数据说明以阿拉伯语为准；阿语义务覆盖的是「数据说明」与安全信息，正是买家最需要读懂的合同性内容。",
+          "fix": "规格表、保修条款、退换政策与结算说明都提供阿语版本（可与英文并列），并保证两版内容一致。",
+          "signals": ["arabic", "العربية", "english only", "spec sheet", "warranty"],
+          "source": {
+            "type": "official",
+            "title": "SASO《通信与信息技术设备技术法规》（决定 196）第 5(2) 条：数据说明须阿语且以阿语为准",
+            "url": "https://www.saso.gov.sa/ar/Laws-And-Regulations/Technical_regulations/Documents/TR-Communications-and-Information-Technology-Devices.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-LANG-02",
+          "severity_hint": "medium",
+          "applies_to": "阿语版本文案",
+          "rule": "阿语不能是机翻：型号、系列名、功能名保留原文，描述性文案由母语者重写。",
+          "why": "机翻阿语会被本地买家立即识别；型号与功能名机翻后还会导致站内搜索与售后对不上。",
+          "fix": "品牌名/系列名/型号保持原文；描述性文字交母语者改写，避免逐字直译。",
+          "signals": ["machine translation", "google translate", "translated from"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（阿语本地化质量边界）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CE-LANG-03",
+          "severity_hint": "medium",
+          "applies_to": "语言切换与默认语言",
+          "rule": "阿语与英语双语并列，语言切换入口固定在页头；只做英文在本地是合规缺口。",
+          "why": "英语是必要的商务共同语言，但阿语是法定语言（《治国基本法》第 1 条）且是准入要求。两者都要有，切换入口不能藏在页脚。",
+          "fix": "页头固定「العربية / English」切换；默认语言可按访问地区判断，但要保证任一版本信息完整。",
+          "signals": ["language switcher", "bilingual", "english", "عربي"],
+          "source": {
+            "type": "official",
+            "title": "《治国基本法》（皇家令 A/90）第 1 条：国家语言为阿拉伯语",
+            "url": "https://www.shura.gov.sa/wps/wcm/connect/ShuraArabic/internet/Laws+and+Regulations/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-LANG-04",
+          "severity_hint": "low",
+          "applies_to": "规格、日期与计量",
+          "rule": "规格符号与数字统一：用西阿拉伯数字 0–9，频率 MHz/GHz、容量 mAh/Wh、功率 W、防护 IP 代码。",
+          "why": "沙特电商页面普遍使用 0–9；东阿拉伯数字（٠١٢٣）混用会造成读价与读规格错误。计量单位须用公制。",
+          "fix": "价格、日期、规格统一 0–9 与公制单位；型号与序列号用 <span dir=\"ltr\"> 包裹避免 bidi 错乱。",
+          "signals": ["٠١٢٣", "mah", "ghz", "ip68", "memory"],
+          "source": {
+            "type": "official",
+            "title": "SASO《通信与信息技术设备技术法规》第 4(4) 节：设计与制造须使用 SI 单位",
+            "url": "https://www.saso.gov.sa/ar/Laws-And-Regulations/Technical_regulations/Documents/TR-Communications-and-Information-Technology-Devices.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-CE-LANG-05",
+          "severity_hint": "medium",
+          "applies_to": "中文直译的 3C 品类词",
+          "rule": "3C 品类词用本地通行说法，不用中文直译。",
+          "why": "「移动电源」直译成 mobile power supply、「充电宝」直译成 treasure，本地搜索完全匹配不到；直译词也让买家判断不出产品类别。",
+          "fix": "power bank（باور بانك）、wireless earbuds（سماعات لاسلكية）、charger（شاحن）、smartwatch（ساعة ذكية）、tablet（جهاز لوحي）。",
+          "signals": ["mobile power supply", "charge treasure", "hand machine", "selfie stick"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（3C 品类词本地化）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "name": "产品规格与准入",
+      "source_sections": ["Section 5", "Section 6", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-CE-SPEC-01",
+          "severity_hint": "high",
+          "applies_to": "含无线模块的设备（手机、平板、手表、耳机、路由）",
+          "rule": "含无线模块的设备销售前须取得 CST 设备许可，页面应能给出许可与合格证书编号。",
+          "why": "CST RT12 §5.1 要求设备须符合 CST 发布并经其批准的技术规范方可在沙特境内使用；《通信与信息技术法》第 26(1) 条把流通不符合规范设备列为违反情形，第 27(1)(a) 条罚款上限 25,000,000 里亚尔。",
+          "fix": "规格区写「CST approved — CoC No. XXXX」，并附 CST 标签实拍；未取证就先不上架。",
+          "signals": ["cst", "citc", "wireless", "bluetooth", "wifi", "5g", "型号核准"],
+          "source": {
+            "type": "official",
+            "title": "CST 设备许可条例 RT12 第 5.1 节",
+            "url": "https://www.cst.gov.sa/en/regulations-and-licenses/regulations/Document-1582"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-SPEC-02",
+          "severity_hint": "high",
+          "applies_to": "带无线模块设备的进口与销售主体",
+          "rule": "进口并销售通信与 IT 设备的主体必须是持有效商业登记（CR）的沙特公司或机构；境外卖家不能自己当进口人。",
+          "why": "CST RT12 §9.1.1 明文要求进口人须为沙特公司/机构且 CR 经营活动包含通信与 IT 设备；这是「能否直接跨境卖」的关键门槛，也是与小家电 SABER 路径最大的差别。",
+          "fix": "页面披露履约主体与进口人（沙特 CR 主体），或明确说明由本地合作方进口；不要把跨境直邮写成「本地现货」。",
+          "signals": ["ships from", "local stock", "importer", "fulfilled by", "الشحن من"],
+          "source": {
+            "type": "official",
+            "title": "CST 设备许可条例 RT12 第 9.1.1 节：进口人须为持 CR 的沙特主体",
+            "url": "https://www.cst.gov.sa/en/regulations-and-licenses/regulations/Document-1582"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-SPEC-03",
+          "severity_hint": "high",
+          "applies_to": "充电器、数据线、带插头的电源类 3C",
+          "rule": "宣称 USB-C 时须确认符合统一充电端口要求：SASO IEC 62680-1-2:2023 与 SASO IEC 62680-1-3:2023。",
+          "why": "SABER 首页公告（2026-11-29 抓取）载明统一充电端口决定自 2026-05-01 起适用于数码相机、电子阅读器、便携音箱、键盘、鼠标、便携导航、便携扬声器与无线路由器，并要求在生效前符合上述两项标准。",
+          "fix": "规格区写「USB-C (SASO IEC 62680-1-2/-1-3 compliant)」并保留检测报告；只有物理接口相同不等于符合标准。",
+          "signals": ["usb-c", "usb type-c", "lightning", "charging port", "منفذ"],
+          "source": {
+            "type": "official",
+            "title": "SABER 平台公告：统一充电端口决定 2026-05-01 生效，适用 SASO IEC 62680-1-2/-1-3:2023",
+            "url": "https://saber.sa/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-SPEC-04",
+          "severity_hint": "medium",
+          "applies_to": "全部 3C SKU 的标准引用",
+          "rule": "引用技术法规附件中的标准号时要用现行版本；旧号已被替换的不要继续写。",
+          "why": "SABER 公告载明《通信与信息技术设备技术法规》附件 (1) 中的 SASO CITC GEN-002 已被 SASO 3114:2026 取代；写旧标准号会被认证机构退回，也让买家质疑专业度。",
+          "fix": "标准号与版本在规格区列出，并在发版前核对 SASO 技术法规页面的最新附件。",
+          "signals": ["gen-002", "saso 3114", "standard", "iec", "合规标准"],
+          "source": {
+            "type": "official",
+            "title": "SABER 平台公告：SASO CITC GEN-002 已被 SASO 3114:2026 取代",
+            "url": "https://saber.sa/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-SPEC-05",
+          "severity_hint": "medium",
+          "applies_to": "电池、充电与防护等级表述",
+          "rule": "电池容量用 mAh/Wh、功率用 W、防护用 IP 代码；不用「all-day battery」「fast charge」代替数字。",
+          "why": "形容词无法在阿语与英语两版间保持一致，也无法比较；一旦涉及续航或充电速度的可核查声称，还落入《电子商务法》第 11(a) 条需举证的范畴。",
+          "fix": "写「5,000 mAh / 19.5 Wh, 25 W USB-C PD, IP68」并注明测试条件。",
+          "signals": ["all-day battery", "fast charge", "long lasting", "بطارية"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（规格表达）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "port",
+      "name": "接口、兼容与版本",
+      "source_sections": ["Section 3", "Section 6", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-CE-PORT-01",
+          "severity_hint": "high",
+          "applies_to": "充电器、适配器、数据线与移动电源",
+          "rule": "充电类产品的接口与协议要写全：接口形态、协议（USB-C PD 等）、最大功率与是否随附线材。",
+          "why": "统一充电端口要求落地后，接口只是最低门槛；买家真正要判断的是「这根线能不能给我这台机器满速充电」。写不全就会变成退货理由。",
+          "fix": "写「USB-C, USB PD 3.0, up to 65 W, cable included」。",
+          "signals": ["charger", "adapter", "cable", "power delivery", "شاحن"],
+          "source": {
+            "type": "official",
+            "title": "SABER 公告：统一充电端口与 SASO IEC 62680-1-2/-1-3:2023",
+            "url": "https://saber.sa/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-PORT-02",
+          "severity_hint": "high",
+          "applies_to": "进口 3C 的插头与电压适配",
+          "rule": "沙特使用 220–240 V、60 Hz，插头为 G 型（三脚英式）；页面要说明随附插头类型与电压范围。",
+          "why": "插头与电压不匹配是跨境 3C 最高频的到货投诉；把美规插头直接发到沙特，买家无法使用。",
+          "fix": "写「220–240 V, 60 Hz, UK Type G plug included」，多地区版本要给对应插头清单。",
+          "signals": ["110v", "120v", "us plug", "eu plug", "voltage", "قابس"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（插头与电压适配）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CE-PORT-03",
+          "severity_hint": "medium",
+          "applies_to": "型号、地区版本与盒内清单",
+          "rule": "写清沙特版型号、盒内清单与保修适用地区；只给美版或欧版型号，买家无法判断频段与插头是否适用。",
+          "why": "同一产品在不同地区有不同型号与频段支持；型号不清会导致买家买到不能用的版本。",
+          "fix": "规格区给「Model: XXXX (KSA version)」，并逐项列盒内配件。",
+          "signals": ["model", "version", "box contents", "in the box", "الطراز"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（区域版本表述）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CE-PORT-04",
+          "severity_hint": "medium",
+          "applies_to": "配件、外设与跨设备产品",
+          "rule": "兼容性给具体清单，不写「compatible with all devices」。",
+          "why": "无边界兼容声明既无法举证（触及《电子商务法》第 11(a) 条），也会直接带来退货；配件类退货率对这句话最敏感。",
+          "fix": "列明确的兼容型号或系统版本区间，并给「不支持」的清单。",
+          "signals": ["compatible with all", "universal", "works with any", "متوافق"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 11(a) 条：虚假与误导性陈述禁止",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "name": "保修与售后服务",
+      "source_sections": ["Section 5", "Section 6", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-CE-WAR-01",
+          "severity_hint": "high",
+          "applies_to": "全部 3C SKU 的保修宣传",
+          "rule": "保修信息须在缔约前说明期限、承保主体、起算点与承保范围；不能只写「warranty included」。",
+          "why": "《电子商务法》第 7(f) 条要求缔约前说明保修信息（如有）；第 10(1) 条又把电子广告认定为合同不可分割部分并具法律约束力，页面上写的保修期会被直接主张。",
+          "fix": "写「2-year warranty by [主体], from delivery date, covers hardware defects; excludes water damage」，并链到完整条款。",
+          "signals": ["warranty", "guarantee", "ضمان", "warranty period"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 7(f) 条与第 10(1) 条",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-WAR-02",
+          "severity_hint": "high",
+          "applies_to": "跨境卖家的「全球联保」表述",
+          "rule": "「global warranty / international warranty」在沙特往往无法兑现；写不清承保主体会直接变成售后纠纷。",
+          "why": "品牌全球保修通常要求在本国有授权服务网络；跨境卖家没有本地服务点时，买家送修会被拒。第 7(f) 条要求说明的是可执行的保修信息，不是品牌口号。",
+          "fix": "改写为可执行的路径：「repair via our Riyadh partner」或「return to seller within 30 days」；做不到本地联保就不要写。",
+          "signals": ["global warranty", "international warranty", "worldwide warranty", "ضمان عالمي"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（跨境保修可执行性）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CE-WAR-03",
+          "severity_hint": "medium",
+          "applies_to": "标价明显低于官方渠道的 3C 卖家",
+          "rule": "低价 3C 要说明货源与保修路径；不能既不给来源也不给保修。",
+          "why": "低于官方价且无来源说明，既可能是灰色渠道，也会让买家合理怀疑真伪；一旦涉假还触及《电子商务法》第 11(b) 条（伪造或无权使用的商标）。",
+          "fix": "披露授权链或货源类型（官方授权 / 平行进口），并明确保修由谁承担。",
+          "signals": ["cheapest", "below retail", "gray market", "أرخص"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 11(b) 条：伪造或无权使用的标识与商标",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-CE-WAR-04",
+          "severity_hint": "medium",
+          "applies_to": "维修、换机与延保服务",
+          "rule": "维修与换机的时限、寄修运费承担方、备用机安排要写清。",
+          "why": "售后承诺与实际处理能力不一致时，买家会以《电子商务法》第 7(f) 条与第 10(1) 条主张；写清责任划分能减少纠纷。",
+          "fix": "写「repair within 14 business days; shipping covered by seller for defects in first 30 days」。",
+          "signals": ["repair", "replacement", "service center", "صيانة"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（售后条款颗粒度）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付、分期与 trade-in",
+      "source_sections": ["Section 1", "Section 6", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-CE-PAY-01",
+          "severity_hint": "high",
+          "applies_to": "结算区与商品页支付区",
+          "rule": "3C 高客单结算必须支持 mada，并与 Visa/Mastercard、Apple Pay 并列展示。",
+          "why": "2025 年电子支付占零售（个人）支付笔数 85%，全年 146 亿笔，增长主要来自 national payment system「mada」的 POS 与电商交易（SAMA）。3C 客单价高，缺 mada 直接损失转化。",
+          "fix": "支付图标行把 mada 放首位；结算页不因支付方式加收额外费用。",
+          "signals": ["visa", "mastercard", "apple pay", "mada", "payment"],
+          "source": {
+            "type": "official",
+            "title": "SAMA 新闻稿（2026-04-12）：2025 年电子支付占零售个人支付 85%",
+            "url": "https://www.sama.gov.sa/en-US/MediaCenter/News/pages/news-1139.aspx"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-PAY-02",
+          "severity_hint": "high",
+          "applies_to": "价格展示与结算页",
+          "rule": "3C 价格须含 15% VAT，并给含运费的总价。",
+          "why": "VAT 自 2020-07-01 起为 15%（ZATCA）；《电子商务法》第 7(d) 条要求缔约前给出含全部费用与税费、含运费的总价。高客单下 15% 的差额足以改变购买决策。",
+          "fix": "商品卡直接给含税价（SAR 4,299.00，VAT inclusive），结算页不再追加税费。",
+          "signals": ["before vat", "exclusive of vat", "plus vat", "excl. tax"],
+          "source": {
+            "type": "official",
+            "title": "ZATCA《About Value Added Tax》：2020-07-01 起税率 15%",
+            "url": "https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-Vat.aspx"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "分期与 BNPL 表述",
+          "rule": "分期写期数与每期金额，避免 interest/利息字样；只放图标回答不了「我每期付多少」。",
+          "why": "BNPL 在沙特接受度高，但买家需要知道每期实际金额与资格条件；用利息式表述也不符合本地分期产品的实际结构。",
+          "fix": "写「4 × SAR 150 with [provider]」或「تقسيط على 4 دفعات بقيمة 150 ر.س」，FAQ 写资格与逾期规则。",
+          "signals": ["installment", "bnpl", "tabby", "tamara", "interest", "تقسيط"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（分期表述）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CE-PAY-04",
+          "severity_hint": "medium",
+          "applies_to": "trade-in 与以旧换新",
+          "rule": "以旧换新要写清估值规则、成色判定与旧机数据清除责任。",
+          "why": "3C 以旧换新在本地增长快，但折抵金额的判定标准若不透明，会变成价格争议；旧机数据清除责任不清还会触及隐私预期。",
+          "fix": "写「估值按型号/成色/功能三档，最终以到货检测为准；旧机数据由我们按 PDPL 要求清除」。",
+          "signals": ["trade-in", "trade in", "exchange old", "استبدال"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（trade-in 条款颗粒度）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送、退换与渠道",
+      "source_sections": ["Section 1", "Section 6"],
+      "rules": [
+        {
+          "id": "SA-CE-LOG-01",
+          "severity_hint": "high",
+          "applies_to": "结算页地址表单",
+          "rule": "地址表单按国家地址六项设计（楼号/街道/次级号/区/5 位邮编/城市），或支持 4 字母+4 数字短地址。",
+          "why": "SPL 的国家地址由这六项构成，短地址为 4 字母 + 4 数字；按「省/市/区/详细地址」设计的表单收不到可用地址，末端配送会直接失败。",
+          "fix": "字段改为 Building No. / Street / Secondary No. / District / Postal Code / City，并允许填 Short Address。",
+          "signals": ["postcode", "zip code", "postal code", "national address", "العنوان الوطني"],
+          "source": {
+            "type": "official",
+            "title": "SPL 国家地址（National Address）构成与服务",
+            "url": "https://splonline.com.sa/en/national-address-1/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-LOG-02",
+          "severity_hint": "high",
+          "applies_to": "退货政策页与商品页",
+          "rule": "无理由退货按收货后 7 天表述，并写清例外与退货运费承担方。",
+          "why": "《电子商务法》第 13(1) 条给消费者收货后 7 天内解约权（商品未使用、未受益），解约费用默认由消费者承担，另有约定从约定；第 13(2) 条列了定制、已使用软件音像、报刊等例外。",
+          "fix": "写「7-day return from delivery, unused, original packaging; return shipping by customer unless agreed otherwise」，并列例外品类。",
+          "signals": ["return policy", "refund", "7 days", "إرجاع"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 13 条：7 天解约权与例外",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-LOG-03",
+          "severity_hint": "high",
+          "applies_to": "高单价 3C 的配送说明",
+          "rule": "高单价 3C 要写清是否需本人签收、是否含运输险与丢件处理流程。",
+          "why": "3C 丢件与调包的损失金额高，买家在下单前会专门找这几条；不写就流向有写的竞品。",
+          "fix": "写「signature required; insured up to SAR X; report damage within 48 hours with photos」。",
+          "signals": ["signature", "insured", "lost package", "damaged", "تأمين"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（高单价配送条款）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CE-LOG-04",
+          "severity_hint": "medium",
+          "applies_to": "有门店或授权渠道的品牌",
+          "rule": "线上与线下渠道的价格、库存与保修差异要在页面说明，不能让买家自己猜。",
+          "why": "本地 3C 渠道（Jarir、Extra 等）与线上价格常不同；不说明差异，买家会到店比价后放弃线上单。",
+          "fix": "写「online-exclusive price, in-store price may differ」并说明保修由谁承担。",
+          "signals": ["in-store", "showroom", "retail price", "فرع"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（渠道价格差异）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CE-LOG-05",
+          "severity_hint": "medium",
+          "applies_to": "订单状态与物流追踪",
+          "rule": "订单页要给承运商、追踪号与查询入口，并说明派送前会电话联系。",
+          "why": "沙特末端配送高度依赖电话与国家地址；只写「shipped」不解决问题，买家最关心「能不能追上」。",
+          "fix": "订单页给承运商名、追踪号与链接；说明需保持手机畅通。",
+          "signals": ["tracking", "track order", "courier", "تتبع الشحنة"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（末端配送与追踪）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "认证、隐私与本地信任",
+      "source_sections": ["Section 5", "Section 6", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-CE-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "全部 3C SKU 的认证表述",
+          "rule": "认证要写编号与覆盖型号：CST 设备许可/CoC 编号、SASO 技术法规符合、CST 标签；不能只写「certified」。",
+          "why": "《通信与信息技术法》第 26(1) 条把流通不符合 CST 规范的设备列为违反情形，第 27(1)(a) 条罚款上限 25,000,000 里亚尔；没有编号的「certified」既不能自证，也可能构成第 26(3) 条的误导性数据。",
+          "fix": "规格区写「CST CoC No. XXXX · SASO TR compliant」，并附标签与证书实拍。",
+          "signals": ["certified", "certificate", "cst", "saso", "conformity", "认证"],
+          "source": {
+            "type": "official",
+            "title": "《通信与信息技术法》（皇家法令 M/106）第 26(1)/26(3)/27(1)(a) 条",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/Law-of-Telecommunications-and-Information-Technology.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "账号注册、下单与 Cookie",
+          "rule": "收集个人数据前须提供隐私政策，并在收集点告知法律依据、目的、必填/选填区分、披露对象与跨境传输。",
+          "why": "PDPL 第 12 条要求制定隐私政策并在收集前提供；第 13 条要求收集时告知法律依据、目的（区分必填与选填）、控制者身份与地址、披露对象及是否跨境传输、不提供的后果与权利。罚则上限 5,000,000 里亚尔（第 36 条）。",
+          "fix": "注册与结算页内嵌简短告知并链到完整政策；营销勾选默认不勾，拒绝后仍可下单（第 7 条）。",
+          "signals": ["privacy policy", "cookie", "consent", "sign up", "سياسة الخصوصية"],
+          "source": {
+            "type": "official",
+            "title": "PDPL（皇家法令 M/19，SDAIA 官方英译 V2）第 12/13 条",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-TRUST-03",
+          "severity_hint": "high",
+          "applies_to": "页脚与 About 页",
+          "rule": "网店须披露服务提供者名称、地址、联系方式与商业登记（CR）名称与编号（如有）。",
+          "why": "《电子商务法》第 6(a)-(c) 条把这些列为必须披露的信息；第 15 条要求商人把网店登记进商业登记簿。3C 高客单场景下，这条是买家判断「是不是正规店」的第一道门槛。",
+          "fix": "页脚给「名称 · 地址 · 电话 · 邮箱 · CR No.」，并链到可核验的登记信息。",
+          "signals": ["about us", "contact", "cr number", "registered", "عن الشركة"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 6 条与第 15 条",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-TRUST-04",
+          "severity_hint": "medium",
+          "applies_to": "评价、评分与媒体测评",
+          "rule": "评价与测评引用须可溯源；编造评价同时触及《电子商务法》第 11(a) 条。",
+          "why": "第 11(a) 条禁止虚假或误导性陈述，判断看整体印象；伪造评价或把付费测评写成独立测评，属典型误导。",
+          "fix": "引用真实评价并保留来源；付费合作内容标注「paid partnership」。",
+          "signals": ["reviews", "rated", "best seller", "testimonial", "تقييم"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 11(a) 条",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": ["Section 1", "Section 6", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-CE-SVC-01",
+          "severity_hint": "high",
+          "applies_to": "全部页面的支持入口",
+          "rule": "必须提供 WhatsApp 一键联系，并同时给电话与电邮入口。",
+          "why": "WhatsApp 是沙特最常用的通讯工具；3C 的售前参数咨询与售后故障判断都靠它，只有表单或只有电话会让大量咨询流失。",
+          "fix": "页脚与联系页并列「WhatsApp（wa.me/9665XXXXXXXX）· Call · Email」，并标注服务时段与时区。",
+          "signals": ["whatsapp", "wa.me", "live chat", "contact us", "واتساب"],
+          "source": {
+            "type": "internal",
+            "title": "本文 Section 1 数字环境与 Section 6 CTA（WhatsApp 为主渠道）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-CE-SVC-02",
+          "severity_hint": "medium",
+          "applies_to": "页脚与联系页电话",
+          "rule": "电话与 WhatsApp 用 +966 格式，且号码必须真实可拨。",
+          "why": "手机为 +966 5X XXX XXXX、固话为 +966 11 XXX XXXX；缺位号码或模板占位符等同没有联系方式。",
+          "fix": "上线前实测拨通与 WhatsApp 可达；号码变更时同步改页脚、联系页与发票模板。",
+          "signals": ["+966", "phone", "call us", "tel:", "اتصل بنا"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（号码格式与可达性）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CE-SVC-03",
+          "severity_hint": "medium",
+          "applies_to": "客服时段与 SLA 说明",
+          "rule": "客服时段写清并注明 AST（UTC+3），显式标出周五主麻暂停时段。",
+          "why": "政府周日至周四办公、周末周五周六；周五中午聚礼前后不办公。写「7×24」而实际无人响应，会让买家认为店是假的。",
+          "fix": "写「Sun–Thu 9:00–18:00 AST (UTC+3); Fri 12:00–14:00 closed」，并把响应时限写成可兑现的区间。",
+          "signals": ["24/7", "support hours", "working hours", "initial response time", "ساعات العمل"],
+          "source": {
+            "type": "official",
+            "title": "SPA（2013-06-23）：政府工作周周日至周四、周末周五周六；私营部门法定周休周五",
+            "url": "https://www.spa.gov.sa/1123097"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-CE-SVC-04",
+          "severity_hint": "low",
+          "applies_to": "客服语言能力说明",
+          "rule": "客服语言能力要如实写：阿语与英语是最低组合，中文客服只作为加分项标注。",
+          "why": "把「支持所有语言」写成宣传点，实际值班只有中文客服，会让本地买家在售后环节彻底失联。",
+          "fix": "写「Support in العربية and English, 09:00–18:00 AST」，有中文客服再单列。",
+          "signals": ["support in", "languages", "multilingual", "خدمة العملاء"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（客服语言表述）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "brand",
+      "name": "品牌语气与本地化边界",
+      "source_sections": ["Section 2", "Section 5", "Section 6"],
+      "rules": [
+        {
+          "id": "SA-CE-BRAND-01",
+          "severity_hint": "medium",
+          "applies_to": "全球品牌与本地子品牌",
+          "rule": "全球品牌进入沙特时，品牌名与型号保留原文，本地化只做描述性内容与视觉适配。",
+          "why": "品牌名与型号被翻译后，买家无法与全球评测、售后系统对应；本地化应作用于描述层而非标识层。",
+          "fix": "标识层保留拉丁原文；描述层由母语者重写；阿语版把品牌名用 <span dir=\"ltr\"> 包裹。",
+          "signals": ["brand name", "translated brand", "العلامة التجارية"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（品牌标识与描述的分层）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CE-BRAND-02",
+          "severity_hint": "medium",
+          "applies_to": "产品名、系列名与功能名",
+          "rule": "功能名不要自造阿语词，用本地电商已在用的说法；自造词会让搜索与售后对不上。",
+          "why": "功能名是买家搜索与客服沟通的锚点；自造词既搜不到，也会在售后沟通中造成歧义。",
+          "fix": "沿用本地通行词（如 شحن سريع = fast charging）；不确定时保留英文并加阿语解释。",
+          "signals": ["feature name", "series", "功能", "ميزة"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（功能名本地化）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CE-BRAND-03",
+          "severity_hint": "high",
+          "applies_to": "最高级与性能宣称",
+          "rule": "「world's fastest」「100% secure」「unhackable」这类无法举证的绝对化表述一律改掉。",
+          "why": "《电子商务法》第 11(a) 条禁止虚假或误导性陈述，判断看整体印象；可核查的事实性声称还须能提出依据。3C 的性能与安全宣称正是最容易被抽查的一类。",
+          "fix": "改成可核验的具体表述：「up to 65 W charging (tested with X)」「AES-256 encryption」；有测试报告才写排名。",
+          "signals": ["world's fastest", "best", "100% secure", "unhackable", "no.1"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 11(a) 条：虚假与误导性陈述禁止",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CE-BRAND-04",
+          "severity_hint": "medium",
+          "applies_to": "节庆与送礼场景",
+          "rule": "节庆内容用家庭、馈赠与实用场景；不要用宗教符号或国家符号做促销装饰。",
+          "why": "斋月后段与两大节日是 3C 送礼高峰，但宗教文本、国旗与两圣寺图像用于促销属严重不当（沙特国旗含清真言）。",
+          "fix": "用礼盒、家庭场景、阿语贺卡表达节庆；视觉元素用几何纹样与灯光，不用宗教书法与国旗。",
+          "signals": ["ramadan sale", "eid offer", "gift", "هدية", "رمضان"],
+          "source": {
+            "type": "editorial",
+            "title": "本文 Section 5 文化禁忌与国家库 Section 5",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": ["Section 4", "Section 6"],
+      "rules": [
+        {
+          "id": "SA-CE-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "产品页首屏",
+          "rule": "首屏必须回答「卖什么、为什么选你、下一步做什么」，不能只有品牌 logo 和轮播图。",
+          "why": "沙特互联网渗透率 99.0%、移动连接相当于总人口 140%，首屏几乎都在手机上完成决策；只有轮播图等于把最贵的版面浪费掉。",
+          "fix": "首屏一句价值主张 + 主 CTA（Buy now / Chat on WhatsApp）+ 信任条（CST CoC、官方保修、阿语客服）。",
+          "signals": ["welcome to", "shop now", "discover more", "home"],
+          "source": {
+            "type": "internal",
+            "title": "本文 Section 1 数字环境与 Section 6 信息层级",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-CE-CONT-02",
+          "severity_hint": "medium",
+          "applies_to": "规格区与对比模块",
+          "rule": "对比表要给同口径参数，并注明测试条件；不做「我们的更好」这类无基准比较。",
+          "why": "无基准的比较无法举证，落入《电子商务法》第 11(a) 条的误导性陈述；同口径参数才帮买家做决策。",
+          "fix": "对比表列出双方型号、同一测试标准与条件；不适用的项留空而不是填「N/A」糊过去。",
+          "signals": ["compare", "vs", "better than", "مقارنة"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 11(a) 条",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-CE-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "CTA 与促销话术",
+          "rule": "用阿语 CTA 与服务型措辞，避免倒计时式催促。",
+          "why": "本地高客单场景对「Hurry!」「Only 2 left!」这类紧迫感反效果明显；服务承诺（保修、退货、本地支持）更能推动下单。",
+          "fix": "主 CTA「اطلب الآن」「أضف إلى السلة」；辅以「ضمان سنتين」「إرجاع مجاني خلال 7 أيام」。",
+          "signals": ["hurry", "last chance", "only left", "limited time"],
+          "source": {
+            "type": "editorial",
+            "title": "本文 Section 6 CTA 与语气",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CE-CONT-04",
+          "severity_hint": "low",
+          "applies_to": "页脚与法务链接",
+          "rule": "法务链接要给阿语版本，并保证链接可达；坏链的空「Terms」比不写更伤信任。",
+          "why": "阿语是法定语言，只有英文的法务页在本地构成缺口；同时坏链会被读作「这家店不打算履约」。",
+          "fix": "页脚并列「الشروط والأحكام / Terms」「سياسة الخصوصية / Privacy」，上线前跑一遍链接检查。",
+          "signals": ["terms", "privacy", "shipping policy", "الشروط"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（法务页可达性）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    }
+  ]
+}
