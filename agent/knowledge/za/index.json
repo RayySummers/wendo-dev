@@ -1,0 +1,894 @@
+{
+  "market": "ZA",
+  "market_name": "南非",
+  "version": "2026-11-29-v0.2",
+  "category": "small_appliances",
+  "category_name": "小家电",
+  "scope": "只适用于南非市场的小家电（厨房电器、清洁电器、环境电器、个护电器）。覆盖 CPA 68/2008 的展示价、商品说明与六个月默示保证，ECTA 25/2002 第 7 章的在线披露与七日冷却期，POPIA 4/2013 的电子直销与隐私，以及 NRCS LOA 与 LMA 计量要求。不含 3C 数码的 ICASA 型号核准；合规判定不在本文件，由 knowledge/legal/za/rules.v0.1.json 负责。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "ZA-LANG-01",
+          "severity_hint": "medium",
+          "applies_to": "全部 SKU 标题、卖点、条款与页脚",
+          "rule": "全站统一英式拼写与 DD/MM/YYYY 日期格式，不要英美混用。",
+          "why": "南非教育体系与官方文书沿用英式英语（colour / centre / organise / catalogue）；同一页出现 color 与 colour，或日期一处写 06/03/2026 一处写 March 6, 2026，本地读者会直接判断这是没做过校对的机翻站。",
+          "fix": "统一 colour、centre、organise、catalogue、travelled、jewellery；日期写 06/03/2026 或 6 March 2026，不要写 March 6, 2026。",
+          "signals": [
+            "color",
+            "center",
+            "organize",
+            "catalog",
+            "jewelry",
+            "mm/dd"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 3/4",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-LANG-02",
+          "severity_hint": "high",
+          "applies_to": "中文站、双语页与多语导航",
+          "rule": "中文站必须有一比一完整的英文版本；不要用机器翻译凑齐 11 种官方语言。",
+          "why": "南非有 11 种官方语言，但英语是商务与电商的共同语；只做中文页会把绝大多数本地买家挡在门外，而用机翻铺 isiZulu、Sesotho 版本，错误比缺版本更伤信任。",
+          "fix": "英文作默认语言，并保证价格、保修、退货、客服这些交易信息全部可读；确要做多语时按客群逐语种人工校对，未校对的语种先不上线。",
+          "signals": [
+            "isizulu",
+            "official languages",
+            "sesotho",
+            "xitsonga",
+            "google translate"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 3/4",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-LANG-03",
+          "severity_hint": "medium",
+          "applies_to": "养生壶、电炖锅、破壁机等中文命名品类",
+          "rule": "中文直译的品类名要换成南非电商在用的英文品类词。",
+          "why": "养生壶直译成 Health Pot、电炖锅直译成 Stew Cooker，既进不了本地搜索词，也说不清这是什么东西；南非家电搜索用 glass kettle、slow cooker、high-speed blender、air fryer。",
+          "fix": "养生壶改 Multifunction Glass Kettle；电炖锅改 Slow Cooker；破壁机改 High-Speed Blender；电煮锅改 Electric Cooker；品类导航与站点搜索词保持一致。",
+          "signals": [
+            "health pot",
+            "stew cooker",
+            "wall breaking machine",
+            "food menu",
+            "multi cooker"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地电商品类词观察）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-LANG-04",
+          "severity_hint": "high",
+          "applies_to": "容量、重量、尺寸、功率标注与包装",
+          "rule": "数量与尺寸一律用 SI 公制标示；英制或中文单位只能作为公制之后的附注。",
+          "why": "LMA 9/2014 s.34(4)-(6) 规定进口商品若以规定以外单位标示数量，须同时以规定单位（SI）标示等值，否则不得进口；只写「斤」「寸」「磅」而不写公制，清关与页面两头都站不住。",
+          "fix": "写 1,8 L、24 cm、1,5 kg、1 800 W、230 °C；确需并列时把公制放前面（1,8 L / 1,9 qt），字号不得大于公制。",
+          "signals": [
+            "oz",
+            "inch",
+            "inches",
+            "lb",
+            "lbs",
+            "fahrenheit",
+            "斤"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Legal Metrology Act 9 of 2014 s.34(4)-(6)：非规定计量单位须同时标示 SI 等值",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/37661gon385.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-LANG-05",
+          "severity_hint": "medium",
+          "applies_to": "社媒文案、促销 banner 与客服话术",
+          "rule": "南非英语口语只能用在社媒与聊天语气里，不得进入规格、条款与时效承诺。",
+          "why": "eish、lekker、howzit、yebo 用对了很亲切，但 now now 在南非英语里可能指马上也可能指过一会儿；把它写进配送时效或退款时限，等于自己制造争议。",
+          "fix": "社媒可用 Lekker、Howzit、Eish；规格与条款用标准英语；时效一律写具体天数（Dispatched within 2–3 working days），不要用 now now / just now。",
+          "signals": [
+            "now now",
+            "just now",
+            "eish",
+            "howzit",
+            "yebo",
+            "ag no man"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 2/3",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "信任与合规资质",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "ZA-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "适用强制规范的家电（SANS 60335 系列安全等）",
+          "rule": "适用强制规范的家电要先取得 NRCS 授权书（LOA）才能进口或供应，页面写 LOA 编号与对应型号。",
+          "why": "NRCS Act 5/2008 s.14(1)-(2) 要求未符合强制规范的商品不得进口、销售或供应，实务上以 NRCS 签发的 LOA 为凭；SANS 标准由 SABS 发布，但发证的是 NRCS，写成「SABS approved」既不对号也不是准入凭证。",
+          "fix": "规格区写「NRCS Letter of Authority no. …（model …）」并附铭牌图；没有 LOA 就先删掉「已认证」类表述，取证后再上架。",
+          "signals": [
+            "loa",
+            "nrcs",
+            "compulsory specification",
+            "sans 60335",
+            "letter of authority"
+          ],
+          "source": {
+            "type": "official",
+            "title": "National Regulator for Compulsory Specifications Act 5 of 2008 s.14(1)-(2)：强制规范商品须由 NRCS 签发授权书（LOA）",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/312167280.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-TRUST-02",
+          "severity_hint": "medium",
+          "applies_to": "全部电器的规格区与包装",
+          "rule": "规格区要写 230V / 50Hz 与 Type M / Type N（SANS 164）插头，并说明随箱是否含转换头。",
+          "why": "南非市电 230V / 50Hz，插座以老式大三圆脚 Type M 为主、新建与翻新逐步改用六角三方脚 Type N（SANS 164-2）；写成英式三脚或美规两脚，买家一眼判断买回来插不上。",
+          "fix": "写「230V / 50Hz · Type M / Type N plug (SANS 164)」；宽压产品写「Input: 100–240V, 50/60Hz」，并注明盒内是否含转换头。",
+          "signals": [
+            "110v",
+            "120v",
+            "uk plug",
+            "2-pin",
+            "two-pin",
+            "us plug",
+            "eu plug"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（南非 SANS 164 插头与 230V 供电）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-TRUST-03",
+          "severity_hint": "high",
+          "applies_to": "B2B 页面、供应商资料与 About 页",
+          "rule": "面向企业买家时要给 B-BBEE 等级、证书编号与签发机构，不能只写「B-BBEE compliant」。",
+          "why": "南非的采购与招标普遍按 B-BBEE 记分卡评估供应商，等级是可核的采购条件；把它写成一句口号或贴个徽章，B2B 买家在尽调阶段就会把你排除。",
+          "fix": "写「B-BBEE Level 4 contributor · certificate no. … · issued by …（IRBA-registered auditor）」并附证书 PDF；B2C 页面不必展示，但不要把 B-BBEE 当装饰图案。",
+          "signals": [
+            "b-bbee",
+            "bee certificate",
+            "level contributor",
+            "procurement",
+            "scorecard"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 5/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-TRUST-04",
+          "severity_hint": "medium",
+          "applies_to": "页脚、联系页与保修页",
+          "rule": "页脚要给南非本地地址、可回拨电话、客服邮箱与本地支付网关标识。",
+          "why": "团队知识库的信任信号清单里，纯线上无实体存在的品牌信任度最低；本地地址、可回拨号码与 PayFast / Ozow 这类本地网关标识，是买家判断出了事找不找得到人的直接依据。",
+          "fix": "页脚写约翰内斯堡 / 开普敦 / 德班的实体地址、+27 XX XXX XXXX、support 邮箱与服务时间 SAST，并列出协会会员（ACA、ASA）与本地支付标识。",
+          "signals": [
+            "johannesburg",
+            "cape town",
+            "durban",
+            "aca",
+            "asa"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-TRUST-05",
+          "severity_hint": "medium",
+          "applies_to": "新品页、首页与社会证明模块",
+          "rule": "社会证明要可核对：真实评价、本地买家图、平台评分；不要自封「South Africa's No.1」。",
+          "why": "南非买家在尝试新品牌前几乎必读评价，WhatsApp 群与本地社区口碑的权重高于广告；自封第一既没有依据，也可能落入 CPA s.41(3)(a) 对地位、隶属、赞助或批准的虚假陈述。",
+          "fix": "接入可追溯的评价（带型号与日期）、本地买家实拍与 Takealot 或 Google 评分；没有本地评价时先做小批量试用与真实晒单，不要编评分。",
+          "signals": [
+            "review",
+            "testimonial",
+            "rating",
+            "bestseller",
+            "trusted",
+            "no.1"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "价格、税与促销表达",
+      "source_sections": [
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "ZA-PRICE-01",
+          "severity_hint": "high",
+          "applies_to": "商品卡、详情页与结算页",
+          "rule": "每件商品都要在展示处标出兰特价格，且结账价不得高于展示价。",
+          "why": "CPA s.23(3) 要求零售商展示待售商品时同时展示以兰特表示的价格，线上展示同样适用；s.23(6) 进一步禁止收取高于展示价的金额，同时展示多个价格时不得高于最低者。",
+          "fix": "商品卡与详情页直接写 R1 299,00（或 R1,299.00，全站只选一种）；运费与附加费在进入结算前可见，结算页不得再加价。",
+          "signals": [
+            "zar",
+            "displayed price",
+            "price at checkout",
+            "hidden fee",
+            "admin fee"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.23(6)：不得收取高于展示价的金额",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-PRICE-02",
+          "severity_hint": "high",
+          "applies_to": "划线价、Save RXX、闪购与比价模块",
+          "rule": "折扣与划线价必须有真实、可核对的基准价。",
+          "why": "CPA s.41(3)(f) 把「存在特定价格优势」列为需要证明的陈述；先抬价再打折、或拿从未成交过的价格当原价，都属于无法自证的虚假价格优势。",
+          "fix": "写「Was R1 499,00 — now R1 299,00（ends 30 November）」并保留最近 30 天的实际成交记录；没有基准就只写现价，不要造原价。",
+          "signals": [
+            "was r",
+            "save r",
+            "usual price",
+            "up to %",
+            "price drop"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.41(3)(f)：价格优势陈述须有真实基准",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-PRICE-03",
+          "severity_hint": "high",
+          "applies_to": "价格区、结算页与订单确认邮件",
+          "rule": "标价要含 15% VAT，订单确认要分列税前金额、税额与含税总额。",
+          "why": "CPA s.26(2)-(3) 要求每笔交易提供书面记录，至少含单价、数量、税前总价、税额与含税总价；把 VAT 留到结算页才加，既违反展示价要求，也让买家无法核对。",
+          "fix": "价格旁注明 Incl. 15% VAT；订单确认按 Item / Qty / Unit price / Subtotal (excl. VAT) / VAT 15% / Total 分列，并给公司 VAT 号。",
+          "signals": [
+            "vat",
+            "excl vat",
+            "excluding vat",
+            "tax invoice",
+            "subtotal"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.26(2)-(3)：交易记录须分列税前价、税额与含税总价",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-PRICE-04",
+          "severity_hint": "medium",
+          "applies_to": "限时价、限量抢购与 while stocks last 文案",
+          "rule": "以某价格宣传的商品必须真的能按该价格供应；写限量就要写清数量与适用范围。",
+          "why": "CPA s.30(1) 禁止以让消费者误解可供应量的方式宣传特定价格；广告明示了供应量限制的，就必须在该限度内按该价格供货，否则就是诱饵广告。",
+          "fix": "写「Limited to 50 units at this price · while stocks last · ends 30 November」；售罄后立即下架该价格或改成到货通知，不要留一个买不到的价格继续引流。",
+          "signals": [
+            "while stocks last",
+            "limited stock",
+            "sold out",
+            "only 2 left",
+            "backorder"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.30(1)：不得以误导可供应量的方式宣传价格",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付与结算习惯",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "ZA-PAY-01",
+          "severity_hint": "high",
+          "applies_to": "结算页与商品页支付区",
+          "rule": "结算区要同时给卡、EFT 与本地网关：PayFast、Ozow、SnapScan、Zapper，并明确 3D Secure。",
+          "why": "团队知识库显示南非在线支付以信用卡 / 借记卡与 EFT 为主，SnapScan、Zapper 等本地工具广泛使用，3D Secure 是强制安全标准；只放 PayPal 或单一国际卡通道，会在结算前流失大量买家。",
+          "fix": "加购按钮附近放支付图标行「Visa / Mastercard · EFT · PayFast · Ozow · SnapScan · Zapper · 3D Secure」，并在 FAQ 说明各方式的到账时间。",
+          "signals": [
+            "payfast",
+            "ozow",
+            "snapscan",
+            "zapper",
+            "eft",
+            "3d secure"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 1/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-PAY-02",
+          "severity_hint": "high",
+          "applies_to": "结算页、条款页与支付安全说明",
+          "rule": "网站要披露支付方式与支付、个人信息的安保程序，安全表述必须与实际措施一致。",
+          "why": "ECTA s.43(1) 把「支付方式」与「支付及个人信息的安保程序与隐私政策」列为电商网站必须披露的 17 项之二；写 100% secure 而实际没有加密与访问控制，既违反披露要求也触及 POPIA s.19 的安保义务。",
+          "fix": "写「Payments are processed by PayFast; card details never touch our servers; checkout uses 3D Secure」，并链到隐私政策与退款争议入口。",
+          "signals": [
+            "payment methods",
+            "security policy",
+            "secure checkout",
+            "100% secure",
+            "privacy policy"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Electronic Communications and Transactions Act 25 of 2002 s.43(1)：须披露支付方式与安保程序",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "EFT 转账付款流程与订单确认",
+          "rule": "EFT 付款要给唯一 reference、到账时限与未到账处理，不要让买家自己猜钱去哪了。",
+          "why": "EFT 在南非是主流付款方式之一，但它是手动转账：没有唯一 reference，财务对不上账，订单就卡在已付款未发货；这也是本地客服投诉最集中的环节。",
+          "fix": "下单后立即给银行账户、账户名、金额与「Reference: ORDER-XXXX」，写明「Orders are released within 1 business day of cleared funds」，并给上传付款证明的入口。",
+          "signals": [
+            "reference",
+            "bank transfer",
+            "proof of payment",
+            "cleared funds",
+            "bank details"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 1",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-PAY-04",
+          "severity_hint": "medium",
+          "applies_to": "lay-by / lay-bye 分期取货与预订类交易",
+          "rule": "做 lay-by 就要写清首付比例、期限、保管与违约退场条款。",
+          "why": "lay-by 是南非零售长期存在的分期取货方式，收入不稳定的客群用得多；只写 pay in instalments 而不写首付、期限和取消时怎么退，纠纷时双方都没有依据。",
+          "fix": "写「Lay-by: 20% deposit · 3 monthly payments · 90 days · goods stored until paid in full · cancellation refunds payments less a stated storage fee」，并在条款页单列。",
+          "signals": [
+            "lay-by",
+            "laybye",
+            "deposit",
+            "instalment",
+            "storage fee"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（南非零售 lay-by 惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送与退换",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "ZA-LOG-01",
+          "severity_hint": "high",
+          "applies_to": "配送承诺、预售与缺货处理",
+          "rule": "订单要在收到后 30 天内履行，无法供货时必须立即通知并在 30 天内退款。",
+          "why": "ECTA s.46(1)-(3) 规定供应者须在收到订单后 30 天内履行（除非另有约定），逾期经 7 日书面通知后消费者可撤销；无法供货时须立即通知，并在通知后 30 天内退款。",
+          "fix": "商品页写清发货窗口（Dispatched within 2 working days）；缺货当天发邮件说明并给「等货 / 退款」两个选项，退款在 30 天内完成。",
+          "signals": [
+            "30 days",
+            "dispatch",
+            "delivery delay",
+            "out of stock",
+            "lead time"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Electronic Communications and Transactions Act 25 of 2002 s.46(1)-(3)：30 日内履行与缺货退款",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-LOG-02",
+          "severity_hint": "high",
+          "applies_to": "退货政策页与商品页",
+          "rule": "线上订单必须写明 7 天无理由撤销权：收到货 7 天内可退，只可收直接退货运费，30 天内全额退款。",
+          "why": "ECTA s.44(1)-(3) 赋予线上消费者收到商品后 7 天内无理由、无违约金撤销交易的权利（服务为缔约后 7 天内），唯一可收费用是直接退货成本，已付款项须在撤销后 30 天内退还。",
+          "fix": "退货页第一节写「Your right to cancel: 7 days from delivery under section 44 of ECTA」，并写清如何发起、退货地址与退款时限；不要把这项法定权利写成商家善意提供的 7 天退货。",
+          "signals": [
+            "7 days",
+            "cooling off",
+            "change of mind",
+            "return shipping",
+            "section 44"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Electronic Communications and Transactions Act 25 of 2002 s.44(1)-(3)：七日冷却期与 30 日退款",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-LOG-03",
+          "severity_hint": "medium",
+          "applies_to": "配送方式、追踪与客服话术",
+          "rule": "要写明承运商与追踪入口：The Courier Guy、PostNet、Pargo 取件点。",
+          "why": "南非的末端配送高度依赖这几家本地网络，买家熟悉它们的取件与改约流程；只写 we ship fast 而不说谁送、怎么查，买家无法预期，物流问题会全部压到客服。",
+          "fix": "FAQ 写「We ship via The Courier Guy; tracking is emailed within 24 hours」，并提供 Pargo 取件点与 PostNet 柜台两种选项。",
+          "signals": [
+            "courier guy",
+            "pargo",
+            "postnet",
+            "tracking",
+            "waybill"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（南非本地承运商与取件网络）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-LOG-04",
+          "severity_hint": "medium",
+          "applies_to": "运费门槛、配送区域与大家电说明",
+          "rule": "免运门槛要写适用区域；乡镇与偏远地区、大件家电要单独说明附加费与自提方案。",
+          "why": "约翰内斯堡、开普敦、德班三大都市圈的配送成本与时效和乡镇、农场地区差别很大；一句无条件的 Free delivery 到了乡镇要么赔钱要么临门加价，两种都会引发投诉。",
+          "fix": "写「Free delivery on orders over R950 within Gauteng / Cape Town / Durban metro; outlying areas from R120; large appliances by quote」，并给自提点选项。",
+          "signals": [
+            "free delivery",
+            "delivery fee",
+            "rural delivery",
+            "outlying area",
+            "remote area"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（南非都市圈与乡镇配送差异）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-LOG-05",
+          "severity_hint": "high",
+          "applies_to": "保修页、售后政策与商品页",
+          "rule": "要写明 6 个月法定质量保证：不合格可退货，并由买家选择修理、更换或全额退款。",
+          "why": "CPA s.56(2)-(3) 规定交付后 6 个月内商品不符合适用性、品质、无缺陷与耐用要求时，消费者可无违约金退货，由供应者承担风险与费用，并由消费者选择修理、更换或全额退款；修理后 3 个月内同一缺陷未修复或出现新缺陷的，须更换或退款。",
+          "fix": "保修页写「6-month statutory warranty under section 56 of the CPA — repair, replacement or full refund at your choice」，并把这段放在厂商保修之前。",
+          "signals": [
+            "6 months",
+            "implied warranty",
+            "statutory warranty",
+            "repair or replace",
+            "defective"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.56(2)-(3)：六个月默示保证与修理、更换、退款选择权",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "ZA-SVC-01",
+          "severity_hint": "high",
+          "applies_to": "页脚、商品页与购物车挽回",
+          "rule": "客服至少给 WhatsApp 与电邮或表单两个入口，并标 SAST 服务时间。",
+          "why": "WhatsApp 在南非事实上是国民通信工具，团队知识库把它列为首选 CTA 与客服渠道；但只留 WhatsApp 会让不用它的企业买家无路可走，没有服务时间则无法判断何时能收到回复。",
+          "fix": "页脚并列「WhatsApp us（wa.me/27XXXXXXXXX）· Email · Contact form」，标 Mon–Fri 08:00–17:00 SAST。",
+          "signals": [
+            "whatsapp",
+            "wa.me",
+            "live chat",
+            "email us",
+            "sast"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-SVC-02",
+          "severity_hint": "high",
+          "applies_to": "页脚、联系页与保修页的电话号码",
+          "rule": "电话号码要给完整的 +27 号码（0XX XXX XXXX，共 10 位），不要留缺位模板号。",
+          "why": "南非号码是 10 位国内格式，国际写法在 +27 后去掉首位 0；写成 +27 11 123 456 或 +27 000 000 000 会被本地买家识别为假号或没填完的模板，直接削弱信任。",
+          "fix": "换成真实的 +27 11 XXX XXXX（豪登）、+27 21 XXX XXXX（开普敦）或 +27 31 XXX XXXX（德班），并在页脚、联系页、保修页保持一致。",
+          "signals": [
+            "+27",
+            "tel:",
+            "call us",
+            "phone number"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（南非 10 位编号计划与区号）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-SVC-03",
+          "severity_hint": "high",
+          "applies_to": "订阅框、结算页营销同意与短信 / 邮件列表",
+          "rule": "电子直销必须逐项取得事先同意：默认不勾选、不与下单捆绑、每次通信给免费的反对机会。",
+          "why": "POPIA s.69(1)-(2) 原则上禁止未经同意的电子直销（含自动呼叫、传真、短信、邮件），只有取得同意，或属既有客户且同时满足 s.69(3) 三项条件（联系方式在销售情境中取得、只推销自身类似产品、收集时与每次通信都给免费无门槛的反对机会）才可进行。",
+          "fix": "订阅勾选框默认空白、单独成项、不与下单绑定；隐私页写清目的、保存期限与退订方式（回复 STOP 或邮件退订链接）。",
+          "signals": [
+            "opt in",
+            "marketing consent",
+            "unsubscribe",
+            "newsletter",
+            "direct marketing"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Protection of Personal Information Act 4 of 2013 s.69(1)-(2)：电子直销须事先同意",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013popi.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-SVC-04",
+          "severity_hint": "high",
+          "applies_to": "促销邮件、短信与 WhatsApp 群发",
+          "rule": "每条直销通信都要写明发送者身份与可提出停止接收的地址或联系方式。",
+          "why": "POPIA s.69(4) 要求任何直销通信载明发送者（或代发者）身份，以及可向其提出停止接收请求的地址或其他联系方式；ECTA s.45(1) 也要求未请求商业讯息提供退订选项，缺落款的群发既违法也难以自证已获同意。",
+          "fix": "邮件与短信固定落款「Sent by <公司名>, <地址>, <邮箱> · Reply STOP to opt out」，WhatsApp 群发首条即写公司名与退订方式。",
+          "signals": [
+            "opt out",
+            "stop sms",
+            "sender identity",
+            "unsolicited",
+            "reply stop"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Protection of Personal Information Act 4 of 2013 s.69(4)：直销通信须载明发送者与停止接收渠道",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013popi.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "name": "文化语境与节庆",
+      "source_sections": [
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "ZA-CUL-01",
+          "severity_hint": "high",
+          "applies_to": "全部图片、视频、KOL 选择与品牌故事",
+          "rule": "种族与种族隔离历史是零容忍区：素材里的多样性必须真实，不能拿种族做卖点或刻板印象。",
+          "why": "南非的种族隔离（apartheid）历史使种族、肤色与身份成为最敏感的议题；团队知识库明确要求营销素材中的种族多样性必须真实和尊重，任何被视为种族歧视或刻板印象的表述都会直接引爆舆情。",
+          "fix": "人物素材按真实客群构成选角并保留授权；不用 township 做猎奇背景、不做非洲风装饰化拼贴、不把某一族群当成默认客群。",
+          "signals": [
+            "township",
+            "apartheid",
+            "black-owned",
+            "coloured",
+            "racial stereotype"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 5",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CUL-02",
+          "severity_hint": "high",
+          "applies_to": "文案、评论区运营与借势营销",
+          "rule": "土地、犯罪与政党政治不进营销；Afrikaans 的使用要考虑历史联想。",
+          "why": "土地问题与历史、身份和不平等紧密相连，犯罪话题容易被读成居高临下的评判，ANC / EFF 等政党话题带强烈情感；Afrikaans 对一部分人有文化意义、对另一部分人有痛苦的历史联想，不确定时优先用英语。",
+          "fix": "促销日历与文案避开这些议题；确需提及治安时只说具体防护措施（如 signature on delivery），不做城市治安评价。",
+          "signals": [
+            "anc",
+            "eff",
+            "land reform",
+            "crime",
+            "afrikaans",
+            "expropriation"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 5/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CUL-03",
+          "severity_hint": "medium",
+          "applies_to": "品牌故事、About 页与企业社会责任",
+          "rule": "Ubuntu 与社区投入要写成可核对的事实（本地就业、本地采购、培训），不要停在 we care。",
+          "why": "Ubuntu 强调人与人之间的尊重、尊严与相互责任，团队知识库把它列为品牌差异化的核心；南非消费者能识别浮夸营销，空泛的社区口号反而降低可信度。",
+          "fix": "写「12 staff employed at our Johannesburg warehouse; 30% of packaging sourced from local suppliers」这类可核数字；体育（橄榄球、足球、板球）是安全话题，但不要把某项运动绑定到某一族群。",
+          "signals": [
+            "ubuntu",
+            "community",
+            "rugby",
+            "cricket",
+            "springboks",
+            "csr"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 5/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CUL-04",
+          "severity_hint": "medium",
+          "applies_to": "促销日历与节庆 banner",
+          "rule": "促销日历要覆盖 Black Friday、Heritage Day 与 12 月中至 1 月中的停摆期。",
+          "why": "团队知识库记录 Black Friday 2025 同比增长 43%、70% 通过移动端成交；同时 12 月中旬至 1 月中旬和复活节期间商务活动大幅减少，把大促或发货承诺压在这段时间会直接违约。",
+          "fix": "11 月做 Black Friday（移动端优先）、9 月 24 日 Heritage Day 做 braai 场景、12 月中至 1 月中提前公告发货与客服时窗，复活节前一周截单。",
+          "signals": [
+            "black friday",
+            "heritage day",
+            "braai",
+            "festive season",
+            "easter"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 2/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "ZA-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首页与品类落地页首屏",
+          "rule": "首屏要回答卖什么、为什么选你、下一步做什么，并为小屏优化。",
+          "why": "团队知识库显示超过 90% 的南非互联网用户通过移动设备上网；首屏只放 Welcome to our store 等于把最贵的版面用来打招呼，买家会直接返回搜索结果。",
+          "fix": "首屏一句价值主张 + 主 CTA + 信任条（LOA、6-month warranty、本地退货地址）；首屏图片按移动端裁切检查一遍。",
+          "signals": [
+            "welcome to",
+            "hero",
+            "mobile first",
+            "banner"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CONT-02",
+          "severity_hint": "medium",
+          "applies_to": "全站文案与客服模板",
+          "rule": "清掉中式英语模板句，换成自然的南非商务英语。",
+          "why": "Welcome to call us for any question、Please kindly reply ASAP 这类句子南非读者看得懂，但会立刻暴露是机翻；团队知识库把这一批表达列为高频错误模式。",
+          "fix": "Welcome to call us 改 Get in touch；Please kindly reply ASAP 改 We look forward to hearing from you；Quality is our life 改 Quality you can trust；每段只留一个 CTA。",
+          "signals": [
+            "please kindly",
+            "welcome to call",
+            "hope for your early reply",
+            "quality is our life",
+            "don't hesitate"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 4",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "品类导航与筛选器",
+          "rule": "品类导航用买家真会搜的具体品类词，不要用 Healthy Living 这类空泛标签。",
+          "why": "空泛标签既不是本地搜索词，也无法说明产品差异；南非买家在 Takealot 与 Google 上直接搜 air fryer、kettle、steam iron、vacuum cleaner 这样的具体品类。",
+          "fix": "改成 Air Fryer、Kettle、Steam Iron、Vacuum Cleaner、Air Purifier、Hair Dryer，并与站点搜索词、广告关键词保持一致。",
+          "signals": [
+            "healthy living",
+            "home living",
+            "lifestyle",
+            "product catalog",
+            "kitchenware"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地电商品类词观察）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CONT-04",
+          "severity_hint": "high",
+          "applies_to": "商品卡与首屏价格 / 运费模块",
+          "rule": "价格、运费门槛与支付方式要在首屏可见；不要让买家到结算页才算总价。",
+          "why": "团队知识库把隐藏费用列为购物车放弃的主因之一，并记录约 71% 的潜在客户因支付网关问题放弃购物车；价格与支付选项前置是转化问题，不只是体验问题。",
+          "fix": "商品卡直接显示含 VAT 现价、运费门槛（Free delivery over R950）与支付图标；详情页给 Delivery & returns 折叠块。",
+          "signals": [
+            "shipping cost",
+            "delivery cost",
+            "total price",
+            "checkout",
+            "cart abandonment"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CONT-05",
+          "severity_hint": "medium",
+          "applies_to": "主 CTA、促销话术与倒计时组件",
+          "rule": "CTA 用温和明确的行动词，避免高压紧迫话术。",
+          "why": "团队知识库指出南非消费者偏好非侵入式 CTA，对 Hurry!、Limited time only! 这类高压手法反感，甚至可能引发对诈骗的警觉；假促销短信与诈骗电话的日常体验让紧迫话术格外刺眼。",
+          "fix": "主 CTA 写 Shop now / Browse / Chat with us on WhatsApp / Get a quote；促销写具体让利（Save R200）而不是闪烁的倒计时。",
+          "signals": [
+            "hurry",
+            "limited time",
+            "last chance",
+            "act now",
+            "buy now"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 4/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    }
+  ]
+}

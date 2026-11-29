@@ -1,0 +1,990 @@
+{
+  "market": "KE",
+  "market_name": "肯尼亚",
+  "category": "consumer_electronics",
+  "category_name": "3C 数码",
+  "version": "2026-11-29-v0.2",
+  "scope": "只适用于肯尼亚市场的 3C 数码（手机、平板、笔记本、穿戴、耳机、影像与配件）。带无线或通信模块的设备须先取得 CA 型式核准并贴 CA 标签，进口批次须完成 PVoC 并取得 CoC；账号注册与云服务须符合 DPA 2019 的收集前告知。不覆盖小家电的食品接触与厨房场景规则。本索引不复制法条正文，合规判定由 knowledge/legal/ke/rules.v0.1.json 负责。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "KE-CE-LANG-01",
+          "severity_hint": "medium",
+          "applies_to": "产品页标题、功能说明与售后条款",
+          "rule": "3C 页面统一英式拼写与日期格式，不要在同一页混用英美两种变体。",
+          "why": "肯尼亚正式文本以英式英语为规范；3C 页面里 colour 与 color 交替出现，本地买家会当成机翻预览，直接影响对正品的判断。",
+          "fix": "统一 colour / centre / organise / catalogue / travelled；日期写 12/03/2026 或 12 March 2026。",
+          "signals": [
+            "color",
+            "center",
+            "organize",
+            "catalog",
+            "licence",
+            "mm/dd"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CE-LANG-02",
+          "severity_hint": "medium",
+          "applies_to": "规格区、充电器参数与包装标签",
+          "rule": "电源与计量写 240V / 50Hz 与公制单位，英制只作括注。",
+          "why": "肯尼亚电网为 240V / 50Hz，法定计量体系为公制；主参数写 110V 或把 lbs / inches 当唯一单位，会让买家直接判断不能用或不专业。",
+          "fix": "写 Input 100–240V, 50/60Hz；尺寸 15.6 in (39.6 cm) 让公制在前；重量 1.4 kg。",
+          "signals": [
+            "110v",
+            "120v",
+            "60hz",
+            "240v",
+            "50hz",
+            "inches"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：肯尼亚电压与公制标注惯例",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-LANG-03",
+          "severity_hint": "high",
+          "applies_to": "型号字段、包装与保修卡",
+          "rule": "型号与地区版本必须写明，并与 CA 型式核准、包装标签上的型号逐字一致。",
+          "why": "同一机型常有 Global / China / UAE 等版本，频段与充电器规格不同；型号对不上时 CA 标签与实际设备不符，售后也无法按型号索赔。",
+          "fix": "规格区写 Model: [exact model code] (Kenya version)，并与 CA 核准证书、包装条码、保修卡四处一致。",
+          "signals": [
+            "global version",
+            "china version",
+            "model code",
+            "region code",
+            "part number"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：地区版本与型号一致性",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-LANG-04",
+          "severity_hint": "low",
+          "applies_to": "欢迎语、开箱页与社媒问候",
+          "rule": "斯瓦希里语问候只用于欢迎与致谢，不进入规格、保修与结算流程。",
+          "why": "Karibu / Asante / Sawa 能提升亲近感，但 3C 交易信息以英文为默认；把 Swahili 混进保修条款会降低可执行性。",
+          "fix": "首页写 Karibu — explore our phones；订单完成页写 Asante for choosing us；条款保持英文。",
+          "signals": [
+            "karibu",
+            "asante",
+            "sawa",
+            "pole pole",
+            "swahili greeting"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 4/5",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CE-LANG-05",
+          "severity_hint": "low",
+          "applies_to": "TikTok / Instagram 短视频与青年向活动",
+          "rule": "Sheng 只用于面向城市青年的非正式内容，不得进入商品页与售后话术。",
+          "why": "Sheng 是内罗毕城市青年的混合口语，本地品牌只在 youth campaign 使用；写进正式页面会让年长与农村受众觉得被排除。",
+          "fix": "短视频可用 Fiti / Hapo sawa 并配英文小字；商品页与保修恢复标准英语。",
+          "signals": [
+            "sheng",
+            "fiti",
+            "hapo sawa",
+            "niaje",
+            "brathe"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 5/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "name": "产品规格与兼容性",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "KE-CE-SPEC-01",
+          "severity_hint": "high",
+          "applies_to": "手机、平板、笔记本、随身 Wi-Fi、蓝牙与 Wi-Fi 设备的规格区",
+          "rule": "通信设备必须持有 CA 型式核准并展示带 CA 标志、设备类型与字母数字标识的核准标签。",
+          "why": "KICA 设备条例 2010 reg. 12(2) 要求供销售或自用的通信设备持有有效型式核准证书并清晰粘贴 CA 签发的标签；没有标签的设备在海关与市场抽检都会被扣。",
+          "fix": "规格区写 CA type approved — approval no. XXXXX, device type: [GSM/WLAN/Bluetooth]，并附机身或包装上的 CA 标签实拍。",
+          "signals": [
+            "ca type approval",
+            "ca label",
+            "type approval",
+            "communications authority",
+            "approval number"
+          ],
+          "source": {
+            "type": "official",
+            "title": "KICA (Importation, Type Approval and Distribution of Communications Equipment) Regulations 2010, reg. 12(2)（CA 型式核准标签）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/KenyaInformationandCommunicationsAct(No2of1998).pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-CE-SPEC-02",
+          "severity_hint": "high",
+          "applies_to": "进口手机、平板、路由、配件等 3C 批次的清关、预售与到货说明",
+          "rule": "进口 3C 批次须先完成 PVoC 并取得 CoC 才可上架，未获证书的批次不得写成可售库存。",
+          "why": "VoC Order 2005 要求清单内进口商品在原产国由指定机构完成符合性验证并取得 CoC，不符合肯尼亚标准的商品不得进入肯尼亚、须由进口商承担费用退运或销毁（para. 6(2)）。3C 走空运与快递比例高，先卖后补证会把销毁与退运成本转给买家。",
+          "fix": "详情页或 FAQ 写 PVoC Certificate of Conformity on request — CoC no. XXXXX, issued [date]；预售页写预计清关周数，不写 ready to ship。",
+          "signals": [
+            "pvoc",
+            "coc",
+            "certificate of conformity",
+            "import clearance",
+            "customs clearance"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Verification of Conformity to Kenya Standards of Imports Order 2005, para. 3 & 5（PVoC / CoC）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/StandardsActCap496.PDF"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-CE-SPEC-03",
+          "severity_hint": "high",
+          "applies_to": "盒内清单、充电器与配件区",
+          "rule": "写清盒内清单：充电器插头类型（Type G）、数据线规格、是否有耳机与保护壳。",
+          "why": "肯尼亚插座为 Type G（BS 1363 三方脚），很多进口机配 EU/US 插头；买家收到不匹配的充电器会直接退货，这也是本地评论区最常见的抱怨。",
+          "fix": "写 In the box: handset, Type G charger (240V), USB-C cable, case, SIM ejector；若不含充电器要显著标注。",
+          "signals": [
+            "type g",
+            "bs 1363",
+            "in the box",
+            "box contents",
+            "charger included"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：盒内清单与 Type G 插头",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-SPEC-04",
+          "severity_hint": "medium",
+          "applies_to": "网络频段、双卡与运营商兼容性说明",
+          "rule": "写清支持的网络制式与频段，并说明对 Safaricom、Airtel、Telkom 的兼容性。",
+          "why": "肯尼亚移动网络以 Safaricom 为主、Airtel 与 Telkom 并存，频段与双卡支持直接影响可用性；只写 4G/5G 而不写频段等于没回答。",
+          "fix": "写 4G LTE bands 3/7/20, 5G n78; dual SIM (nano + eSIM); compatible with Safaricom, Airtel and Telkom Kenya。",
+          "signals": [
+            "safaricom",
+            "airtel kenya",
+            "telkom",
+            "lte bands",
+            "dual sim",
+            "esim"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：本地运营商与频段兼容性",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-SPEC-05",
+          "severity_hint": "medium",
+          "applies_to": "电池、充电与防护等级参数",
+          "rule": "电池容量用 mAh/Wh、充电功率用 W、防护用 IP 代码，不用 all-day battery 一类形容替代数字。",
+          "why": "3C 买家在手机上横向比参数，形容词无法比较；续航与快充是本地停电与移动场景下的核心决策项。",
+          "fix": "写 5,000 mAh (19.5 Wh), 33W fast charge, IP54；续航写 tested 12 h video playback，不写 all-day。",
+          "signals": [
+            "mah",
+            "wh",
+            "fast charge",
+            "ip54",
+            "battery life"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：电池与防护参数写法",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "name": "保修与售后服务",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "KE-CE-WAR-01",
+          "severity_hint": "high",
+          "applies_to": "保修页、规格区保修栏与保修卡",
+          "rule": "保修须写期限、覆盖部件、是否含肯尼亚本地维修、索赔流程与所需凭证。",
+          "why": "只写 1-year warranty 无法执行：本地 3C 维修依赖授权服务点，买家要知道送哪里、带什么、多久能取；CPA 2012 下的默示担保也不能被条款削减。",
+          "fix": "写 12-month manufacturer warranty covering handset and battery; service at [centre], Nairobi; bring phone, receipt and CA label photo; turnaround 5–7 working days。",
+          "signals": [
+            "warranty period",
+            "limited warranty",
+            "serial number",
+            "repair centre",
+            "claim"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.5(3)（默示担保不得排除）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-CE-WAR-02",
+          "severity_hint": "high",
+          "applies_to": "渠道说明、卖家资质与序列号查询",
+          "rule": "必须区分官方授权渠道与水货（grey import），并给序列号或 IMEI 查询入口。",
+          "why": "本地 3C 市场水货比例高，无本地保修的机器常被当行货卖；Competition Act 2010 s.55(b)(ii) 也禁止就维修设施与备件可获得性作误导表示。",
+          "fix": "写 Authorised by [brand] Kenya — verify your IMEI at [link]；水货单独标注 Seller warranty only, no manufacturer warranty。",
+          "signals": [
+            "imei",
+            "grey import",
+            "parallel import",
+            "authorised dealer",
+            "seller warranty"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Competition Act 2010, s.55(b)(ii)（维修与备件可获得性）",
+            "url": "http://www.kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/CompetitionAct_No12of2010.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-CE-WAR-03",
+          "severity_hint": "medium",
+          "applies_to": "延保、碎屏险与以换代修服务",
+          "rule": "延保与意外损坏服务要写覆盖范围、次数、自付额与理赔时限。",
+          "why": "肯尼亚 3C 延保多由第三方或保险公司承保，条款差异大；只写 covers accidental damage 会在理赔时变成争议。",
+          "fix": "写 Covers 2 screen replacements per year; excess KSh 2,500 per claim; claim within 48 h via WhatsApp; exclude water damage。",
+          "signals": [
+            "extended warranty",
+            "accidental damage",
+            "screen replacement",
+            "excess",
+            "insurance"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：延保与意外损坏条款",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-WAR-04",
+          "severity_hint": "high",
+          "applies_to": "退换政策、翻新机与开箱机销售页",
+          "rule": "不得用 no refund / no warranty 覆盖法定权利，翻新与开箱机要单独写状态与保修。",
+          "why": "CPA 2012 s.5(3) 规定排除法定默示担保的条款无效；把翻新机按新机卖还会落入 s.12 的虚假表示范围。",
+          "fix": "写 This does not affect your statutory rights under the Consumer Protection Act 2012；翻新页写 Refurbished — Grade A, 6-month seller warranty, battery health ≥ 85%。",
+          "signals": [
+            "no refund",
+            "refurbished",
+            "open box",
+            "sold as is",
+            "statutory rights"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.5(3)（排除默示担保条款无效）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付、分期与 trade-in",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "KE-CE-PAY-01",
+          "severity_hint": "high",
+          "applies_to": "结算页、商品页分期模块与 M-Pesa 入口",
+          "rule": "高单价 3C 的主支付方式必须包含 M-Pesa（Lipa na M-Pesa），并显示 STK Push 的金额与收款方。",
+          "why": "3C 客单价远高于小家电，M-Pesa 占本地移动支付交易量九成以上；缺 M-Pesa 或不在页面上写清扣款金额与收款方，弃购率显著上升。",
+          "fix": "结算首屏写 Pay with M-Pesa — you will receive a prompt for KSh 54,999 to [Business] (Paybill 123456)，再列 Airtel Money 与银行卡。",
+          "signals": [
+            "m-pesa",
+            "lipa na m-pesa",
+            "stk push",
+            "paybill",
+            "airtel money"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 1/6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CE-PAY-02",
+          "severity_hint": "medium",
+          "applies_to": "分期付款、先享后付与设备融资模块",
+          "rule": "分期方案要写合作方、首付比例、期数、利率与实际月供，不写 0% 却不给条件。",
+          "why": "本地 3C 分期多通过 M-Pesa 生态的设备融资或银行卡分期完成，条件差异大；只放 logo 无法回答「每月付多少」。",
+          "fix": "写 12 months at KSh 4,999/month with 20% deposit via [partner]; total payable KSh 59,988; late payment fee applies。",
+          "signals": [
+            "installment",
+            "instalment",
+            "deposit",
+            "monthly payment",
+            "device financing"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：本地分期与设备融资披露",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "以旧换新与回收折抵页面",
+          "rule": "trade-in 估价要标明是预估价、最终价取决于检测，并写数据清除责任。",
+          "why": "3C 换机周期短，以旧换新是本地主力促销；把最高估价写成保证价会构成 CPA s.12 下的误导表示，旧机数据未清除则是隐私风险。",
+          "fix": "写 Estimated value up to KSh 18,000 — final price confirmed after inspection; we wipe your device with you present。",
+          "signals": [
+            "trade in",
+            "trade-in",
+            "estimated value",
+            "buyback",
+            "data wipe"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：以旧换新估价与数据清除",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-PAY-04",
+          "severity_hint": "high",
+          "applies_to": "下单确认、地址编辑与订单变更",
+          "rule": "付款前须给明确的接受步骤与更正机会，并写清取消与更改窗口。",
+          "why": "CPA 2012 s.31(2) 要求互联网协议订立前提供接受或拒绝机会以及更正错误的机会；3C 订单常含套餐、颜色、存储多个变量，一键下单最易出错。",
+          "fix": "保留可编辑的机型/容量/地址，设 Place order 确认页，并列明 2 小时内可免费取消。",
+          "signals": [
+            "place order",
+            "order review",
+            "edit order",
+            "cancel order",
+            "confirmation page"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.31(2)（互联网协议的接受与更正）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送、退换与渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "KE-CE-LOG-01",
+          "severity_hint": "high",
+          "applies_to": "高单价 3C 的配送说明与结算选项",
+          "rule": "高单价设备要给签收确认与保价选项，并写清丢件与损坏的处理流程。",
+          "why": "3C 单件价值高，boda boda 与自提点环节的丢件争议大；没有签收与保价说明，纠纷时商家与买家都无凭据。",
+          "fix": "写 Signature required on delivery; insured up to KSh 100,000; report damage within 24 h with photos。",
+          "signals": [
+            "signature required",
+            "insured",
+            "courier",
+            "lost parcel",
+            "delivery damage"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：高单价配送与保价",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-LOG-02",
+          "severity_hint": "medium",
+          "applies_to": "取件点、自提柜与门店自提",
+          "rule": "给 Jumia 自提站或门店自提选项，并写清取件期限与逾期退回。",
+          "why": "2024 年 Jumia 近六成订单来自农村，自提网络是触达无门牌地址买家的关键；3C 买家也偏好到店验机后带走。",
+          "fix": "写 Collect at [pick-up station] within 7 days — bring your order code and ID；逾期自动退回并退款。",
+          "signals": [
+            "jumia pickup",
+            "pick-up station",
+            "self-collect",
+            "store pickup",
+            "pickup code"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 1/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CE-LOG-03",
+          "severity_hint": "high",
+          "applies_to": "退换政策页与已激活设备条款",
+          "rule": "已激活或已拆封的 3C 退货条件要单独写，不得与未拆封商品共用一套规则。",
+          "why": "手机、耳机等激活后价值骤降，商家普遍限制退货；但限制必须以明示条款呈现，且不能剥夺 CPA 2012 下对缺陷商品的救济。",
+          "fix": "写 Unopened: 7-day return. Activated: exchange only for manufacturing defects within 7 days, subject to inspection；缺陷商品按法定救济处理。",
+          "signals": [
+            "activated",
+            "unopened",
+            "sealed",
+            "exchange only",
+            "restocking fee"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.5(3)（法定救济不得被条款排除）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-CE-LOG-04",
+          "severity_hint": "medium",
+          "applies_to": "库存、到货周期与门店自提可用性",
+          "rule": "库存状态按仓与门店分列，清关中的货不得标 In stock。",
+          "why": "CPA 2012 s.12(2)(h) 禁止明知无法交付时表示可获得；3C 缺货与清关延误频繁，混标现货会带来大量退款与投诉。",
+          "fix": "写 In stock — Nairobi warehouse (ships today) / Pre-order — arrives in 3 weeks / Out of stock；与门店库存分开显示。",
+          "signals": [
+            "in stock",
+            "pre-order",
+            "out of stock",
+            "warehouse",
+            "availability"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.12(2)(h)（可获得性表示）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-CE-LOG-05",
+          "severity_hint": "medium",
+          "applies_to": "订单状态页、短信与 WhatsApp 通知",
+          "rule": "给可自助查询的订单状态与运单号，不只写 we will contact you。",
+          "why": "本地配送依赖多家承运商与 boda boda，买家需要自己追踪；没有自助查询会把压力全部转到 WhatsApp 客服。",
+          "fix": "页脚放 Track order（订单号+手机号即可查），状态含 Confirmed / Cleared customs / Out for delivery / Delivered。",
+          "signals": [
+            "track order",
+            "order status",
+            "tracking number",
+            "dispatch",
+            "out for delivery"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：订单追踪信息架构",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "认证、隐私与本地信任",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "KE-CE-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "带无线或通信模块的 3C 产品的详情页与合规栏",
+          "rule": "不得在未获 CA 型式核准的设备上标 CA approved 或贴 CA 标签样式。",
+          "why": "KICA 设备条例 2010 reg. 12(2) 要求标签真实对应已核准型号；把 CA 标志当装饰图用，属于对监管批准的虚假表示，也会触发 CPA 2012 s.12(2)(a)。",
+          "fix": "只在已核准型号页放 CA 标志，并附核准号与设备类型；未核准就整段删掉，不写 CA ready。",
+          "signals": [
+            "ca approved",
+            "ca logo",
+            "type approved",
+            "approval certificate",
+            "compliance label"
+          ],
+          "source": {
+            "type": "official",
+            "title": "KICA (Importation, Type Approval and Distribution of Communications Equipment) Regulations 2010, reg. 12(2)（标签真实性）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/KenyaInformationandCommunicationsAct(No2of1998).pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-CE-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "账号注册、云服务开通与 APP 权限请求",
+          "rule": "注册账号与开通云服务前须说明收集哪些数据、用途、保存期限、第三方与查询更正渠道。",
+          "why": "DPA 2019 s.29 要求在收集前告知目的、接收方、控制者联系方式与数据主体权利；仅写 we value your privacy 不满足 s.25(b)/s.26(a) 的透明性要求。",
+          "fix": "注册页给短版告知并链到隐私政策：We collect your name, phone and IMEI to activate warranty and process M-Pesa payments；写 ODPC 投诉渠道。",
+          "signals": [
+            "privacy policy",
+            "personal data",
+            "odpc",
+            "data protection act",
+            "account registration"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Data Protection Act 2019, s.29（收集前告知清单）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/2019/TheDataProtectionAct__No24of2019.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-CE-TRUST-03",
+          "severity_hint": "high",
+          "applies_to": "页脚、About Us 与授权信息",
+          "rule": "页脚须给肯尼亚注册主体、本地地址、+254 电话与 CA 许可或授权关系。",
+          "why": "3C 水货与诈骗投诉集中，买家先用公司名与本地地址判断可信度；只有海外地址与 Gmail 的页面会被当成一次性卖家。",
+          "fix": "页脚写 [Company] Ltd · [Building], Nairobi · +254 20 XXX XXXX · CA licensed dealer no. XXXXX · support@[brand].co.ke。",
+          "signals": [
+            "nairobi office",
+            "licensed dealer",
+            "registered company",
+            "business address",
+            "verify seller"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：本地主体与授权信息披露",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-TRUST-04",
+          "severity_hint": "medium",
+          "applies_to": "评价区、评分展示与对比榜单",
+          "rule": "评分与评价必须可追溯（型号、日期、来源），不得编造星级或榜单名次。",
+          "why": "CPA 2012 s.12(2)(a)/(n) 禁止虚构背书与以歧义表述重大事实；3C 评论是本地转化的关键证据，假评分一旦被识破会连带整店失信。",
+          "fix": "显示 4.6/5 from 218 verified buyers (Jumia, last 90 days)，并链到原始评价页；没有就整块不展示。",
+          "signals": [
+            "reviews",
+            "rating",
+            "verified buyer",
+            "testimonial",
+            "bestseller"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.12(2)(a)（虚构背书与性能）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "KE-CE-SVC-01",
+          "severity_hint": "high",
+          "applies_to": "全站客服入口、售后工单与订单后跟进",
+          "rule": "WhatsApp Business 作为 3C 售后主渠道，并写清响应时间与送修流程。",
+          "why": "本地 3C 用户习惯用 WhatsApp 报修、传照片与确认取件；只给 email 工单会让保修索赔卡在第一步。",
+          "fix": "放 wa.me 链接写 Report a fault on WhatsApp — replies in 10 minutes (Mon–Sat, 8:00–18:00 EAT)，并附送修点地址。",
+          "signals": [
+            "whatsapp",
+            "wa.me",
+            "report a fault",
+            "response time",
+            "service centre"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 1/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CE-SVC-02",
+          "severity_hint": "high",
+          "applies_to": "联系我们页、发票与保修卡",
+          "rule": "客服电话须为 +254 号码，并注明营业时间按 EAT（东非时间）。",
+          "why": "本地买家靠 +254 号码与可查地址确认商家真实存在；写海外号码或不写时区，会让「几点有人」变成投诉点。",
+          "fix": "写 +254 20 XXX XXXX · Mon–Fri 8:30–17:30 EAT · Sat 9:00–13:00；客服与 WhatsApp 用同一号码。",
+          "signals": [
+            "+254",
+            "eat",
+            "east africa time",
+            "opening hours",
+            "hotline"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：本地电话与营业时区",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-SVC-03",
+          "severity_hint": "medium",
+          "applies_to": "维修时效、备用机与取机通知",
+          "rule": "写清送修检测时限、备用机政策与取机通知方式。",
+          "why": "3C 维修常需等配件，本地用户最关心「多久能拿回手机」；不写时限会把售后变成持续追问。",
+          "fix": "写 Diagnosis within 48 h; repair 5–7 working days; loan phone available on request; we notify you by SMS and WhatsApp。",
+          "signals": [
+            "repair turnaround",
+            "loan phone",
+            "diagnosis",
+            "pickup notice",
+            "service sla"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：维修时效与备用机",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-SVC-04",
+          "severity_hint": "medium",
+          "applies_to": "客服语言、FAQ 与说明书下载",
+          "rule": "客服与关键 FAQ 至少提供英语与斯瓦希里语，不设只有中文的售后入口。",
+          "why": "肯尼亚的商务语言环境是英语加斯瓦希里语；只有中文的说明书与客服会放大 CPA 2012 s.13(2) 里语言障碍导致显失公平的判断风险。",
+          "fix": "客服页写 Support in English & Kiswahili；说明书给英文 PDF 与 Swahili 摘要，中文仅作补充。",
+          "signals": [
+            "swahili support",
+            "english support",
+            "user manual",
+            "faq",
+            "kiswahili faq"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "brand",
+      "name": "品牌语气与本地化边界",
+      "source_sections": [
+        "Section 2",
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "KE-CE-BRAND-01",
+          "severity_hint": "medium",
+          "applies_to": "品牌 slogan、全球 campaign 与本地落地页",
+          "rule": "全球品牌语气可保留，但价格、库存、保修、支付与客服必须本地化。",
+          "why": "3C 品牌资产来自一致的全球语气与产品名；本地化预算投在交易与售后信息上回报最高，改 slogan 反而损失识别度。",
+          "fix": "保留原 slogan 与系列名，把本地信息写进价格、配送时效、保修网点与 M-Pesa 支付说明。",
+          "signals": [
+            "global campaign",
+            "slogan",
+            "brand voice",
+            "localised",
+            "kenya page"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：全球品牌语气的本地化边界",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-BRAND-02",
+          "severity_hint": "medium",
+          "applies_to": "产品名、功能名与描述性文案",
+          "rule": "产品名与系列名保留原文，只翻译描述性文字，不要机翻后直接上线。",
+          "why": "机型名被机翻后无法与 CA 核准型号、包装和搜索词对应；本地买家按型号搜索，错译直接损失流量。",
+          "fix": "写 [Original model name] — 6.7-inch display, 5,000 mAh battery；中文宣传语另写英文，不用翻译腔堆形容词。",
+          "signals": [
+            "machine translation",
+            "translated by",
+            "product name",
+            "series name",
+            "tagline"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：品牌与功能名翻译边界",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-BRAND-03",
+          "severity_hint": "high",
+          "applies_to": "横幅、对比页与达人脚本中的最高级宣称",
+          "rule": "world's best / No.1 / fastest 一类最高级必须有测试机构、样本与日期，否则改成可核对参数。",
+          "why": "CPA 2012 s.12(2)(c)/(n) 禁止声称达到并不具备的标准或品质，并以夸张表述重大事实；3C 参数可测，无法举证的形容词最容易被举报。",
+          "fix": "改成 DxOMark score 148 (tested March 2026) 或 33W charge, 0–60% in 30 min (internal test)；保留报告。",
+          "signals": [
+            "world's best",
+            "no.1",
+            "number one",
+            "fastest",
+            "best camera"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.12(2)(c)（虚假标准与品质声明）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-CE-BRAND-04",
+          "severity_hint": "medium",
+          "applies_to": "节庆促销、送礼场景与校园季",
+          "rule": "节庆促销按圣诞、复活节、斋月与开学季排期，宗教意象不得用于卖点。",
+          "why": "肯尼亚约 85% 基督徒、11% 穆斯林，3C 送礼高峰集中在圣诞与开学季；斋月日间促销或宗教梗会引发反弹。",
+          "fix": "12 月做 Christmas gifting、1 月与 9 月做 back-to-school、斋月做晚间 offer；素材不用宗教符号做装饰。",
+          "signals": [
+            "christmas",
+            "easter",
+            "ramadan",
+            "back to school",
+            "gifting"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 5/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "KE-CE-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首屏 banner、机型列表与移动端布局",
+          "rule": "首屏给机型、价格与主 CTA，公司介绍与奖项移到下方。",
+          "why": "约四分之三的肯尼亚用户用手机访问，首屏被品牌宣言占满会直接推高跳出；3C 决策靠型号、价格与保修三件事。",
+          "fix": "首屏写 [Model] · KSh 54,999 · 12-month warranty · Pay with M-Pesa，配正面产品图与 Compare 入口。",
+          "signals": [
+            "hero banner",
+            "above the fold",
+            "welcome to our store",
+            "mobile first",
+            "f-pattern"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CE-CONT-02",
+          "severity_hint": "high",
+          "applies_to": "按钮、弹窗与促销条文案",
+          "rule": "CTA 用邀请式表达，不用 Buy now or regret 一类高压句式。",
+          "why": "肯尼亚文化对高压销售有抵触，immediately / act fast 在本地读起来急躁无礼；柔和 CTA 更符合关系导向的决策习惯。",
+          "fix": "用 See the phone、Compare models、Chat with us on WhatsApp，删掉 Hurry 与 Last chance。",
+          "signals": [
+            "buy now",
+            "hurry",
+            "last chance",
+            "act fast",
+            "click here"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CE-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "规格对比表与参数折叠区",
+          "rule": "机型对比用固定行的参数表，容量、屏幕、相机、电池、充电、保修逐行对齐。",
+          "why": "本地买家在手机上横向比机，参数散在段落里无法比较；统一表格也避免把 240V 与 Type G 这类本地关键信息漏掉。",
+          "fix": "表格固定行 Display / Chipset / Camera / Battery / Charging / SIM / Warranty，每格只放数值与单位。",
+          "signals": [
+            "compare models",
+            "specifications",
+            "spec table",
+            "chipset",
+            "camera"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：参数对比表信息架构",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CE-CONT-04",
+          "severity_hint": "medium",
+          "applies_to": "容量、包装件数与存储版本描述",
+          "rule": "存储容量、盒内件数与净重给确切数字，不用 about / up to 修饰。",
+          "why": "WMA 1999 标签规则 r.8(1) 要求数量声明确切，不得使用约数词；写 up to 256 GB 或 approx. 1.2 kg 在抽检与售后核对时都无法对应。",
+          "fix": "写 256 GB storage (usable 238 GB)、2 pieces in box、1.2 kg；确有浮动就写测量条件与范围。",
+          "signals": [
+            "approximately",
+            "up to",
+            "approx",
+            "usable storage",
+            "net weight"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Weights and Measures (Labelling of Goods) Rules 1999, r.8(1)（数量声明确切）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/WeightsandMeasuresAct_Cap513.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-CE-CONT-05",
+          "severity_hint": "medium",
+          "applies_to": "页脚政策区与结算前告知",
+          "rule": "退换、保修、隐私与条款在结算前可点开，不藏在页脚小字里。",
+          "why": "CPA 2012 s.31(2) 要求在订立互联网协议前提供明确接受与更正机会，重大条款若只在页脚小字出现，很难证明消费者有机会知悉。",
+          "fix": "结算页在 Place order 上方放三行摘要并链接 Returns / Warranty / Privacy / Terms，勾选前可见。",
+          "signals": [
+            "terms and conditions",
+            "returns policy",
+            "footer links",
+            "checkout notice",
+            "before you pay"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.31(2)（成交前的告知与更正机会）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    }
+  ]
+}

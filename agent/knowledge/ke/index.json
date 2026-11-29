@@ -1,0 +1,888 @@
+{
+  "market": "KE",
+  "market_name": "肯尼亚",
+  "category": "small_appliances",
+  "category_name": "小家电",
+  "version": "2026-11-29-v0.2",
+  "scope": "只适用于肯尼亚市场的小家电（厨房电器、清洁电器、环境电器、个护电器）。受 KEBS 强制标准管制的品类须先取得标准标志许可，进口货须完成 PVoC 并取得 CoC；包装标签须有英文或斯瓦希里语、公制单位与肯尼亚进口商信息。本索引不复制法条正文，合规判定由 knowledge/legal/ke/rules.v0.1.json 负责。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "KE-LANG-01",
+          "severity_hint": "medium",
+          "applies_to": "全部 SKU 的标题、卖点、页脚与品类导航",
+          "rule": "面向肯尼亚的正式文案统一用英式拼写与日期格式，不要英美混用。",
+          "why": "肯尼亚英语教育以英式英语为规范，正式商务文本沿用 -our / -re / -ise；同一页里 color 与 colour 并存，本地读者会读成没校对过的机翻稿。",
+          "fix": "统一 colour / centre / organise / catalogue / travelled；日期写 12/03/2026 或 12 March 2026，不写 March 12, 2026。",
+          "signals": [
+            "color",
+            "center",
+            "organize",
+            "catalog",
+            "personalized",
+            "mm/dd"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-LANG-02",
+          "severity_hint": "high",
+          "applies_to": "产品包装、标签、规格区与随附说明书",
+          "rule": "包装上的法定声明必须用英文或斯瓦希里语（或两者并用），只有中文的标签不合规。",
+          "why": "WMA 1999 标签规则 r.7(2)(a) 要求法定声明使用英文或斯瓦希里语；只印中文的包装在清关与零售抽检时都会被拦下，买家也读不懂。",
+          "fix": "主标签用英文，可并列 Swahili（如 Net weight / Uzito halisi）；中文只作补充，不得替代英文或斯瓦希里语声明。",
+          "signals": [
+            "chinese label",
+            "swahili label",
+            "english label",
+            "net weight",
+            "uzito"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Weights and Measures (Labelling of Goods) Rules 1999, r.7(2)(a)（WMA Cap. 513）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/WeightsandMeasuresAct_Cap513.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-LANG-03",
+          "severity_hint": "high",
+          "applies_to": "规格表、包装数量与电力参数",
+          "rule": "规格与包装数量只用公制单位，英制不得作唯一单位。",
+          "why": "肯尼亚度量衡法以公制为法定计量体系，受管制商品标签须按公制标注；只写 lbs / inches 会与本地货架和 KEBS 抽检口径冲突。",
+          "fix": "写 1.8 L、700 W、2.4 kg、30 cm；尺寸可在公制后括注英制，如 30 cm (12 in)，顺序不能颠倒。",
+          "signals": [
+            "lbs",
+            "oz",
+            "inches",
+            "fahrenheit",
+            "gallon"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Weights and Measures (Labelling of Goods) Rules 1999, r.3(2)（公制标注）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/WeightsandMeasuresAct_Cap513.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-LANG-04",
+          "severity_hint": "low",
+          "applies_to": "首屏欢迎语、感谢页与社媒问候",
+          "rule": "斯瓦希里语问候只在欢迎与致谢处点到为止，不进入规格、保修与结算流程。",
+          "why": "Karibu / Asante / Sawa 能拉近距离，但本地读者期待交易信息用清楚英文；把 Swahili 混进条款会降低可执行性，年长受众尤其反感。",
+          "fix": "首屏写 Karibu — welcome to [brand]；订单完成页写 Asante for shopping with us；条款与金额只用英文。",
+          "signals": [
+            "karibu",
+            "asante",
+            "sawa",
+            "pole pole",
+            "swahili greeting"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 4/5",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-LANG-05",
+          "severity_hint": "medium",
+          "applies_to": "TikTok / Instagram 短视频与青年向促销",
+          "rule": "Sheng 只用于面向城市青年的非正式社媒内容，不得进入商品页、客服话术与保修条款。",
+          "why": "Sheng 是内罗毕等城市青年的斯瓦希里语与英语混合口语，本地品牌只在 youth campaign 里用；写进正式页面会让年长与农村受众觉得不被尊重。",
+          "fix": "短视频可用 Fiti、Hapo sawa 这类已广传的词并配英文小字；商品页与售后恢复标准英语。",
+          "signals": [
+            "sheng",
+            "fiti",
+            "hapo sawa",
+            "brathe",
+            "niaje"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 5/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "信任与合规资质",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "KE-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "受 KEBS 强制标准管制的小家电（电饭煲、电水壶、熨斗、插线板等）的包装与详情页",
+          "rule": "只有取得 KEBS 标准标志许可的型号才能展示 standardization mark，并写清许可对应的品牌与型号。",
+          "why": "Standards Act Cap. 496 s.10(6) 规定未获许可或商品不符合肯尼亚标准不得使用标准标志，s.10(8) 把违反许可条件定为犯罪；误用标志不是文案问题而是刑事风险。",
+          "fix": "规格区写 KEBS standardization mark — permit no. XXXXX, brand/model: XXX，并附包装实拍；未取证就先删标志图，不要写「KEBS certified」。",
+          "signals": [
+            "kebs",
+            "standardization mark",
+            "standard mark",
+            "ks mark",
+            "permit no"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Standards Act Cap. 496, s.10(6)（标准标志许可）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/StandardsActCap496.PDF"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "从中国或第三国进口的小家电批次与预售页面",
+          "rule": "进口小家电按 PVoC 取得 CoC 后才能宣传到货，未获 CoC 的批次不得写成可售库存。",
+          "why": "VoC Order 2005 要求清单内进口商品在原产国由指定机构完成符合性验证并取得 CoC；不合规商品须由进口商承担费用退运或销毁（para. 6(2)），先卖后补证会把清关与销毁成本转给买家。",
+          "fix": "商品页或 FAQ 写 PVoC Certificate of Conformity available on request — CoC no. XXXXX；预售页标注预计清关周数，不写「ready to ship」。",
+          "signals": [
+            "pvoc",
+            "coc",
+            "certificate of conformity",
+            "import clearance",
+            "mombasa port"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Verification of Conformity to Kenya Standards of Imports Order 2005, para. 3 & 5（PVoC / CoC）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/StandardsActCap496.PDF"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-TRUST-03",
+          "severity_hint": "medium",
+          "applies_to": "所有标注 KS 标准号的规格区与质检说明",
+          "rule": "宣称符合某 KS 标准前，先确认该品类已被公报为强制标准并核对标准号与版本年份。",
+          "why": "Standards Act s.9(2) 允许部长以公报命令指定日期后禁止销售不符合相应 KS 标准的商品；标准号或版本写错，等于自证没核对过。",
+          "fix": "有证书才写 Conforms to KS 1234:2020；不确定就写 Manufactured to [internal spec]，并把 KS 引用整段删掉。",
+          "signals": [
+            "ks 1234",
+            "kenya standard",
+            "compulsory standard",
+            "gazette notice",
+            "ks number"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Standards Act Cap. 496, s.9(2)（强制标准公报）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/StandardsActCap496.PDF"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-TRUST-04",
+          "severity_hint": "high",
+          "applies_to": "产品包装信息区与详情页参数表",
+          "rule": "包装须标制造商名称与地址、商品通用名称、净含量；境外制造再进口的还须标肯尼亚进口商名称与地址。",
+          "why": "WMA 1999 标签规则 r.7(1) 与 r.7(1) proviso (iii) 把这四项列为必备标注；缺进口商信息时消费者与监管方都找不到责任主体。",
+          "fix": "包装信息区分四行：Manufacturer / Importer（肯尼亚主体名+地址）/ Generic name / Net quantity，并与详情页参数表逐项对齐。",
+          "signals": [
+            "manufacturer address",
+            "importer address",
+            "net quantity",
+            "generic name",
+            "packaging label"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Weights and Measures (Labelling of Goods) Rules 1999, r.7(1) 与 r.7(1) proviso (iii)（标签必备事项）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/WeightsandMeasuresAct_Cap513.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-TRUST-05",
+          "severity_hint": "high",
+          "applies_to": "注册、下单、保修登记与客服表单",
+          "rule": "收集姓名、电话、地址等个人信息前，须说明具体用途、接收方与查询更正渠道。",
+          "why": "DPA 2019 s.29 要求收集前告知处理目的、第三方接收方、控制者联系方式与数据主体权利；只写「we value your privacy」不满足 s.25(b)/s.26(a) 的透明性要求。",
+          "fix": "表单下加三行短说明并链到隐私政策：We use your phone number to confirm delivery and send the M-Pesa receipt. We do not sell your data. Contact: privacy@[brand].co.ke。",
+          "signals": [
+            "privacy policy",
+            "personal data",
+            "odpc",
+            "data protection act",
+            "consent"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Data Protection Act 2019, s.29（收集前告知）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/2019/TheDataProtectionAct__No24of2019.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "价格、税与促销表达",
+      "source_sections": [
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "KE-PRICE-01",
+          "severity_hint": "high",
+          "applies_to": "划线价、直降标签、限时折扣与促销 banner",
+          "rule": "划线价、直降与限时折扣必须对应真实售价，不得让人以为现价低于实际售价。",
+          "why": "TDA Cap. 505 s.4(2) 禁止任何可能被理解为现价低于实际售价的价格指示；判断按整体印象，不只看数字是否真实。",
+          "fix": "划线价旁写 Was KSh 8,999 — now KSh 6,499 (valid 1–30 June 2026)，并保留同期实际成交记录。",
+          "signals": [
+            "was ksh",
+            "strike-through",
+            "discount",
+            "limited offer",
+            "price drop"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Trade Descriptions Act Cap. 505, s.4(2)（价格指示）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/TradeDescriptionsAct_Cap505.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-PRICE-02",
+          "severity_hint": "high",
+          "applies_to": "标注原价、建议零售价、此前售价的对比模块",
+          "rule": "用原价、建议零售价或此前售价作对比前，须能证明该价格在近 6 个月内连续至少 28 天实际执行。",
+          "why": "TDA s.4(3)(a)(ii) 对此类价格指示设定 6 个月 / 28 天推定，举证责任在作出指示的一方；拿不出销售记录就默认虚标。",
+          "fix": "保留 6 个月的价签与成交截图；做不到就改用 Launch price 或直接给现价，不写 RRP KSh …。",
+          "signals": [
+            "rrp",
+            "original price",
+            "recommended retail",
+            "previous price",
+            "28 days"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Trade Descriptions Act Cap. 505, s.4(3)(a)(ii)（6 个月 / 28 天推定）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/TradeDescriptionsAct_Cap505.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-PRICE-03",
+          "severity_hint": "high",
+          "applies_to": "「最便宜」「比 Jumia 便宜」这类比价宣称",
+          "rule": "价格优势宣称必须有同日、同型号的比价证据，否则删掉。",
+          "why": "CPA 2012 s.12(2)(k) 禁止表示存在并不存在的价格优势；跨平台价格每天变动，没有带时间戳的截图就无法自证。",
+          "fix": "改成 Lower than our own price on 1 May 2026，或直接给现价与赠品；保留比价截图（含日期与链接）。",
+          "signals": [
+            "cheapest",
+            "lowest price",
+            "unbeatable",
+            "price match",
+            "best deal"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.12(2)(k)（虚假价格优势）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-PRICE-04",
+          "severity_hint": "medium",
+          "applies_to": "商品卡、结算页与促销物料上的所有金额",
+          "rule": "价格统一写 KSh 12,999（含 16% VAT），运费与安装费在结算前写清。",
+          "why": "肯尼亚先令是法定计价货币，M-Pesa 扣款也按 KSh 显示；混用 USD 报价、或把 VAT 与运费留到 STK Push 才出现，是本地弃购与投诉的高发点。",
+          "fix": "商品卡写 KSh 12,999 (VAT included)；结算页分列 Subtotal / Delivery / Total；外币报价只作参考并标当日汇率。",
+          "signals": [
+            "ksh",
+            "kes",
+            "vat",
+            "shipping fee",
+            "usd"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：肯尼亚先令计价与 VAT 展示惯例",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付与结算习惯",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "KE-PAY-01",
+          "severity_hint": "high",
+          "applies_to": "购物车、结算页与商品详情页的主 CTA",
+          "rule": "主 CTA 必须提供 M-Pesa（Lipa na M-Pesa），只放信用卡与 PayPal 会直接损失大部分订单。",
+          "why": "M-Pesa 占肯尼亚移动支付交易量九成以上、用户超 4500 万；团队知识库明确未集成 M-Pesa 的平台面临极高弃购率。",
+          "fix": "结算首屏并列 Lipa na M-Pesa 与 Pay with M-Pesa，再放 Airtel Money 与银行卡，按钮旁放 M-Pesa 标识。",
+          "signals": [
+            "m-pesa",
+            "lipa na m-pesa",
+            "mobile money",
+            "m-pesa logo",
+            "paybill"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 1/6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-PAY-02",
+          "severity_hint": "high",
+          "applies_to": "M-Pesa 在线支付的触发与确认环节",
+          "rule": "STK Push 触发前须在页面上显示应付金额、收款方名称与 till / paybill 号。",
+          "why": "STK Push 把确认动作移到手机 PIN 界面，页面若不先给金额与收款方，用户无法判断这笔扣款是否对应自己的订单，纠纷时商家也难举证。",
+          "fix": "结算页写 You will receive an M-Pesa prompt for KSh 6,499 to [Business Name] (Till 123456). Enter your PIN to confirm.；超时与取消都给重试入口。",
+          "signals": [
+            "stk push",
+            "till number",
+            "paybill number",
+            "pin prompt",
+            "ussd"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：M-Pesa STK Push 结算信息设计",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "支付方式列表与货到付款规则",
+          "rule": "至少并列 M-Pesa、Airtel Money 与银行卡，并对货到付款设地域与金额上限。",
+          "why": "M-Pesa 之外 Airtel Money 在农村与边境郡县仍有稳定用户；只支持一种钱包会把这类买家挡在结算页外，全额货到付款在本地则带来高拒收率。",
+          "fix": "支付区列 M-Pesa / Airtel Money / Visa & Mastercard；COD 写 Available in Nairobi, Mombasa, Kisumu up to KSh 15,000。",
+          "signals": [
+            "airtel money",
+            "visa",
+            "mastercard",
+            "cash on delivery",
+            "card payment"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 1/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-PAY-04",
+          "severity_hint": "high",
+          "applies_to": "下单确认页、购物车与地址编辑流程",
+          "rule": "付款前须给消费者明确的接受或拒绝步骤，并允许在成交前修改购物车与收货地址。",
+          "why": "CPA 2012 s.31(2) 要求订立互联网协议前提供接受或拒绝的机会与更正错误的机会；一键下单且无法改地址的流程本身就有条款风险。",
+          "fix": "保留可编辑的地址与数量、明确的 Place order 二次确认页，确认页写清取消与更改窗口。",
+          "signals": [
+            "place order",
+            "order review",
+            "edit cart",
+            "confirm order",
+            "cancellation window"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.31(2)（互联网协议的接受与更正）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送与退换",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "KE-LOG-01",
+          "severity_hint": "high",
+          "applies_to": "配送说明页、商品页时效承诺与结账预估",
+          "rule": "配送时效按内罗毕、蒙巴萨/基苏木、其他郡县分档写，不写统一 2–3 days。",
+          "why": "肯尼亚最后一公里在内罗毕与偏远郡县差距很大，统一时效承诺在雨季与选举期经常失守，也会碰到 CPA s.12(2)(i) 的交付时间问题。",
+          "fix": "写 Nairobi 1–2 working days; Mombasa & Kisumu 2–4; other counties 3–7，并注明截单时间（EAT）。",
+          "signals": [
+            "nairobi delivery",
+            "mombasa",
+            "kisumu",
+            "upcountry",
+            "working days"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：肯尼亚分区配送时效",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-LOG-02",
+          "severity_hint": "medium",
+          "applies_to": "结算配送选项与农村订单页",
+          "rule": "同时给 Jumia 自提站/自提柜与 boda boda 送货两种选项，并写清取件期限。",
+          "why": "2024 年 Jumia 近六成订单来自农村，自提点覆盖是触达无门牌地址买家的关键；城市里 boda boda 是最常见的最后一公里方式，只写快递上门会漏掉大量客群。",
+          "fix": "物流区写 Pick up at a Jumia pick-up station (held 7 days) 与 Boda boda delivery within Nairobi CBD，给取件码与逾期退回规则。",
+          "signals": [
+            "jumia pickup",
+            "pick-up station",
+            "boda boda",
+            "collection point",
+            "pickup code"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 1/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-LOG-03",
+          "severity_hint": "high",
+          "applies_to": "发货通知、预计到达时间与客服话术",
+          "rule": "不能确保的到货日期不要写死，改用区间并说明影响因素。",
+          "why": "CPA 2012 s.12(2)(i) 禁止明知或应知无法在指定时间交付却承诺具体时间；清关、雨季与库存调拨都会让固定日期失守。",
+          "fix": "写 Estimated 3–5 working days after PVoC clearance；延迟时主动用短信或 WhatsApp 更新，不用 should arrive tomorrow。",
+          "signals": [
+            "delivery date",
+            "guaranteed delivery",
+            "same-day",
+            "estimated delivery",
+            "delay notice"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.12(2)(i)（交付时间承诺）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-LOG-04",
+          "severity_hint": "high",
+          "applies_to": "退换货政策页、商品页保障栏与结算提示",
+          "rule": "不得用 no returns / no refund / no warranty 排除法定默示担保，退换条款要写窗口、状态与运费归属。",
+          "why": "CPA 2012 s.5(3) 规定排除或变更法定默示担保（合理可销售品质等）的条款无效；写「不退不换」本身就是一个可被指出的条款问题。",
+          "fix": "写 7-day return for unused items in original packaging; faulty items repaired, replaced or refunded under CPA 2012. This does not limit your statutory rights.",
+          "signals": [
+            "no refund",
+            "no returns",
+            "sold as is",
+            "return window",
+            "statutory rights"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.5(3)（默示担保不得排除）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-LOG-05",
+          "severity_hint": "high",
+          "applies_to": "库存标识、预售页面与商品卡按钮状态",
+          "rule": "只有可交付的库存才能标 In stock，预售与清关中商品要单独标注。",
+          "why": "CPA 2012 s.12(2)(h) 禁止在明知无法交付时表示商品可获得；把清关中的货写成现货，是本地电商投诉最集中的问题之一。",
+          "fix": "用三态标注 In stock (Nairobi) / Pre-order (arrives in 3 weeks) / Out of stock，并与仓库实际数量同步。",
+          "signals": [
+            "in stock",
+            "pre-order",
+            "out of stock",
+            "available now",
+            "restock"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 2012, s.12(2)(h)（可获得性表示）",
+            "url": "https://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/ConsumerProtectionActNo46of2012.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "KE-SVC-01",
+          "severity_hint": "high",
+          "applies_to": "全站客服入口、悬浮按钮与订单后跟进",
+          "rule": "WhatsApp Business 作为主客服渠道，并在页面写平均响应时间与在线时段。",
+          "why": "肯尼亚消费者习惯在 WhatsApp 上确认细节、议价并完成下单；只给 email 表单会让询单流失，团队知识库把 WhatsApp 列为商务沟通核心。",
+          "fix": "放 wa.me 链接与 Typically replies in 10 minutes (Mon–Sat, 8:00–18:00 EAT)，并设置自动回复与离线留言。",
+          "signals": [
+            "whatsapp",
+            "wa.me",
+            "chat with us",
+            "response time",
+            "business hours"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 1/6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-SVC-02",
+          "severity_hint": "high",
+          "applies_to": "页脚、联系我们页与发票抬头",
+          "rule": "页脚须给 +254 电话、内罗毕实体地址与营业时间（EAT），不写海外号码当唯一联系方式。",
+          "why": "本地号码与可查地址是肯尼亚买家判断「是不是真公司」的第一道检查；只留中国号码或 Gmail 邮箱会被当成一次性卖家。",
+          "fix": "页脚写 +254 20 XXX XXXX · [Building], [Street], Nairobi · Mon–Fri 8:30–17:30 EAT，客服电话与 WhatsApp 同号更好。",
+          "signals": [
+            "+254",
+            "nairobi office",
+            "eat",
+            "landline",
+            "business address"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：本地联络信息与营业时段",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-SVC-03",
+          "severity_hint": "high",
+          "applies_to": "备件、维修与保修期后服务的说明",
+          "rule": "宣称 spare parts available 前须确认本地备件与维修点真实存在，并写清保修期后的备件供应年限。",
+          "why": "Competition Act 2010 s.55(b)(ii) 禁止就维修设施或备件可获得性作虚假或误导性表示；小家电的加热盘、滤网与电池最常出现「卖了没配件」的投诉。",
+          "fix": "写 Spare parts and authorised repair at [service centre], Nairobi — parts stocked for 5 years；没有就删掉该宣称。",
+          "signals": [
+            "spare parts",
+            "repair centre",
+            "fundi",
+            "replacement parts",
+            "service centre"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Competition Act 2010, s.55(b)(ii)（备件与维修设施可获得性）",
+            "url": "http://www.kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/CompetitionAct_No12of2010.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "KE-SVC-04",
+          "severity_hint": "medium",
+          "applies_to": "客服语言选项、FAQ 与说明书下载",
+          "rule": "客服至少提供英语与斯瓦希里语，不设只有中文的售后入口。",
+          "why": "肯尼亚的商务与法定语言环境是英语加斯瓦希里语；只有中文的客服入口等于把售后责任转嫁给买家，也会放大 CPA s.13 显失公平判断里的语言障碍因素。",
+          "fix": "客服页写 Support in English & Kiswahili，常见问题给 Swahili 摘要，中文只作内部或补充版本。",
+          "signals": [
+            "kiswahili",
+            "swahili support",
+            "english support",
+            "language options",
+            "customer care"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "name": "文化语境与节庆",
+      "source_sections": [
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "KE-CUL-01",
+          "severity_hint": "high",
+          "applies_to": "促销日历、节日素材与社媒排期",
+          "rule": "促销排期避开基督教大斋期与斋月的日间消费场景，宗教意象不得用于玩笑或卖点。",
+          "why": "肯尼亚约 85% 基督徒、11% 穆斯林；斋月白天推餐饮类促销、或拿宗教符号做梗，都会引发强烈反弹。",
+          "fix": "复活节与圣诞做送礼与家庭场景，斋月做 Ramadan offers 的晚间与开斋时段；素材避免任何宗教符号戏仿。",
+          "signals": [
+            "ramadan",
+            "lent",
+            "easter",
+            "christmas",
+            "eid"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 5",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CUL-02",
+          "severity_hint": "high",
+          "applies_to": "人物素材、客户故事与团队介绍",
+          "rule": "人物素材覆盖多民族，不暗示民族优劣，用 community 而不是 tribe。",
+          "why": "肯尼亚有 40 多个民族（基库尤、卢希亚、卡伦金、卢奥等），营销里只出现单一面孔或使用贬义的 tribe 说法，会被读成站队。",
+          "fix": "一组素材混排不同外貌与姓名；文案写 Kenyan communities、families across Kenya，删掉 tribe / tribal 的形容。",
+          "signals": [
+            "tribe",
+            "tribal",
+            "kikuyu",
+            "luhya",
+            "kalenjin",
+            "luo"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 5",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CUL-03",
+          "severity_hint": "medium",
+          "applies_to": "主视觉、包装纹样与目的地营销素材",
+          "rule": "使用马赛珠饰、服饰与野生动物意象要尊重且具体，避免刻板化的 safari 拼贴。",
+          "why": "马赛文化是肯尼亚最具国际辨识度的符号，滥用会构成文化挪用；野生动物是国家象征，过度 safari 化会抹掉城市现代肯尼亚的现实。",
+          "fix": "与马赛社区或授权方合作并在页面注明来源；狮象意象用在校准过的国家自豪语境，并搭配内罗毕城市生活场景。",
+          "signals": [
+            "maasai",
+            "safari",
+            "wildlife",
+            "beadwork",
+            "cultural appropriation"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 5",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CUL-04",
+          "severity_hint": "medium",
+          "applies_to": "品牌故事、About Us 与社区活动",
+          "rule": "品牌叙事用 we / together 的社区框架，并把家庭与多代同堂场景放在主视觉。",
+          "why": "Harambee（齐心协力）是肯尼亚社会动员与互助的核心观念，Safaricom 的社区叙事是其品牌资产来源；个人主义式的 win alone 叙事在本地共鸣很弱。",
+          "fix": "写 Harambee — let's build this together，主视觉用多代家庭或社区共同使用场景，配真实用户故事。",
+          "signals": [
+            "harambee",
+            "community",
+            "together",
+            "extended family",
+            "neighbourhood"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 1/5/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "KE-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首屏 banner、商品列表首屏与移动端布局",
+          "rule": "首屏回答卖什么、为什么选你、下一步做什么，超过三行的段落移到下方。",
+          "why": "约四分之三的肯尼亚用户通过手机访问网络，首屏被欢迎语和公司简介占满会直接推高跳出率，团队知识库要求按移动优先的 F 型扫描排布。",
+          "fix": "首屏放产品图、一句卖点、价格与 Order on WhatsApp；公司故事与资质移到第二屏。",
+          "signals": [
+            "welcome to our store",
+            "hero banner",
+            "above the fold",
+            "mobile first",
+            "f-pattern"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CONT-02",
+          "severity_hint": "high",
+          "applies_to": "按钮文案、弹窗与促销条",
+          "rule": "CTA 用邀请式表达，不用 Buy now before it's too late 一类高压句式。",
+          "why": "肯尼亚文化对高压销售有抵触，团队知识库把 immediately、act fast 列为显得急躁无礼的表达；柔和 CTA 在本地转化更好。",
+          "fix": "用 Let's find the right one for you、Get your free quote、Chat with us on WhatsApp，删掉 Hurry / Last chance。",
+          "signals": [
+            "buy now",
+            "hurry",
+            "last chance",
+            "act fast",
+            "limited time only"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 kenya.md Section 6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/kenya.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "KE-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "规格区、对比表与详情页参数呈现",
+          "rule": "容量、功率、电压、尺寸与噪音用统一单位的参数表呈现，不用长段落堆参数。",
+          "why": "本地买家在手机上横向比价，参数散落在段落里会推高阅读成本；这也是把 240V / 50Hz 与 Type G 插头讲清楚的唯一位置。",
+          "fix": "表格固定行 Capacity / Power / Voltage / Dimensions / Noise / Warranty，每行只放一个数值加单位。",
+          "signals": [
+            "specifications",
+            "spec sheet",
+            "power consumption",
+            "noise level",
+            "dimensions"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：参数表信息架构",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CONT-04",
+          "severity_hint": "medium",
+          "applies_to": "品类导航、商品标题与功能命名",
+          "rule": "品类与功能名用本地搜索词，不直译中文品名。",
+          "why": "Health Pot、Stew Cooker、Food Menu 这类直译在肯尼亚既搜不到也说不清用途，本地人说的是 electric kettle、slow cooker、recipes。",
+          "fix": "标题写 Electric Kettle (1.8 L)、Slow Cooker (5.5 L)；功能名给英文解释，原厂型号名保留原文。",
+          "signals": [
+            "health pot",
+            "stew cooker",
+            "food menu",
+            "multi cooker",
+            "electric kettle"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "编辑判断：中译英品类词选择",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "KE-CONT-05",
+          "severity_hint": "high",
+          "applies_to": "容量、件数与净含量等数量描述",
+          "rule": "数量、容量与件数必须给确切数字，不用 about / up to / approx. 修饰。",
+          "why": "WMA 1999 标签规则 r.8(1) 要求数量声明确切，不得使用暗示约数的词或可能夸大数量的表述；写 up to 2 L 在抽检时无法对应实际容量。",
+          "fix": "写 1.8 L (measured to the fill line)、6 pieces；确有浮动就写范围与测量条件，不用约数词。",
+          "signals": [
+            "approximately",
+            "up to",
+            "about",
+            "approx",
+            "pieces"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Weights and Measures (Labelling of Goods) Rules 1999, r.8(1)（数量声明）",
+            "url": "http://kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/WeightsandMeasuresAct_Cap513.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    }
+  ]
+}
