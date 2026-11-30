@@ -1,0 +1,706 @@
+{
+  "market": "SA",
+  "market_name": "沙特阿拉伯",
+  "category": "small_appliances",
+  "category_name": "小家电",
+  "version": "2026-11-29-v0.2-draft1",
+  "scope": "只适用于沙特阿拉伯市场的小家电（厨房电器、清洁电器、环境电器、个护电器）。受管制品类须通过 SABER 取得产品合格证书（PCoC）与装运合格证书（SCoC），并加贴海湾符合性标志（G-Mark）；安全信息与使用说明书必须以阿拉伯语提供。能效标签对小家电各品类的适用范围未逐项核到一手清单，本索引不把能效等级写成必填项。本索引不复制法条正文，合规判定由 knowledge/legal/sa/rules.v0.1.json 负责。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": ["Section 3", "Section 4", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-LANG-01",
+          "severity_hint": "high",
+          "applies_to": "全部小家电说明书、安全信息与售后条款",
+          "rule": "安全信息与使用说明书必须有阿拉伯语版本；只有英文在沙特是准入缺口，不只是本地化不足。",
+          "why": "海合会《低压电气设备与器具技术法规》第 8(10) 条要求制造商确保安全信息与使用说明书以阿拉伯语提供，第 10(7) 条对进口商、第 11(2) 条对分销商设了同样的核验义务。",
+          "fix": "说明书、快速指南、保修与退换条款、结算说明全部出阿语版；可与英语并列，不能只有英语。",
+          "signals": ["arabic", "العربية", "english only", "user manual", "instructions"],
+          "source": {
+            "type": "official",
+            "title": "GSO 低压电气设备与器具技术法规 BD-142004-01 第 8(10)/10(7)/11(2) 条：安全信息与说明书须阿语",
+            "url": "https://www.saso.gov.sa/ar/Laws-And-Regulations/Technical_regulations/Documents/Gulf-Technical-Regulation-for-Low-Voltage-Electrical-Equipment-and-Appliances-BD-142004-01.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-LANG-02",
+          "severity_hint": "high",
+          "applies_to": "符合性文件与规格数据的阿语版本",
+          "rule": "阿语与英语内容不一致时，责任按阿拉伯语文本算；不要把阿语版当「翻译装饰」。",
+          "why": "《通信与信息技术设备技术法规》第 5(2) 条明文规定数据须为阿拉伯语、可另加其他语言，且以阿语所载为准（وتكون العبره بما دون باللغه العربيه）；同一逻辑贯穿沙特的合规文件体系。",
+          "fix": "阿语版与英文版由同一份源文案产出并逐条核对；修订时两版同步改，不留单边更新。",
+          "signals": ["arabic version", "translation", "双语", "bilingual"],
+          "source": {
+            "type": "official",
+            "title": "SASO《通信与信息技术设备技术法规》（决定 196）第 5(2) 条：数据以阿语为准",
+            "url": "https://www.saso.gov.sa/ar/Laws-And-Regulations/Technical_regulations/Documents/TR-Communications-and-Information-Technology-Devices.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-LANG-03",
+          "severity_hint": "medium",
+          "applies_to": "阿语版本文案",
+          "rule": "阿语不能是机翻：品牌名、型号、功能名保留原文，描述性文案交母语者重写。",
+          "why": "机翻阿语会被本地买家立即识别；型号与功能名机翻后还会导致搜索匹配不上、售后对不上。",
+          "fix": "品牌名/系列名/型号保持拉丁原文；描述性文字交母语者改写，避免逐字直译。",
+          "signals": ["machine translation", "google translate", "translated from"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（阿语本地化质量边界）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-LANG-04",
+          "severity_hint": "medium",
+          "applies_to": "阿语版页面版式与数字",
+          "rule": "阿语版整页右到左（RTL），但 logo、产品图与插头方向不镜像；价格用西阿拉伯数字 0–9。",
+          "why": "RTL 只应翻转版式。镜像标识与实物会让型号铭牌、插头与产品外观显示错误；东阿拉伯数字（٠١٢٣）与本地电商页面普遍使用的 0–9 混用会造成读价错误。",
+          "fix": "阿语版整页 dir=\"rtl\"；图片与 logo 保持原方向；数字、型号、型号编号用 <span dir=\"ltr\"> 包裹；价格统一 0–9。",
+          "signals": ["rtl", "mirror", "arabic numerals", "٠١٢٣", "left to right"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（RTL 版式与数字显示）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-LANG-05",
+          "severity_hint": "medium",
+          "applies_to": "品类词、标题与站内搜索关键词",
+          "rule": "品类词用本地通行说法，不用中文直译。",
+          "why": "「电饭锅」直译成 electric rice pot、「空气炸锅」直译成 air explosion pot，本地搜索完全匹配不到；直译词也让买家判断不出这是不是他要的东西。",
+          "fix": "rice cooker（طنجرة أرز）、air fryer（قلاية هوائية）、electric kettle（غلاية كهربائية）、blender（خلاط）、vacuum flask（ترمس）；阿语用本地电商在用的词，不自造。",
+          "signals": ["electric rice pot", "air explosion", "health pot", "stew cooker", "food menu"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（品类词本地化）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "信任与合规资质",
+      "source_sections": ["Section 5", "Section 6", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "受管制小家电（低压电器清单 2 内品类）",
+          "rule": "受管制小家电须写清 SABER 的产品合格证书（PCoC）与装运合格证书（SCoC）编号及覆盖型号；不能只写「certified」。",
+          "why": "受技术法规约束的产品投放沙特市场前须在 SABER 完成产品注册并取得 PCoC，再按批次取得 SCoC；没有编号的「certified」既无法自证，也可能构成《电子商务法》第 11(a) 条的误导性陈述。",
+          "fix": "规格区写「SABER PCoC No. XXXX · SCoC per shipment」，并附证书与标签实拍；未取证就先删宣称、补证后再卖。",
+          "signals": ["certified", "certificate", "conformity", "saber", "saso", "coc", "认证"],
+          "source": {
+            "type": "official",
+            "title": "SABER 平台（SASO 产品注册与 PCoC/SCoC 签发平台）首页公告",
+            "url": "https://saber.sa/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "风扇、冰箱、洗衣机、搅拌机、烤面包机、美发与干手器、取暖器、微波炉、烤箱灶具、热水器、熨斗、插头插座充电器、空调",
+          "rule": "上述 13 类小家电属受管制清单（2），须走 Gulf-type examination，由 Notified Body 出具证书。",
+          "why": "海合会《低压电气设备与器具技术法规》第 20 条把电气设备按危害程度分为清单（1）与清单（2），清单（2）适用 Annex (4) 的符合性评定程序（Gulf-type examination）；TC143307-01 清单把这 13 类小家电逐一列出。",
+          "fix": "先按 HS 编码与品类确认是否在清单（2）内，再确认 CB 机构与所需技术文件；不在清单内的品类也不要假设免检。",
+          "signals": ["fan", "refrigerator", "washing machine", "blender", "toaster", "microwave", "iron", "air conditioner"],
+          "source": {
+            "type": "official",
+            "title": "GSO TC143307-01 低压电气设备受管制产品清单（2），阿英对照",
+            "url": "https://www.saso.gov.sa/ar/Laws-And-Regulations/Technical_regulations/Documents/tc143307-01-ar-en.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-TRUST-03",
+          "severity_hint": "high",
+          "applies_to": "全部电器 SKU 的产品图与铭牌展示",
+          "rule": "投放市场的电气设备须加贴海湾符合性标志（G-Mark）；页面应能看到该标志。",
+          "why": "《低压电气设备与器具技术法规》第 18 条要求投放市场的电气设备加贴 G-Mark，并规定成员国推定带标志产品符合安全与电磁兼容要求；第 18(4) 条还规定未达标产品只能在展会展示且须附不得销售的明确标识。",
+          "fix": "产品图或铭牌特写里露出 G-Mark，并在规格区说明标志所示的法规编号；无标志的样品不要当可售品拍。",
+          "signals": ["g-mark", "gulf conformity", "conformity mark", "标志"],
+          "source": {
+            "type": "official",
+            "title": "GSO 低压电气设备与器具技术法规 BD-142004-01 第 18 条：G-Mark",
+            "url": "https://www.saso.gov.sa/ar/Laws-And-Regulations/Technical_regulations/Documents/Gulf-Technical-Regulation-for-Low-Voltage-Electrical-Equipment-and-Appliances-BD-142004-01.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-TRUST-04",
+          "severity_hint": "high",
+          "applies_to": "面向消费者的产品页与规格区（2026-10-01 起）",
+          "rule": "自 2026-10-01 起，10 部技术法规项下产品须在「数据说明」中标注供应商（进口商或本地工厂）名称与商业登记号（CR）。",
+          "why": "SABER 平台首页公告（2026-11-29 抓取）明确要求标注供应商名称与 CR，属产品数据说明的强制项；缺失会在注册与清关环节被退。",
+          "fix": "规格区或页脚给出「Supplier: [名称] · CR No. XXXX」，并与 SABER 注册信息逐字一致。",
+          "signals": ["supplier", "commercial registration", "cr number", "السجل التجاري", "المورد"],
+          "source": {
+            "type": "official",
+            "title": "SABER 平台首页重要公告：2026-10-01 起 10 部技术法规须标注供应商名称与 CR",
+            "url": "https://saber.sa/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-TRUST-05",
+          "severity_hint": "medium",
+          "applies_to": "能效相关品类（冰箱、空调、风扇等）的能效表述",
+          "rule": "不要自行宣称能效等级或能效标签；能效证书按型号取得，且标签使用须先获许可。",
+          "why": "SASO《能效通用技术法规》（م.إ 05-04-16-156）建立按型号的能效证书与能效标签（بطاقة）制度，并规定标签使用须先取得许可；但小家电各品类是否在强制能效清单内，本轮未核到一手清单。",
+          "fix": "确有型号能效证书才写等级并附证书号；没有就完全不提能效等级，只写额定功率等可测参数。",
+          "signals": ["energy efficiency", "energy label", "star rating", "كفاءة الطاقة", "بطاقة"],
+          "source": {
+            "type": "official",
+            "title": "SASO《能效通用技术法规》（理事会决定 156）第 4–6 条：能效证书与标签许可",
+            "url": "https://www.saso.gov.sa/ar/Laws-And-Regulations/Technical_regulations/Documents/TR-Regulation-Energy-Efficiency.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-TRUST-06",
+          "severity_hint": "medium",
+          "applies_to": "页脚、About 页与主体信息",
+          "rule": "网店须披露服务提供者名称、地址与联系方式，以及商业登记（CR）的名称与编号（如有）。",
+          "why": "《电子商务法》第 6(a)-(c) 条把这些列为 e-shop 必须披露的信息；第 15 条要求商人把网店登记进商业登记簿。",
+          "fix": "页脚给「名称 · 地址 · 电话 · 邮箱 · CR No.」，并链到可核验的登记信息；缺 CR 的境外主体要说明履约主体是谁。",
+          "signals": ["about us", "contact", "cr number", "registered", "عن الشركة"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》（皇家法令 M/126）第 6 条与第 15 条",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-TRUST-07",
+          "severity_hint": "high",
+          "applies_to": "产品铭牌、包装与随附文件",
+          "rule": "产品或其包装上须以阿拉伯语标注：型号、批次或序列号，制造商名称或注册商号与可联系地址，以及使用警告；页面展示的铭牌图要与之一致。",
+          "why": "《低压电气设备与器具技术法规》第 8(8) 条要求设备带型号与批次/序列号，第 8(9) 条要求标注制造商注册商号与可联系地址，第 8(10) 条要求安全信息为阿拉伯语；SABER 公告另要求 2026-10-01 起标注供应商名称与商业登记号。",
+          "fix": "铭牌实拍须同时看到型号/序列号、制造商或进口商名称与地址、阿语警告；页面规格区转载同样的字段，而不是只写「详见包装」。",
+          "signals": ["nameplate", "label", "serial number", "made in", "ملصق", "البيانات الإيضاحية"],
+          "source": {
+            "type": "official",
+            "title": "GSO 低压电气设备与器具技术法规 BD-142004-01 第 8(8)-(10) 条：型号/序列号、制造商信息与阿语安全信息",
+            "url": "https://www.saso.gov.sa/ar/Laws-And-Regulations/Technical_regulations/Documents/Gulf-Technical-Regulation-for-Low-Voltage-Electrical-Equipment-and-Appliances-BD-142004-01.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "价格、税与促销",
+      "source_sections": ["Section 6", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-PRICE-01",
+          "severity_hint": "high",
+          "applies_to": "全部对消费者标价",
+          "rule": "展示价格须含 15% 增值税（VAT），并给出含全部费用与运费的总价。",
+          "why": "VAT 自 2020-07-01 起为 15%（ZATCA）；《电子商务法》第 7(d) 条要求缔约前提供「含全部费用与税费、含运费（如有）」的总价。",
+          "fix": "商品卡直接给含税价（SAR 1,299.00，VAT inclusive），结算页不再追加税费；如列不含税价，含税价不得更弱。",
+          "signals": ["before vat", "exclusive of vat", "vat added at checkout", "plus vat", "excl. tax"],
+          "source": {
+            "type": "official",
+            "title": "ZATCA《About Value Added Tax》：2020-07-01 起税率 15%",
+            "url": "https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-Vat.aspx"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-PRICE-02",
+          "severity_hint": "high",
+          "applies_to": "全部价格的细节页与结算页",
+          "rule": "税费与运费必须在缔约前显示，不能留到结算页才追加。",
+          "why": "《电子商务法》第 7(d) 条把「含全部费用与税费、含运费」列为缔约前必须提供的信息；第 8 条又要求缔约后发票逐项载明同一口径。把费用后置同时违反两条。",
+          "fix": "商品页给「商品价 + 运费（或免运费门槛）+ 含税总额」；结算页只做确认，不引入新费用。",
+          "signals": ["shipping calculated", "fees at checkout", "additional charges", "delivery fee"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 7(d) 条与第 8 条：总价与逐项发票",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-PRICE-03",
+          "severity_hint": "high",
+          "applies_to": "促销、折扣与「原价」划线",
+          "rule": "折扣的比较价与「原价」须有真实、近期的成交基础；不得虚构划线价。",
+          "why": "《电子商务法》第 10(1) 条把电子广告认定为合同不可分割部分并具法律约束力，第 11(a) 条禁止虚假或误导性陈述；虚构原价属后者。",
+          "fix": "只在确有近期成交价时写「was / now」并保留价格记录；否则用「新品尝鲜价」这类不依赖比较的表述。",
+          "signals": ["was price", "original price", "50% off", "discount", "خصم", "تخفيض"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 10(1) 条与第 11(a) 条：广告的约束力与虚假陈述禁止",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-PRICE-04",
+          "severity_hint": "medium",
+          "applies_to": "价格展示与币种",
+          "rule": "标价须写明币种，用 SAR 或 ر.س，并统一数字格式。",
+          "why": "只写数字会让买家猜币种，跨境页面尤其容易出现「看着像美元」的误读；沙特本币为里亚尔（SAR）。",
+          "fix": "统一写「SAR 1,299.00」或「1,299 ر.س」，千分位与小数位全站一致。",
+          "signals": ["usd", "$", "currency", "sar", "ريال"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（币种与数字格式）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-PRICE-05",
+          "severity_hint": "medium",
+          "applies_to": "分期、BNPL 与促销叠加",
+          "rule": "分期要把期数与每期金额写全，避免出现利息（interest / فائدة）字样。",
+          "why": "利息式表述在沙特语境里既不符合本地分期产品的实际结构（多为手续费或零息分期），也容易引发合规与观感问题。",
+          "fix": "写「4 payments of SAR XX」或「تقسيط على 4 دفعات بقيمة XX ر.س」，并在 FAQ 写资格条件与逾期规则。",
+          "signals": ["installment", "bnpl", "tabby", "tamara", "interest", "تقسيط"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（分期表述）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付与结算习惯",
+      "source_sections": ["Section 1", "Section 6", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-PAY-01",
+          "severity_hint": "high",
+          "applies_to": "结算页与商品页支付区",
+          "rule": "应展示本地主流支付方式：mada、Visa/Mastercard、Apple Pay，以及货到付款（如支持）。",
+          "why": "2025 年电子支付已占零售（个人）支付笔数 85%（2024 年 79%），全年 146 亿笔，增长主要来自 national payment system「mada」的 POS 与电商交易（SAMA）。mada 是本地借记主渠道，不展示会直接损失转化。",
+          "fix": "加购按钮附近放支付图标行：「mada · Visa · Mastercard · Apple Pay · Cash on delivery」。",
+          "signals": ["visa", "mastercard", "apple pay", "mada", "cash on delivery", "cod", "payment"],
+          "source": {
+            "type": "official",
+            "title": "SAMA 新闻稿（2026-04-12）：2025 年电子支付占零售个人支付 85%",
+            "url": "https://www.sama.gov.sa/en-US/MediaCenter/News/pages/news-1139.aspx"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-PAY-02",
+          "severity_hint": "medium",
+          "applies_to": "支付图标组合与结算页信任区",
+          "rule": "只放 PayPal 或只放国际卡组织会显得不像本地店；mada 图标是本地信任信号。",
+          "why": "mada 是沙特国家支付系统，本地消费者把它当作「这家店支持本地支付」的直接判断依据；缺它会被读作跨境小站。",
+          "fix": "支付图标行把 mada 放在首位；跨境结算页同时保留国际卡组织，覆盖外籍客群。",
+          "signals": ["paypal only", "payment methods", "checkout", "secure payment"],
+          "source": {
+            "type": "internal",
+            "title": "本文 Section 1 支付环境与 Section 6 信任信号",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "支持货到付款的品类与地区",
+          "rule": "支持货到付款就写清手续费与适用范围；不支持就不要暗示可以货到付款。",
+          "why": "首次购买与较高年龄客群仍依赖 COD；暗示支持却在下单后拒绝，会直接触发退单与差评。",
+          "fix": "写「COD available in Riyadh/Jeddah/Dammam, SAR 15 fee」这类可核验的表述，或在 FAQ 明确「prepaid only」。",
+          "signals": ["cod", "cash on delivery", "pay on delivery", "الدفع عند الاستلام"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（COD 表述边界）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-PAY-04",
+          "severity_hint": "medium",
+          "applies_to": "发票与订单确认",
+          "rule": "B2C 发票须为结构化电子发票（Fatoorah），页面承诺「发票随货」要能兑现。",
+          "why": "沙特电子发票分两阶段落地（2021-12-04 / 2023-01-01），《电子商务法》第 8 条另要求缔约后提供逐项列明的发票，载明含税总价与交付日期地点。",
+          "fix": "下单后自动发电子发票（含税号、逐项、交付信息）；页面写「e-invoice issued on order confirmation」。",
+          "signals": ["invoice", "receipt", "فاتورة", "e-invoice", "fatoorah"],
+          "source": {
+            "type": "official",
+            "title": "ZATCA 电子发票（Fatoorah）官方页：两阶段实施时间",
+            "url": "https://zatca.gov.sa/en/e-invoicing/Pages/default.aspx"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送与退换",
+      "source_sections": ["Section 1", "Section 6"],
+      "rules": [
+        {
+          "id": "SA-LOG-01",
+          "severity_hint": "high",
+          "applies_to": "结算页地址表单",
+          "rule": "地址表单应按国家地址六项设计：楼号、街道、次级号、区、5 位邮编、城市；或支持 4 字母+4 数字的短地址。",
+          "why": "SPL 的国家地址（National Address）由楼号（4 位）、街道、次级号（4 位）、区、邮编（5 位）、城市构成，短地址为 4 字母 + 4 数字；按「省/市/区/详细地址」设计的表单会收不到可用地址。",
+          "fix": "表单字段改为 Building No. / Street / Secondary No. / District / Postal Code / City，并允许填 Short Address；不要强制自由文本长地址。",
+          "signals": ["postcode", "zip code", "postal code", "address", "national address", "العنوان الوطني"],
+          "source": {
+            "type": "official",
+            "title": "SPL 国家地址（National Address）构成与服务",
+            "url": "https://splonline.com.sa/en/national-address-1/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-LOG-02",
+          "severity_hint": "high",
+          "applies_to": "退货政策页与商品页",
+          "rule": "无理由退货窗口按收货后 7 天表述，并写清例外与退货运费承担方。",
+          "why": "《电子商务法》第 13(1) 条给消费者收货后 7 天内解约权（商品未使用、未受益），解约费用默认由消费者承担，另有约定从约定；第 13(2) 条列了定制、已使用软件音像、报刊等例外。",
+          "fix": "写「7-day return from delivery, unused, original packaging; return shipping by customer unless agreed otherwise」，并列明例外品类。",
+          "signals": ["return policy", "refund", "7 days", "exchange", "إرجاع", "استرجاع"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 13 条：7 天解约权与例外",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-LOG-03",
+          "severity_hint": "high",
+          "applies_to": "交付承诺与预售页",
+          "rule": "延迟交付超过 15 天，消费者可解约并要求退款与损失；交付承诺要按此设定红线。",
+          "why": "《电子商务法》第 14(1) 条规定，除双方约定延期外，延迟交付或履行超过 15 天，消费者可解约并要求退还款项及因此产生的其他费用（不可抗力除外）。",
+          "fix": "预售与缺货场景写清最迟发货日；不能保证时给「pre-order, ships by [date]」，不要把不确定的补货写成确定时效。",
+          "signals": ["pre-order", "ships in", "delivery time", "backorder", "التوصيل"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 14 条：延迟 15 天的解约权",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-LOG-04",
+          "severity_hint": "medium",
+          "applies_to": "配送时效说明",
+          "rule": "时效要剔除周五主麻时段、斋月与两大节日，并把停摆日写在页面上。",
+          "why": "政府工作周为周日至周四、周末周五周六；私营部门法定周休为周五。斋月穆斯林员工实际工时降至每日不超过 6 小时。《劳工法》第 98 条另有明文。把这些天当正常工作日算，时效一定落空。",
+          "fix": "写「Riyadh 1–3 business days, other cities 3–7; Fri midday and Eid holidays excluded」，并在斋月单独给说明。",
+          "signals": ["same day", "next day delivery", "24 hours", "express", "توصيل سريع"],
+          "source": {
+            "type": "official",
+            "title": "沙特人力资源与社会发展部《劳工法》第 98 条：斋月工时降至 6 小时/日",
+            "url": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/312"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-LOG-05",
+          "severity_hint": "medium",
+          "applies_to": "物流追踪与承运商说明",
+          "rule": "给出承运商与可用的追踪入口，并说明追踪号形式。",
+          "why": "沙特末端配送高度依赖电话联系与国家地址，买家最关心「能不能追上」；只写「shipped」不解决问题。",
+          "fix": "订单页给承运商名、追踪号与查询链接；说明派送前会电话联系、需保持手机畅通。",
+          "signals": ["tracking", "track order", "courier", "تتبع الشحنة"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（末端配送与追踪）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": ["Section 1", "Section 6", "Section 7"],
+      "rules": [
+        {
+          "id": "SA-SVC-01",
+          "severity_hint": "high",
+          "applies_to": "全部页面的联系入口",
+          "rule": "必须提供 WhatsApp 一键联系，并同时给电话与电邮入口。",
+          "why": "WhatsApp 是沙特最常用的通讯工具，售前咨询、下单确认与售后跟进都走它；只有表单或只有电话会让大量买家放弃咨询。",
+          "fix": "页脚与联系页并列「WhatsApp（wa.me/9665XXXXXXXX）· Call · Email」，并标注服务时段与时区。",
+          "signals": ["whatsapp", "wa.me", "live chat", "contact us", "واتساب"],
+          "source": {
+            "type": "internal",
+            "title": "本文 Section 1 数字环境与 Section 6 CTA（WhatsApp 为主渠道）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-SVC-02",
+          "severity_hint": "medium",
+          "applies_to": "客服时段与 SLA 说明",
+          "rule": "客服时段要写清并注明 AST（UTC+3），且显式标出周五主麻暂停时段。",
+          "why": "政府周日至周四办公、周末周五周六；周五中午聚礼前后不办公。写「7×24」而实际周五中午无人响应，会让买家认为店是假的。",
+          "fix": "写「Sun–Thu 9:00–18:00 AST (UTC+3); Fri 12:00–14:00 closed」，并把响应时限写成可兑现的区间。",
+          "signals": ["24/7", "support hours", "working hours", "response time", "ساعات العمل"],
+          "source": {
+            "type": "official",
+            "title": "SPA（2013-06-23）：政府工作周周日至周四、周末周五周六；私营部门法定周休周五",
+            "url": "https://www.spa.gov.sa/1123097"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-SVC-03",
+          "severity_hint": "medium",
+          "applies_to": "页脚与联系页电话",
+          "rule": "电话与 WhatsApp 用 +966 格式，且号码必须真实可拨。",
+          "why": "手机为 +966 5X XXX XXXX、固话为 +966 11 XXX XXXX；缺位号码或模板占位符等同没有联系方式，也削弱信任。",
+          "fix": "上线前实测拨通与 WhatsApp 可达；号码变更时同步改页脚、联系页与发票模板。",
+          "signals": ["+966", "phone", "call us", "tel:", "اتصل بنا"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（号码格式与可达性）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-SVC-04",
+          "severity_hint": "high",
+          "applies_to": "营销订阅、短信与 WhatsApp 群发",
+          "rule": "营销同意须可撤回，且不得把同意作为提供服务的前提。",
+          "why": "PDPL 第 5(2) 条允许数据主体随时撤回同意并要求控制者提供撤回途径；第 7 条禁止把同意作为提供服务或利益的条件（除非直接相关）。",
+          "fix": "每条营销消息给退订入口，且退订即时生效；注册与结算流程中营销勾选默认不勾、拒绝后仍可下单。",
+          "signals": ["newsletter", "subscribe", "unsubscribe", "marketing consent", "إلغاء الاشتراك"],
+          "source": {
+            "type": "official",
+            "title": "PDPL（皇家法令 M/19，SDAIA 官方英译 V2）第 5(2) 条与第 7 条",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "name": "文化语境与节庆",
+      "source_sections": ["Section 5", "Section 6"],
+      "rules": [
+        {
+          "id": "SA-CUL-01",
+          "severity_hint": "high",
+          "applies_to": "全部图片、视频、食谱与赠品内容",
+          "rule": "避免伊斯兰教敏感元素：猪肉、酒精、赌博意象；不展示鞋底朝向镜头；不用左手递物。",
+          "why": "沙特是伊斯兰国家，猪肉与酒精在法规与文化上都是禁区；鞋底与左手被视为不洁，出现在素材里属严重失礼，会直接引发抵制与平台下架。",
+          "fix": "上线前做素材审查：食谱用不含猪肉与酒精的食材与餐桌布置；人物用右手或双手递物；镜头避免鞋底特写。",
+          "signals": ["pork", "bacon", "ham", "alcohol", "wine", "beer", "gambling", "left hand"],
+          "source": {
+            "type": "editorial",
+            "title": "本文 Section 5 图像与符号禁忌",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CUL-02",
+          "severity_hint": "high",
+          "applies_to": "涉及人物的全部素材",
+          "rule": "女性形象须保守：不露肩、不低胸、不短裙，避免亲密或暗示性场景。",
+          "why": "面向本地客群的素材着装标准显著更严；过度暴露的女性形象会直接损害品牌在沙特的接受度。",
+          "fix": "用职业装或阿巴亚呈现；家庭场景以得体的日常着装为主；避免泳装、健身紧身类镜头用于非运动品类。",
+          "signals": ["bikini", "swimsuit", "lingerie", "revealing", "short skirt"],
+          "source": {
+            "type": "editorial",
+            "title": "本文 Section 5 图像与符号禁忌",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CUL-03",
+          "severity_hint": "high",
+          "applies_to": "斋月与两大节日期间的投放与内容",
+          "rule": "斋月投放后移到开斋后与深夜，语气收敛；开斋节与宰牲节前后数日不计入交付与客服承诺。",
+          "why": "斋月日出至日落禁食禁饮，白天不是消费高峰；《劳工法》第 98 条另规定穆斯林员工斋月实际工时降至每日不超过 6 小时，运营产能同步下降。两大节日前后物流与清关基本停摆。",
+          "fix": "把促销主力放到开斋后与深夜时段；素材用家庭、馈赠、实用场景；交付页显式剔除节日停摆日。",
+          "signals": ["ramadan", "eid", "iftar", "suhoor", "رمضان", "عيد"],
+          "source": {
+            "type": "official",
+            "title": "沙特人力资源与社会发展部《劳工法》第 98 条：斋月工时 6 小时/日或 36 小时/周",
+            "url": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/312"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CUL-04",
+          "severity_hint": "medium",
+          "applies_to": "包装、周边与品牌视觉",
+          "rule": "不得把《古兰经》经文、清真言或国旗用在包装、商品与营销图案上；两圣寺图像不作商业素材。",
+          "why": "宗教文本用于商业载体在沙特属严重不当；沙特国旗含清真言，用于周边或包装同样构成不敬。",
+          "fix": "视觉素材改用几何纹样、椰枣、咖啡壶、猎鹰、沙漠与天际线等安全元素；宗教书法只作纯艺术呈现且需母语者核读内容。",
+          "signals": ["quran", "islamic text", "flag", "kaaba", "mosque pattern"],
+          "source": {
+            "type": "editorial",
+            "title": "本文 Section 5 图像与符号禁忌",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CUL-05",
+          "severity_hint": "medium",
+          "applies_to": "节庆营销与礼品场景",
+          "rule": "节庆节点用建国日（2/22）与国庆日（9/23）做品牌向内容，不要在这两个节点做大幅折扣战。",
+          "why": "这两个节点带国家叙事色彩，适合品牌向与本地认同内容；把它们做成清仓折扣会显得轻慢。",
+          "fix": "节日做限定包装、本地故事或公益内容；折扣留给斋月后的常规促销窗口。",
+          "signals": ["national day", "founding day", "اليوم الوطني", "يوم التأسيس"],
+          "source": {
+            "type": "editorial",
+            "title": "本文 Section 5 宗教与节庆节奏",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": ["Section 4", "Section 6"],
+      "rules": [
+        {
+          "id": "SA-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首屏 hero 区",
+          "rule": "首屏必须回答「卖什么、为什么选你、下一步做什么」，不能只有欢迎语和分类导航。",
+          "why": "沙特互联网渗透率 99.0%、移动连接相当于总人口 140%，首屏几乎都在手机上完成决策；只写「Welcome to our store」等于把最贵的版面用来打招呼。",
+          "fix": "首屏改成一句价值主张 + 主 CTA（Shop bestsellers / Chat on WhatsApp）+ 信任条（SABER PCoC、G-Mark、阿语客服、7 天退货）。",
+          "signals": ["welcome to", "shop now", "more", "home"],
+          "source": {
+            "type": "internal",
+            "title": "本文 Section 1 数字环境与 Section 6 信息层级",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "SA-CONT-02",
+          "severity_hint": "high",
+          "applies_to": "功效、安全与材质类宣称",
+          "rule": "绝对化与无法举证的表述既违规也不被采信：「best in the world」「100% safe」「zero risk」一律改掉。",
+          "why": "《电子商务法》第 11(a) 条禁止虚假要约、陈述与误导性失实陈述，判断看整体印象；第 11(a) 下的可核查声称还须能提出依据。",
+          "fix": "改成可核验的具体表述：「tested to Gulf standards」「BPA-free, test report available on request」；有证书才写证书号。",
+          "signals": ["best in the world", "100% safe", "zero risk", "guaranteed", "no.1"],
+          "source": {
+            "type": "official",
+            "title": "《电子商务法》第 11(a) 条：虚假与误导性陈述禁止",
+            "url": "https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "SA-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "规格区与对比模块",
+          "rule": "规格区给数字与单位：容量用 L、功率用 W、噪音用 dB、防护用 IP 代码；不用形容词代替参数。",
+          "why": "「large capacity」「quiet operation」无法比较，也无法在阿语与英语两版间保持一致；数字才可核验。",
+          "fix": "每个卖点后面跟一个数字与单位，并给出测试条件（如噪音在 1 m 距离测得）。",
+          "signals": ["large capacity", "quiet", "powerful", "fast heating", "سعة كبيرة"],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（规格表达）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CONT-04",
+          "severity_hint": "medium",
+          "applies_to": "CTA 与促销话术",
+          "rule": "用阿语 CTA 与服务型措辞，避免倒计时式催促。",
+          "why": "本地高客单场景对「Hurry!」「Only 2 left!」这类紧迫感反效果明显；服务承诺（保修、退货、阿语支持）比紧迫感更能推动下单。",
+          "fix": "主 CTA「اطلب الآن」「أضف إلى السلة」；辅以「ضمان سنتين」「إرجاع مجاني خلال 7 أيام」「دعم بالعربية」。",
+          "signals": ["hurry", "last chance", "only left", "buy now", "limited time"],
+          "source": {
+            "type": "editorial",
+            "title": "本文 Section 6 CTA 与语气",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "SA-CONT-05",
+          "severity_hint": "low",
+          "applies_to": "中文直译的英文表述",
+          "rule": "商务文案避免中式英语堆砌：去掉 hereby / aforementioned / pursuant to，用直接的主谓句。",
+          "why": "过度法律化的措辞在中东商务英语里读作冷漠和防御姿态；同时这些套话通常掩盖了缺失的具体信息。",
+          "fix": "「We hereby inform you that...」改成「Here's what you need to know」；一句话一个意思，主动语态。",
+          "signals": ["hereby", "aforementioned", "pursuant to", "kindly note", "please be advised"],
+          "source": {
+            "type": "editorial",
+            "title": "本文 Section 4 语体与语气",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    }
+  ]
+}
