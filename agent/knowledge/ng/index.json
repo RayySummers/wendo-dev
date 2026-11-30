@@ -1,0 +1,874 @@
+{
+  "market": "NG",
+  "market_name": "尼日利亚",
+  "category": "small_appliances",
+  "category_name": "小家电",
+  "version": "2026-11-29-v0.2",
+  "scope": "只适用于尼日利亚市场的小家电（厨房电器、清洁电器、环境电器、个护电器）。SONCAP 进口合格评定、SONMELS 能效标签、FCCPC 的价格与商品说明规则构成本索引的合规边界；带无线模块的产品还要过 NCC 型式认可。本索引不复制法条正文，合规判定由 knowledge/legal/ng/rules.v0.1.json 负责。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "NG-LANG-01",
+          "severity_hint": "medium",
+          "applies_to": "全部 SKU 的标题、卖点、规格与条款文案",
+          "rule": "全站统一英式拼写与 DD/MM/YYYY 日期格式（WAEC / JAMB 口径），不要英美混用。",
+          "why": "尼日利亚是英联邦成员，WAEC 与 JAMB 都以英式英语为标准，官方文书沿用英式拼写；同一页里 color 与 colour 并存，本地买家会读成没校对过的机翻稿。",
+          "fix": "统一 colour / centre / organise / catalogue / travelled / programme；日期写 24/11/2026 或 24 November 2026，不要写 November 24, 2026。",
+          "signals": [
+            "color",
+            "center",
+            "organize",
+            "catalog",
+            "personalized",
+            "mm/dd"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 3/7（英式英语与拼写对照）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-LANG-02",
+          "severity_hint": "medium",
+          "applies_to": "社媒贴文、WhatsApp 广播与促销 banner",
+          "rule": "皮钦语与本地俚语只可用于社媒语气，不得进入规格、保修与结算流程。",
+          "why": "No wahala、Sharp sharp、Abeg 在 WhatsApp 与 Instagram 上能拉近距离，但写进保修条款或付款说明会显得不专业；尼日利亚买家对正式文件里出现口语的容忍度很低，争议时会被当成不严肃。",
+          "fix": "规格与条款用标准英式英语；社媒可保留 No wahala、Sharp sharp、Abeg，但要保证语义正面，且不涉及族群或宗教。",
+          "signals": [
+            "no wahala",
+            "abeg",
+            "sharp sharp",
+            "japa",
+            "sabi",
+            "wetin"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 3/4（本地习语使用边界）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-LANG-03",
+          "severity_hint": "high",
+          "applies_to": "养生壶、破壁机、电炖锅等按中文思维命名的品类",
+          "rule": "中文直译的品类词在尼日利亚没有对应认知，要换成本地能搜到的说法。",
+          "why": "Health Pot、Soymilk Maker、Water Boiler 这类直译既不进本地搜索词，也说不清用途；本地电商与 Jumia、Konga 的品类页通常用 electric kettle、blender、multi-cooker、air fryer。",
+          "fix": "改成 Electric Kettle、Blender、Multi-cooker、Air Fryer、Standing Fan；导航、标题与站内搜索词保持一致。",
+          "signals": [
+            "health pot",
+            "soymilk maker",
+            "water boiler",
+            "electric stew pot"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于 Jumia / Konga 品类词观察）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-LANG-04",
+          "severity_hint": "high",
+          "applies_to": "说明书、保修条款、退货与费用说明等法定告知文字",
+          "rule": "以英文为唯一主语言，并用 plain language 写清义务与费用，确保中等识字水平的买家能读懂。",
+          "why": "英语是尼日利亚官方语言，但 FCCPA 2018 s.114 要求向消费者出示的通知与文件用 plain language，判断标准是目标客群中具备平均识字水平与最低消费经验的人能否理解；长句与法条堆砌会被判为未履行告知义务。",
+          "fix": "一句一个意思，费用、期限、责任都用数字写清；Yoruba / Hausa / Igbo 只作辅助说明，不替代英文主文案。",
+          "signals": [
+            "plain language",
+            "average literacy",
+            "yoruba",
+            "hausa",
+            "igbo"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.114(1)-(2)：法定告知须用 plain language",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-LANG-05",
+          "severity_hint": "low",
+          "applies_to": "生活场景词、配件命名与安装说明",
+          "rule": "用尼日利亚英式词汇，不要用美式对应词；pants 在本地指内裤，不能用来指长裤。",
+          "why": "本地英语说 petrol station、flat、torch、biscuit、trousers；写 gas station、apartment、flashlight、pants 会立刻暴露文案不是本地团队写的，pants 还会造成尴尬误解。",
+          "fix": "cell phone 改 mobile phone；gas station 改 petrol station / filling station；flashlight 改 torch；pants 改 trousers；cookie 改 biscuit；vacation 改 holiday。",
+          "signals": [
+            "cell phone",
+            "gas station",
+            "flashlight",
+            "elevator",
+            "pants",
+            "biscuit"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 3（词汇本地化对照表）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "信任与合规资质",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "NG-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "受 SONCAP 管制的小家电页面认证表述与规格区",
+          "rule": "写 SONCAP 已认证必须给出 Product Certificate 与 SONCAP Certificate 的编号与签发日期，不能只写一句 certified。",
+          "why": "受 SONCAP 管制的进口商品须在出口国完成合格评定取得 Product Certificate，再换取 SONCAP Certificate，这两份文件是开立 Form M 与尼日利亚海关清关的必备件；没有编号的 certified 既不可核，也可能落入 FCCPA 2018 s.125(2)(a) 的虚假关联或批准表述。",
+          "fix": "规格区写 SONCAP Certificate no. XXXXX（issued 12/09/2026），并附证书扫描件；未取证前删掉宣称，也不要写 SON approved 这类暗示官方背书的措辞。",
+          "signals": [
+            "soncap",
+            "product certificate",
+            "form m",
+            "clearing agent"
+          ],
+          "source": {
+            "type": "official",
+            "title": "SONCAP 服务页（Product Certificate / SONCAP Certificate 的强制性）：进口须两证齐全",
+            "url": "https://son.gov.ng/soncapservice/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "预售、代购与到港补证类销售话术",
+          "rule": "不要承诺货到港再补 SONCAP 证书；货物离开发货国后无法补办，只能按 SONCAP Default 罚则处理。",
+          "why": "SONCAP FAQ 明确货物离港后无法再申请证书，此种情形按 CIF 货值的 20% 或 200 万奈拉（取较高者）征收；把补证说成常规操作，等于把一笔确定成本藏起来，买家最终会在清关环节遇到加价或扣货。",
+          "fix": "在 FAQ 写 Import clearance documents are issued before shipment; orders ship only after the SONCAP Certificate is in hand，并把清关时效计入预计到货时间。",
+          "signals": [
+            "soncap default",
+            "cif",
+            "port clearance",
+            "20%"
+          ],
+          "source": {
+            "type": "official",
+            "title": "SONCAP FAQ（SONCAP Default 罚则）：货物离港后无法补证",
+            "url": "https://son.gov.ng/soncap-faq/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-TRUST-03",
+          "severity_hint": "high",
+          "applies_to": "冰箱、冷柜、房间空调、风扇、储水式热水器、电视等 SONMELS 受管制品类",
+          "rule": "SONMELS 受管制品类要写能效等级并保证与标签一致，不能自封 5 star 或省电 70%。",
+          "why": "SONMELS 的 Phase I（冰箱与冷柜、房间空调、CFL/LED 灯管）与 Phase II（管道式与多联空调、电机、风扇、电视、储水式热水器）自 2026 年 12 月起须加贴能效标签方可进入市场；能效宣称与标签等级不一致，还会同时落入 FCCPA 2018 s.123(1)(c) 的功效表述问题。",
+          "fix": "规格区写 SONMELS energy label: X star（registration no. …）；标签未取得前只写功率与容量，不写节能百分比。",
+          "signals": [
+            "sonmels",
+            "energy label",
+            "star rating",
+            "energy saving"
+          ],
+          "source": {
+            "type": "official",
+            "title": "SONMELS 实施时间表（Phase I / Phase II 强制贴标）：2026 年 12 月起",
+            "url": "https://son.gov.ng/son-mandatory-energy-labeling-scheme/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-TRUST-04",
+          "severity_hint": "high",
+          "applies_to": "二手、翻新、翻包与 UK used 货源",
+          "rule": "销售二手、翻新或再制商品必须在页面与商品上显著标注状态，不能混在新品链接里卖。",
+          "why": "FCCPA 2018 s.117 要求供应已使用、二手、翻新、重建或再制商品的经营者以显著方式标示该状态；尼日利亚 fairly used 与 tokunbo 市场体量很大，把二手写成全新既是最常见的投诉来源，也是执法最容易认定的违规。",
+          "fix": "标题写 Fairly used (UK used) — graded B，规格区列使用痕迹、配件缺失与保修归属；翻新机写 Refurbished by [workshop], 3-month seller warranty。",
+          "signals": [
+            "fairly used",
+            "tokunbo",
+            "refurbished",
+            "second hand",
+            "uk used"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.117：二手与翻新商品须显著标示状态",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-TRUST-05",
+          "severity_hint": "medium",
+          "applies_to": "页脚、About 页与联系页",
+          "rule": "页脚要给 CAC 注册名称与 RC 编号、本地地址与可回拨电话，不能只写一句我们是可信供应商。",
+          "why": "尼日利亚买家在付款前会确认这家公司能不能找到人，CAC 的 RC 编号与本地办公地址是最直接的可核凭据；团队知识库把 CAC 注册信息列为重要合规信任信号，纯线上无实体存在的品牌信任度明显更低。",
+          "fix": "页脚写公司名 · RC 1234567 · 12 Adeola Odeku Street, Victoria Island, Lagos · +234 803 XXX XXXX，并与联系页、保修页保持一致。",
+          "signals": [
+            "cac",
+            "rc number",
+            "registered office",
+            "local address"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 6（CAC 注册信息作为信任信号）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "价格、税与促销表达",
+      "source_sections": [
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "NG-PRICE-01",
+          "severity_hint": "high",
+          "applies_to": "商品卡、详情页与 Instagram / WhatsApp 商品贴",
+          "rule": "展示商品必须以奈拉标价，不能只写 DM for price，也不能只给美元价。",
+          "why": "FCCPA 2018 s.115(1) 要求展示待售商品时向消费者充分展示价格，s.115(2) 把充分展示定义为以奈拉计价、附着或印在商品/包装/标签/目录/手册等消费者可获取的载体上；社媒上常见的 DM for price 既不符合这条，也让比价买家直接划走。",
+          "fix": "商品卡直接写 ₦129,900；汇率波动大时写 ₦129,900（price valid until 30/11/2026），不要留空价或只挂美元价。",
+          "signals": [
+            "price on request",
+            "dm for price",
+            "usd",
+            "us$",
+            "dollar"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.115(1)：展示待售商品须充分展示价格（s.115(2) 定义为以奈拉计价）",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-PRICE-02",
+          "severity_hint": "high",
+          "applies_to": "结算页、促销页与列表页的价格一致性",
+          "rule": "结算页价格不得高于列表页或促销页展示的价格；同页出现多个价格时按最低价结算。",
+          "why": "FCCPA 2018 s.115(3) 明确不得要求消费者支付高于展示价的价格，同时展示多个价格时不得高于其中较低或最低者；尼日利亚促销页常见的划线价加折扣价，最容易在结算环节多出几千奈拉的运费或手续费。",
+          "fix": "结算页固定分项列出商品小计 / 运费 / 折扣 / 应付总额，并保证应付总额等于商品页展示价加上已声明的运费。",
+          "signals": [
+            "checkout total",
+            "extra charges",
+            "price differs",
+            "listed price"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.115(3)：不得高于展示价，多价时取最低",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-PRICE-03",
+          "severity_hint": "medium",
+          "applies_to": "全部价格与货币写法",
+          "rule": "货币统一写 ₦129,900 或 NGN 129,900，千分位用逗号，不要 N129,900、₦129.9k 或与 $ 混排。",
+          "why": "奈拉符号在跨境模板里经常被写成 N 或直接省掉，本地买家会怀疑是不是美元定价；₦129.9k 这类缩写在小屏上容易被读错一位数，价格争议时也说不清到底承诺了多少钱。",
+          "fix": "全站统一 ₦129,900（或 NGN 129,900）；分期写 3 × ₦43,300，不要写成 ₦43.3k。",
+          "signals": [
+            "₦",
+            "ngn",
+            "naira",
+            "n129"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地零售与社商价格书写惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-PRICE-04",
+          "severity_hint": "medium",
+          "applies_to": "划线价、折扣标签与 Save ₦X",
+          "rule": "折扣要有可核对的原价依据；不能先抬价再打折，也不能只留一个没有货币单位的数字。",
+          "why": "FCCPA 2018 s.123(1)(a)-(b) 禁止对商品作虚假、不正确或在任何重大方面具有误导性的表述，是否误导按整体印象与语境判断；虚构原价 ₦89,000 再打到 ₦59,000 是最典型的误导手法。",
+          "fix": "写 ₦59,000（was ₦89,000 until 30/09/2026）并保留最近 30 天的实际成交记录；没有真实原价就直接写现价，不做划线。",
+          "signals": [
+            "50% off",
+            "was ₦",
+            "slash price",
+            "discount",
+            "save ₦"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.123(1)(a)-(b)：推广表述不得虚假或误导",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付与结算习惯",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "NG-PAY-01",
+          "severity_hint": "high",
+          "applies_to": "结算页与商品页支付区",
+          "rule": "结算区要展示本地主流支付方式：Paystack / Flutterwave 网关、OPay / PalmPay / Moniepoint / Paga 钱包、银行卡与银行转账。",
+          "why": "尼日利亚的支付栈以本地 fintech 为主，团队知识库记录银行卡约占 32.4%、货到付款仍占 POS 交易约 55%，OPay、PalmPay、Paga、Moniepoint 普及度很高；只放国际信用卡与 PayPal，会让大量习惯钱包与转账的买家在结算前流失。",
+          "fix": "在加购按钮旁放支付图标行并写明 Paystack · Flutterwave · OPay · PalmPay · Moniepoint · Bank transfer；每个渠道都要真的走通，不要放未接入的图标。",
+          "signals": [
+            "paystack",
+            "flutterwave",
+            "opay",
+            "palmpay",
+            "moniepoint",
+            "paga"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 1/6/7（支付网关与 COD 占比）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-PAY-02",
+          "severity_hint": "high",
+          "applies_to": "支持货到付款的品类与地区",
+          "rule": "货到付款要写清覆盖城市、加收费用、收款方式（现金或 POS）与拒收处理。",
+          "why": "货到付款在尼日利亚仍是 POS 交易的主流之一，也是买家对陌生品牌建立信任的方式；只写 COD available 而不写覆盖范围，拉各斯以外的订单会在派送时才发现无法收款，最后变成拒收与来回运费。",
+          "fix": "写 Pay on delivery available in Lagos, Abuja and Kano · ₦1,500 COD fee · courier collects cash or POS payment，并说明两次拒收后转预付。",
+          "signals": [
+            "cash on delivery",
+            "pay on delivery",
+            "cod",
+            "pos on delivery"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 1/6（COD 与 POS 交易占比）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "中高客单价小家电的结算区",
+          "rule": "分期与先买后付要写清合作方、期数、最低消费与逾期费用，不能只放一个 BNPL 图标。",
+          "why": "BNPL 是尼日利亚增长最快的支付方式（团队知识库记录复合年增长率 28.4%），本地玩家包括 CredPal、FairMoney 等；只放图标不写 3 期、最低 ₦50,000，买家无法判断自己是否符合条件，结算时才发现不适用就会弃单。",
+          "fix": "价格旁写 or 3 payments of ₦43,300 with CredPal · 0% interest · minimum ₦50,000，并在 FAQ 写逾期费用与征信影响。",
+          "signals": [
+            "bnpl",
+            "buy now pay later",
+            "installment",
+            "credpal",
+            "fairmoney"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 1/6（BNPL 增速与适用条件）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-PAY-04",
+          "severity_hint": "high",
+          "applies_to": "结算说明、WhatsApp 下单与转账指引",
+          "rule": "只引导买家向公司账户或持牌网关付款，不要在聊天里发个人账户或临时账号。",
+          "why": "尼日利亚买家对 419 诈骗高度警觉，聊天里临时发一个个人账号几乎必然引发怀疑；先打款到个人账户也是本地最常见的诈骗剧本，正规商家这样做会直接被当成骗子，转化与信任同时受损。",
+          "fix": "结算页固定写 Pay to [Company name] · [Bank] · 0123456789（account name matches our CAC name），或直接走 Paystack / Flutterwave 收银台；账户变更要在官网公告，不在私聊里改。",
+          "signals": [
+            "personal account",
+            "account number",
+            "dm to pay",
+            "send money to"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地收款账户与 419 诈骗防范惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送与退换",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "NG-LOG-01",
+          "severity_hint": "high",
+          "applies_to": "配送时效说明与预计到货日",
+          "rule": "按时段写清拉各斯、阿布贾、卡诺与州际干线的时效差异，不要只给一个全国统一天数。",
+          "why": "拉各斯是商业中心、阿布贾是政治首都、卡诺是北方商业枢纽，三地仓配条件差距很大；州际干线加最后一公里的实际时长通常是拉各斯市内的两到三倍，统一写 3–5 days 会在北方订单上大量违约。",
+          "fix": "写 Lagos: 1–2 working days · Abuja & Kano: 2–4 · other states: 3–7（interstate courier + last mile），并在节前说明延误。",
+          "signals": [
+            "lagos",
+            "abuja",
+            "kano",
+            "interstate",
+            "same day"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（拉各斯/阿布贾/卡诺仓配与州际干线观察）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-LOG-02",
+          "severity_hint": "medium",
+          "applies_to": "免运门槛与运费说明",
+          "rule": "Free delivery 要写门槛与适用区域，拉各斯以外的最后一公里费用单独列。",
+          "why": "小家电体积与重量差异大，无条件写 free shipping 会让买家以为整单免运；尼日利亚跨州配送成本高，把最后一公里费用藏到派送时收取，是弃购与拒收的主要原因之一。",
+          "fix": "写 Free delivery within Lagos on orders over ₦150,000 · other states quoted at checkout，并在商品页给大件家电的运费区间。",
+          "signals": [
+            "free delivery",
+            "delivery fee",
+            "last mile",
+            "delivery threshold"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地免运门槛与跨州运费惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-LOG-03",
+          "severity_hint": "high",
+          "applies_to": "退换货政策页与商品页",
+          "rule": "写清退换窗口、商品状态要求、退货运费归属与退款渠道，并说明这是商家政策而非法定冷静期。",
+          "why": "尼日利亚线上交易没有通用法定冷静期，退换主要靠商家承诺与 FCCPA 对商品说明的要求；页面若暗示法定 7 天无理由退货，一旦拒退就会变成虚假表述。团队知识库把清晰的 7–14 天退货政策列为信任标志。",
+          "fix": "写 7-day returns on unused items in original packaging; return shipping is borne by the buyer unless the item is faulty，并给退款到账时间。",
+          "signals": [
+            "return window",
+            "7-day return",
+            "exchange",
+            "original packaging"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（退货窗口与信任信号）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-LOG-04",
+          "severity_hint": "high",
+          "applies_to": "缺陷商品、安全隐患与召回公告",
+          "rule": "已知商品出现未预见危险时要在页面公告并安排撤回或换货，不能只让客服私下了结。",
+          "why": "FCCPA 2018 s.135(1) 要求制造商或分销商在知悉上市商品出现未预见危险时立即向公众告知并使商品从市场撤回；尼日利亚电压波动大，充电器与电热类产品的过热投诉如果没有公开处理路径，会迅速扩散成信任危机。",
+          "fix": "设一个 Safety notice 页面，写批次号、问题描述、处理方式（退款/换货/维修）与联系入口；同时在相关商品页顶部挂横幅。",
+          "signals": [
+            "recall",
+            "safety notice",
+            "defective",
+            "repair centre"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.135(1)：未预见危险须公告并撤回",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-LOG-05",
+          "severity_hint": "medium",
+          "applies_to": "订单状态与物流追踪",
+          "rule": "要提供运单号与可查的订单状态，并说明由哪一类本地 courier 承运。",
+          "why": "尼日利亚买家习惯在 WhatsApp 上追问进度，没有运单号时客服会被同一个问题淹没；在 Jumia、Konga 下单的买家更习惯用平台运单查询，自营站缺这一环会显得不可靠。",
+          "fix": "发货后自动发 WhatsApp 消息带 waybill number 与预计到达日；页脚放 Order status 入口，异常时给客服兜底。",
+          "signals": [
+            "waybill",
+            "tracking number",
+            "order status",
+            "dispatch"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地 courier 运单与 WhatsApp 通知惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "NG-SVC-01",
+          "severity_hint": "high",
+          "applies_to": "全部页面的联系入口",
+          "rule": "客服至少给两个可用入口：WhatsApp Business（带 wa.me 链接）与电话，并写服务时间（WAT）。",
+          "why": "WhatsApp 是尼日利亚日常沟通与商务的核心平台，也是团队知识库记录的首选客服渠道；只给邮件表单会让买家觉得没人管，而只给 WhatsApp 又会让不用 WhatsApp 的企业客户无路可走。",
+          "fix": "页脚并列 WhatsApp us（wa.me/234803XXXXXXX）· Call +234 803 XXX XXXX · Email，并标注 Mon–Fri 9:00–17:00 WAT。",
+          "signals": [
+            "whatsapp",
+            "wa.me",
+            "chat with us",
+            "contact us"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 6/7（WhatsApp 作为首选客服渠道）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-SVC-02",
+          "severity_hint": "high",
+          "applies_to": "页脚、联系页与保修页的电话号码",
+          "rule": "电话号码必须是完整可拨的尼日利亚号码（+234 或 0 开头共 11 位），不要留缺位模板号。",
+          "why": "尼日利亚手机号是 11 位（0803 123 4567，国际写法 +234 803 123 4567）；写成 +234 803 1234 或 0803 123 这类缺位号码，本地买家一眼就判定是假号或没填完的模板，信任直接归零。",
+          "fix": "统一写 +234 803 123 4567，并在页脚、联系页、保修页保持一致；拉各斯固话写 +234 1 XXX XXXX。",
+          "signals": [
+            "+234",
+            "0803",
+            "hotline",
+            "tel:"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（尼日利亚 11 位手机号书写惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-SVC-03",
+          "severity_hint": "medium",
+          "applies_to": "联系页与 FAQ",
+          "rule": "客服响应要给时效承诺，并写清周末与公共假日是否计入。",
+          "why": "尼日利亚买家习惯先问再买，尤其在 WhatsApp 上；没有响应时效会被读成付钱后就找不到人，而开斋节、圣诞节期间客服停摆如果不事先说明，会被当成跑路。",
+          "fix": "写 We reply within 1 business day (Mon–Fri, 9:00–17:00 WAT; excluding public holidays)，节前在 banner 提示响应可能延长。",
+          "signals": [
+            "response time",
+            "business day",
+            "support hours",
+            "wat"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地客服时效承诺惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-SVC-04",
+          "severity_hint": "high",
+          "applies_to": "订阅、注册与结算页的营销同意",
+          "rule": "营销同意不得预勾选、不得作为下单条件，并要提供可用的退订方式。",
+          "why": "NDPA 2023 s.26(7)(a) 要求同意是肯定行为，预先勾选不构成同意，沉默或不作为也不构成同意，且控制者对已取得同意负举证责任；把营销同意绑进下单流程，等于拿一个无效同意去做短信与 WhatsApp 群发。",
+          "fix": "订阅勾选框默认不勾选、与下单分开；隐私页写明目的、保存期限与退订入口（回复 STOP 或邮件退订链接）。",
+          "signals": [
+            "subscribe",
+            "newsletter",
+            "marketing consent",
+            "unsubscribe",
+            "pre-ticked"
+          ],
+          "source": {
+            "type": "official",
+            "title": "NDPA 2023 s.26(7)(a)、s.26(3)、s.26(6)：同意须为肯定行为，预勾选无效",
+            "url": "https://old.ncc.gov.ng/documents/1193-nigeria-data-protection-act-2023/file"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "name": "文化语境与节庆",
+      "source_sections": [
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "NG-CUL-01",
+          "severity_hint": "high",
+          "applies_to": "全部图片、视频与文案",
+          "rule": "不得偏向任何宗教，也不得出现宗教符号的装饰化使用、族群刻板印象或先知形象。",
+          "why": "尼日利亚约 50% 穆斯林（北部更保守）、40% 基督教，宗教与族群分歧是社会最敏感的议题；描绘先知穆罕默德在北方市场被视为极度亵渎，拿族群做笑点会同时踩到宗教与族群两条红线。",
+          "fix": "上线前做素材审查：不做宗教符号装饰、不做族群角色设定、不在斋月白天用饮食场景；北方市场模特着装按保守标准。",
+          "signals": [
+            "religion",
+            "muslim",
+            "christian",
+            "pastor",
+            "imam",
+            "quran"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 5（文化禁忌）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-CUL-02",
+          "severity_hint": "medium",
+          "applies_to": "客服话术、邮件模板与社媒开场",
+          "rule": "沟通以问候与头衔开场，不要用 Hey guys 这类平辈化称呼直接进入事务。",
+          "why": "尼日利亚商务沟通受英国传统影响，正式程度高，Chief、Alhaji、Dr.、Sir、Ma 等头衔必须跟随姓氏使用，直呼其名只限亲密关系；跳过问候被视为失礼，也会让买家觉得不被尊重。",
+          "fix": "开场写 Good morning, Sir / Ma、I hope this finds you well，再进入事务；对年长客户用头衔，不用 first name。",
+          "signals": [
+            "hey guys",
+            "hi there",
+            "chief",
+            "alhaji",
+            "sir"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 2/5（问候优先与头衔使用）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-CUL-03",
+          "severity_hint": "medium",
+          "applies_to": "促销日历与节庆 banner",
+          "rule": "促销日历要同时覆盖开斋节（Eid al-Fitr / Eid al-Adha）、圣诞节与新年，不要把全年预算压在单一宗教节日上。",
+          "why": "北部穆斯林市场的消费高峰在开斋节前后，南部基督教市场在圣诞节与新年，两个波峰几乎同样重要；只做圣诞促销等于主动放弃北方客群，也可能被读成宗教偏向。",
+          "fix": "按季度排期：斋月与开斋节（大家庭聚餐、风扇与冷藏）、复活节、Detty December（圣诞加新年加婚礼季）、独立日（10 月 1 日）。",
+          "signals": [
+            "eid",
+            "ramadan",
+            "christmas",
+            "detty december",
+            "independence day"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（南北两大节庆消费波峰观察）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CUL-04",
+          "severity_hint": "medium",
+          "applies_to": "品牌视觉、场景图与品牌叙事",
+          "rule": "本地化视觉要用真实本地面孔与场景；引用 Adire 靛蓝、agbada、gele 时要理解含义，不能当异域装饰图案。",
+          "why": "团队知识库记录靛蓝（Adire）在约鲁巴文化中承载文化身份，agbada 与 gele 传递地位与社会信息；把传统服饰当装饰、或用非洲风笼统概括 250 多个民族，会被读成不尊重，也浪费了本地共鸣。",
+          "fix": "场景图用拉各斯、阿布贾、卡诺的真实家庭与店铺；引用 Adire 时确认图案含义；节庆素材区分北方保守与南方风格，并可用 Nollywood、Afrobeats 语境做年轻客群沟通。",
+          "signals": [
+            "adire",
+            "agbada",
+            "gele",
+            "naija",
+            "nollywood",
+            "afrobeats"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 5（色彩、Adire 与传统服饰）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "NG-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首页首屏与商品页首屏",
+          "rule": "首屏要回答卖什么、为什么选你、下一步做什么，并按移动端小屏与低带宽优先设计。",
+          "why": "团队知识库记录 82.3% 的电商订单通过移动端完成，智能手机是多数用户唯一的上网设备；把首屏做成欢迎语加分类导航，等于用最贵的版面打招呼，还会在慢网下白屏。",
+          "fix": "首屏给一句价值主张加主 CTA（Shop bestsellers / Chat on WhatsApp）加信任条（CAC RC、Paystack、7-day returns）；图片压到 200 KB 以内并懒加载。",
+          "signals": [
+            "welcome to",
+            "shop now",
+            "more",
+            "home page"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 6（移动优先与信息层级）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-CONT-02",
+          "severity_hint": "high",
+          "applies_to": "文案语气与模板句",
+          "rule": "去掉中式英语模板句与居高临下的措辞，改用自然的本地英语。",
+          "why": "Welcome to call us、Please kindly revert 在尼日利亚虽能看懂，但会暴露是机翻稿；For a developing country like Nigeria 这类措辞被视为侮辱，尼日利亚是非洲最大经济体之一，这类话直接毁掉品牌好感。",
+          "fix": "改成 Get in touch / Contact us / We will respond within one business day；不要用 kindly do the needful，也不要对市场发展水平作评价。",
+          "signals": [
+            "please kindly",
+            "revert",
+            "do the needful",
+            "welcome to call",
+            "developing country"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 4（Chinglish 对照与语体偏差）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "分类导航与筛选器",
+          "rule": "品类导航要用买家会搜索的具体品类词，不要用 Home Living、Lifestyle 这类空泛标签。",
+          "why": "空泛标签既不是本地搜索词，也无法体现差异；尼日利亚买家在 Jumia、Konga 上习惯直接搜 blender、standing fan、rechargeable fan、air fryer，导航词与搜索词不一致等于把自然流量让给竞品。",
+          "fix": "导航改成 Blender、Electric Kettle、Air Fryer、Standing Fan、Rechargeable Fan、Iron、Microwave，并与站内搜索词一致。",
+          "signals": [
+            "home living",
+            "healthy living",
+            "product catalog",
+            "lifestyle"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（Jumia / Konga 品类词观察）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CONT-04",
+          "severity_hint": "medium",
+          "applies_to": "规格区与对比模块",
+          "rule": "规格要用表格呈现，功率、容量、电压、插头与噪音可一眼比较，并写清能否配稳压器或发电机使用。",
+          "why": "尼日利亚买家比价时最关心多少瓦、能不能带动、耗不耗电：市电 230V 波动大，很多家庭靠稳压器或发电机补电，能不能在 180–240V 区间工作直接决定买不买；把参数写成长段落会显著增加阅读成本，也让与竞品的差异无法回答。",
+          "fix": "规格做成表格，固定列 W / V / L / cm / dB，并给同系列型号的并排对比；插头与电压单独一行，并注明 Works on 180–240V / use with a stabilizer where supply is unstable。",
+          "signals": [
+            "specification",
+            "specs",
+            "compare",
+            "capacity",
+            "watt"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地电商规格呈现惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CONT-05",
+          "severity_hint": "high",
+          "applies_to": "CTA 与促销话术",
+          "rule": "CTA 要克制并给具体让利，不要用倒计时与最后机会制造压迫感。",
+          "why": "FCCPA 2018 s.124(1)(a) 禁止在营销中使用压力、骚扰或不公平手段，限时与倒计时若与事实不符或制造压迫感即落入本条；尼日利亚买家对 419 诈骗高度警觉，过度紧迫的话术反而降低信任，团队知识库也记录这类表达效果有限。",
+          "fix": "主 CTA 写 Shop now / Chat with us on WhatsApp / See price in ₦；促销写具体让利（Save ₦15,000）而不是 Hurry! Last chance!。",
+          "signals": [
+            "hurry",
+            "limited time",
+            "last chance",
+            "buy now",
+            "click here"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.124(1)(a)：不得以压力或不正当影响促成交易",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    }
+  ]
+}

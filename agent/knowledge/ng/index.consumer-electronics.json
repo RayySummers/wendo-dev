@@ -1,0 +1,943 @@
+{
+  "market": "NG",
+  "market_name": "尼日利亚",
+  "category": "consumer_electronics",
+  "category_name": "3C 数码",
+  "version": "2026-11-29-v0.2",
+  "scope": "只适用于尼日利亚市场的 3C 数码（手机、平板、笔记本、穿戴、耳机、影像、电视与配件）。不包含小家电的厨房场景与食品接触规则；语言、支付、物流、退换、客服等共用规则可复用。3C 的关键边界是 NCC 型式认可与 IMEI/TAC 登记、SONCAP 进口合格评定、SONMELS 电视能效标签，以及 NDPA 对账号注册的隐私要求。合规判定不在本文件，由 knowledge/legal/ng/rules.v0.1.json 负责。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "NG-CE-LANG-01",
+          "severity_hint": "medium",
+          "applies_to": "全部 SKU 的标题、卖点与条款文案",
+          "rule": "规格表、保修卡与包装标签的英文文案统一用英式拼写，型号命名不译，避免同一机型出现两种写法。",
+          "why": "尼日利亚是英联邦成员，WAEC 与 JAMB 以英式英语为标准；3C 文案里 colour / aluminium / licence 与 color / aluminum / license 混用，会被读成水货或二手翻新页，直接影响对货源正不正规的判断。",
+          "fix": "统一 colour、aluminium、licence、centre、organise；型号与系列名（如 A15、Note 13 Pro）保持原文不译，包装、保修卡与页面三处写法一致。",
+          "signals": [
+            "aluminum",
+            "license",
+            "center",
+            "organize",
+            "color"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 3/7（英式英语与拼写对照）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-CE-LANG-02",
+          "severity_hint": "high",
+          "applies_to": "说明书、快速入门、保修卡与技术资料",
+          "rule": "面向尼日利亚消费者的通信设备资料以英文为准，不要只给中文说明书加机翻摘要。",
+          "why": "NCC 型式认可的材料要求（RF / SAR / EMC / 健康安全测试报告）必须使用英文，面向消费者的通信设备资料实际上也以英文为准；只附中文说明书会让买家在设置网络、配对耳机与保修索赔时无据可依。",
+          "fix": "随箱与页面都给英文 Quick Start 与 Safety Guide；中文只作附加页，并标明英文版本为准。",
+          "signals": [
+            "chinese manual",
+            "translated manual",
+            "machine translated"
+          ],
+          "source": {
+            "type": "official",
+            "title": "NCC Type Approval Requirements 第 8 项（提交文件语言）：材料须用英文",
+            "url": "https://www.ncc.gov.ng/type-approval-requirements"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-LANG-03",
+          "severity_hint": "high",
+          "applies_to": "品类命名、型号标题与站内搜索词",
+          "rule": "中文直译的 3C 品类词在尼日利亚搜不到，要换成本地通行的 phone / earbuds / power bank / charger。",
+          "why": "hand machine、digital product、machine king、charging treasure 这类直译既不进本地搜索词，也说不清是手机还是充电宝；Jumia 与 Konga 的品类页用 smartphone、earbuds、power bank、charger，导航词与搜索词不一致等于把流量让给竞品。",
+          "fix": "统一用 Smartphone、Tablet、Laptop、Smartwatch、Earbuds、Power Bank、Charger、Smart TV；营销语改成具体参数或使用场景。",
+          "signals": [
+            "hand machine",
+            "digital product",
+            "machine king",
+            "charging treasure"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（Jumia / Konga 3C 品类词观察）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CE-LANG-04",
+          "severity_hint": "high",
+          "applies_to": "型号、地区版本与网络制式标注",
+          "rule": "型号与版本要写清是国际版还是本地版，并列明双卡、频段与充电器插头，不能只给一个海外型号。",
+          "why": "尼日利亚 3C 市场同时流通国际版、中国版与 fairly used 的欧美机，同型号在双卡支持、频段与插头上差异很大；只给海外型号，买家无法判断能不能用本地网络、能不能本地保修。",
+          "fix": "规格区固定写 Model（International / NG set）、Dual SIM、Supported bands、Plug type；fairly used 单独标注来源国与保修归属。",
+          "signals": [
+            "global version",
+            "china version",
+            "us version",
+            "region code"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地 3C 版本与型号标注惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CE-LANG-05",
+          "severity_hint": "low",
+          "applies_to": "正式文案、规格段与条款",
+          "rule": "避免尼日利亚本地英语的非标准用法进入正式文案：冠词省略、介词冗余、不可数名词复数化。",
+          "why": "团队知识库把 He is engineer、discuss about、reply back、informations、equipments 列为应避免的本地英语用法；这些在口语里无碍，但写在保修与规格文件里会被读成不专业，也不利于跨境争议时的解释。",
+          "fix": "改成 He is an engineer、discuss、reply、information、equipment；状态动词不用进行式（I have a car，不是 I am having a car）。",
+          "signals": [
+            "discuss about",
+            "reply back",
+            "informations",
+            "equipments",
+            "isn't it"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 3（Nigerian English 规范）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "name": "产品规格与兼容性",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "NG-CE-SPEC-01",
+          "severity_hint": "high",
+          "applies_to": "手机、平板、笔记本、手表、耳机与带蜂窝或 Wi-Fi 模块的设备",
+          "rule": "通信设备要写 NCC Equipment Type Approval 编号，并说明蜂窝设备是否已完成 IMEI/TAC 登记。",
+          "why": "通信设备在进口、营销、供应、销售、部署或接入公共通信网络之前须取得 NCC 的 Equipment Type Approval，制造商、授权代表、进口商、分销商与授权卖家均可申请；蜂窝类设备获批后还可能需要完成 Device Checker 的 IMEI/TAC 登记，未登记的机器在本地网络上可能被拦。",
+          "fix": "规格区写 NCC type approval no. XXXXX，蜂窝设备补 IMEI/TAC registered；并把 *#06# 查 IMEI 与 Device Checker 查询方式写进 FAQ。",
+          "signals": [
+            "ncc type approval",
+            "imei",
+            "tac",
+            "device checker"
+          ],
+          "source": {
+            "type": "official",
+            "title": "NCC Type Approval 页（Equipment Type Approval 的定义与适用主体）：含 IMEI/TAC 登记",
+            "url": "https://www.ncc.gov.ng/industry/numbering-type-approval/type-approval"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-SPEC-02",
+          "severity_hint": "high",
+          "applies_to": "充电器、适配器、移动电源与带插头的电源类 3C",
+          "rule": "电源类产品要写 230V / 50Hz 与 Type G 三脚插头，并给 SONCAP 证书编号；建议标注宽压范围与稳压提示。",
+          "why": "尼日利亚市电为 230V / 50Hz，插座以 Type G（BS 1363 三方脚）为主，部分地区仍有 Type D；电源类 3C 属 SONCAP 管制的进口商品，须在出口国取得 Product Certificate 与 SONCAP Certificate 才能开立 Form M 并清关。市电波动大，不写宽压范围会让买家担心烧机。",
+          "fix": "写 Input: 100–240V, 50/60Hz · Plug: Type G (BS 1363) · SONCAP cert. no. XXXXX；并注明建议配合稳压器或浪涌保护插座使用。",
+          "signals": [
+            "soncap",
+            "230v",
+            "type g",
+            "bs 1363",
+            "voltage stabilizer"
+          ],
+          "source": {
+            "type": "official",
+            "title": "SONCAP 服务页（Product Certificate / SONCAP Certificate 的强制性）：电源类须两证齐全",
+            "url": "https://son.gov.ng/soncapservice/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-SPEC-03",
+          "severity_hint": "high",
+          "applies_to": "手机、随身 Wi-Fi、路由器与蜂窝平板",
+          "rule": "要列明支持的 LTE / 5G 频段与本地运营商兼容性，不要只写 global bands。",
+          "why": "尼日利亚的移动网络由 MTN、Airtel、Glo 与 9mobile 运营，各家在不同州的重耕频段与覆盖差异明显；只写 global bands 无法说明能不能用本地 4G 或 5G，买家收货后降级到 3G 就是退款与差评。",
+          "fix": "规格区列 LTE B1/B3/B7/B20/B28 与 5G n78 等具体频段，并写 Compatible with MTN, Airtel, Glo and 9mobile；不确定的频段不要写。",
+          "signals": [
+            "mtn",
+            "airtel",
+            "glo",
+            "9mobile",
+            "band"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地运营商与频段兼容表述）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CE-SPEC-04",
+          "severity_hint": "medium",
+          "applies_to": "电视、显示器与机顶盒",
+          "rule": "电视类产品要写 SONMELS 能效等级并与标签一致，不能自封节能或省电百分比。",
+          "why": "SONMELS 的 Phase II 把电视列入强制贴标范围，自 2026 年 12 月起须加贴能效标签方可进入市场；能效宣称与标签等级不一致，还会落入 FCCPA 2018 s.123(1)(c) 的功效表述问题。尼日利亚供电不稳，耗电是电视买家的核心关切。",
+          "fix": "规格区写 SONMELS energy label: X star 与年耗电量 kWh/年；标签未取得前只写屏幕尺寸、分辨率与功率，不写省电百分比。",
+          "signals": [
+            "sonmels",
+            "energy label",
+            "star rating",
+            "smart tv"
+          ],
+          "source": {
+            "type": "official",
+            "title": "SONMELS 实施时间表（Phase I / Phase II 强制贴标）：Phase II 含电视",
+            "url": "https://son.gov.ng/son-mandatory-energy-labeling-scheme/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-SPEC-05",
+          "severity_hint": "medium",
+          "applies_to": "电池、充电与防护等级相关的全部 SKU",
+          "rule": "电池容量用 mAh 与 Wh、充电功率用 W、防护等级用 IP 代码；不要用 all-day battery 或 fast charge 代替数字。",
+          "why": "all-day battery 没有基准（亮屏时长还是待机），fast charge 不说明功率与协议；尼日利亚买家常在发电机与不稳定市电之间切换，充电功率与电池循环次数直接影响可用性，形容词无法回答。",
+          "fix": "写 5,000 mAh (19.5 Wh), 65 W USB-C PD, IP68；续航写测试条件（如 up to 12 h video playback at 50% brightness）。",
+          "signals": [
+            "mah",
+            "wh",
+            "ip68",
+            "fast charge",
+            "all-day battery"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（参数化表述优于形容词）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "name": "保修与售后服务",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "NG-CE-WAR-01",
+          "severity_hint": "high",
+          "applies_to": "保修、退货与免责条款页",
+          "rule": "不要用 no refund / no warranty / sold as is 覆盖法定救济，要写清商业保修与法定权利的边界。",
+          "why": "保修与退货条款本身属于商品说明，FCCPA 2018 s.116(2) 禁止明知而使用可能误导消费者的商品说明；写 no refund 会让买家以为没有任何救济，与 s.125(1) 下对误导性重大事实的赔偿责任相冲突。",
+          "fix": "写 This warranty is in addition to your rights under the Federal Competition and Consumer Protection Act 2018；缺陷商品单列 repair / replace / refund 路径。",
+          "signals": [
+            "no refund",
+            "no warranty",
+            "sold as is",
+            "statutory rights"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.116(2)：不得使用可能误导消费者的商品说明",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-WAR-02",
+          "severity_hint": "high",
+          "applies_to": "fairly used、refurbished 与水货（grey import）手机与笔记本",
+          "rule": "二手、翻新与水货商品必须在标题与页面上显著标注状态与保修归属，不能混进全新机链接。",
+          "why": "FCCPA 2018 s.117 要求供应已使用、二手、翻新、重建或再制商品的经营者以显著方式标示该状态；尼日利亚的 UK used 与 tokunbo 市场体量极大，把二手写成 brand new 是最常见的投诉来源，也是执法最容易认定的违规。",
+          "fix": "标题写 Fairly used (UK used) — 128 GB，规格区列电池健康度、使用痕迹、配件缺失与卖家保修期限；翻新机写 Refurbished by [workshop], 3-month seller warranty。",
+          "signals": [
+            "fairly used",
+            "uk used",
+            "refurbished",
+            "grey import",
+            "tokunbo"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.117：二手与翻新商品须显著标示状态",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-WAR-03",
+          "severity_hint": "high",
+          "applies_to": "全部 3C SKU 的保修说明",
+          "rule": "保修要写清期限、覆盖部件、是否本地保修、索赔流程与维修点；只写 1-year warranty 不算完成。",
+          "why": "尼日利亚 3C 买家在付款前会确认坏了找谁：本地维修点集中在拉各斯与阿布贾，跨州寄修的时间与运费会直接决定是否购买；只写年限不写覆盖范围与索赔路径，售后只能靠反复追问客服。",
+          "fix": "写 12-month local warranty covering manufacturing defects in battery and internals; excludes accidental damage and wear items; claim at our Lagos or Abuja service centre with proof of purchase。",
+          "signals": [
+            "warranty period",
+            "limited warranty",
+            "service centre",
+            "claim"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地保修条款与维修点惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CE-WAR-04",
+          "severity_hint": "medium",
+          "applies_to": "屏幕更换、主板维修与延保服务",
+          "rule": "维修与延保要写清自付额、备件等待时间、是否提供备用机，不要只放一个服务名。",
+          "why": "3C 买家真正关心等多久、付多少；尼日利亚的原厂备件常需进口，屏幕与主板维修等待时间可达数周，不写清就会在维修期变成投诉与差评的集中点。",
+          "fix": "写 Screen replacement: ₦XX,000 excess, 5–10 working days subject to parts availability; loaner phone available on request；并列出不覆盖情形。",
+          "signals": [
+            "screen replacement",
+            "turnaround",
+            "loaner",
+            "excess"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地维修时效与自付额写法）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付、分期与 trade-in",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "NG-CE-PAY-01",
+          "severity_hint": "high",
+          "applies_to": "结算区与商品页支付区",
+          "rule": "结算区要展示本地支付方式：Paystack / Flutterwave 网关、OPay / PalmPay / Moniepoint / Paga 钱包、银行卡与银行转账。",
+          "why": "尼日利亚 3C 客单价高，支付方式对转化的影响比小家电更大：本地 fintech 钱包与银行转账普及度高，只放国际信用卡与 PayPal 会让没有美元卡的大量买家在结算前流失。",
+          "fix": "在价格与加购按钮附近放真实接入的支付图标行，并写 Paystack · Flutterwave · OPay · PalmPay · Moniepoint · Bank transfer；每个图标对应的渠道都要真的走得通。",
+          "signals": [
+            "paystack",
+            "flutterwave",
+            "opay",
+            "palmpay",
+            "moniepoint"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 1/6/7（支付网关与钱包）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-CE-PAY-02",
+          "severity_hint": "high",
+          "applies_to": "分期与先买后付入口",
+          "rule": "分期要写清合作方、期数、最低消费、手续费与逾期后果，只放一个 BNPL 图标不合格。",
+          "why": "BNPL 是尼日利亚增长最快的支付方式（团队知识库记录复合年增长率 28.4%），本地玩家有 CredPal、FairMoney 等；只放图标不写 3 期与最低门槛，买家到结算才发现不符合条件就会弃单，逾期费用不明还会引发投诉。",
+          "fix": "价格旁写 or 3 payments of ₦43,300 with CredPal · 0% interest · minimum ₦50,000，并在 FAQ 写逾期费用与对征信的影响。",
+          "signals": [
+            "bnpl",
+            "installment",
+            "credpal",
+            "fairmoney"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 1/6（BNPL 增速与适用条件）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-CE-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "货到付款与到店验机付款",
+          "rule": "支持货到付款要写清覆盖城市、加收费用、是否允许开机验机与拒收规则。",
+          "why": "COD 仍占尼日利亚 POS 交易约 55%，是买家对陌生 3C 卖家建立信任的方式；高单价 3C 的验机诉求特别强，不写清能否开机检查，派送现场就会僵持并最终拒收。",
+          "fix": "写 Pay on delivery in Lagos, Abuja and Kano · ₦2,000 COD fee · device may be powered on for a 2-minute check before payment；并说明两次拒收后转预付。",
+          "signals": [
+            "pay on delivery",
+            "inspect before paying",
+            "cod limit"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（COD 验机与拒收规则惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CE-PAY-04",
+          "severity_hint": "medium",
+          "applies_to": "以旧换新与回收计划",
+          "rule": "Trade-in 要写清估价区间、最终价确认方式、可抵扣范围与数据清除，不要把最高估价写成保证价。",
+          "why": "最高估价只适用于特定机型与状况，写成 up to ₦XXX,000 off 会被读成保证抵扣；尼日利亚二手 3C 折价与成色判断差异大，数据清除也是买家最关心的隐私问题。",
+          "fix": "写 Estimated trade-in value ₦XX,000–₦XXX,000 depending on model and condition; final value confirmed after inspection; we wipe your device before resale。",
+          "signals": [
+            "trade in",
+            "trade-in",
+            "buyback",
+            "data wipe"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（trade-in 表述边界）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送、退换与渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "NG-CE-LOG-01",
+          "severity_hint": "high",
+          "applies_to": "高单价 3C 的配送说明",
+          "rule": "高单价 3C 要提供签收与保价，并按时段分别写拉各斯、阿布贾、卡诺与州际的配送时效。",
+          "why": "3C 是盗损与丢件高风险品类，尼日利亚州际干线的中转环节多；无条件免运与无签收承诺会让买家承担风险，纠纷时又会回到卖家身上。",
+          "fix": "写 Free delivery within Lagos on orders over ₦300,000; Abuja and Kano 2–4 working days; signature required; insured up to ₦500,000。",
+          "signals": [
+            "signature",
+            "insured",
+            "lagos",
+            "abuja",
+            "kano"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（高单价 3C 配送与保价惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CE-LOG-02",
+          "severity_hint": "medium",
+          "applies_to": "取件、自提与州际转运说明",
+          "rule": "应提供自提或合作网点取件，并说明取件期限、逾期退回与州际转运责任。",
+          "why": "拉各斯与阿布贾的通勤与门禁让白天派送经常失败，自提点能显著降低二次派送；州际转运由本地 courier 承接，责任界面不写清，丢件时会互相推诿。",
+          "fix": "结算页给 Deliver to home / Collect at our Ikeja pickup point，写 5-day collection window、逾期退回规则与转运责任归属。",
+          "signals": [
+            "pickup point",
+            "self-collect",
+            "interstate",
+            "waybill"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地自提点与州际转运惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CE-LOG-03",
+          "severity_hint": "high",
+          "applies_to": "电池、充电器与已知安全隐患批次",
+          "rule": "出现未预见危险时要在页面公告并安排撤回或换货，不能只让客服私下了结。",
+          "why": "FCCPA 2018 s.135(1) 要求制造商或分销商在知悉上市商品出现未预见危险时立即向公众告知并使商品从市场撤回；3C 的电池鼓包与充电器过热在本地社交平台上扩散极快，私下补偿只会放大风险。",
+          "fix": "设 Safety notice 页写批次号、问题描述、处理方式（退款/换货/维修）与联系入口，并在相关商品页挂横幅；主动通知已购买家。",
+          "signals": [
+            "recall",
+            "swollen battery",
+            "safety notice"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.135(1)：未预见危险须公告并撤回",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-LOG-04",
+          "severity_hint": "high",
+          "applies_to": "退货政策页与商品页",
+          "rule": "退货要写清窗口、未拆封与已激活条件、退货运费归属与退款到账时间。",
+          "why": "尼日利亚线上交易没有通用法定冷静期，退货是商家政策；3C 一旦激活或绑定账号就影响二次销售，不写清楚会在售后变成纠纷，也会被读成虚假承诺。",
+          "fix": "写 7-day returns for unopened items; activated devices are eligible for warranty service only unless faulty on arrival，并写明退货运费与退款天数。",
+          "signals": [
+            "unopened",
+            "activated",
+            "14 days",
+            "refund"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（3C 退货条件与冷静期边界）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CE-LOG-05",
+          "severity_hint": "medium",
+          "applies_to": "平台店、自营站与 WhatsApp 社交电商",
+          "rule": "要写清在 Jumia / Konga 平台店与自营站之间的库存、发货与售后归属，不要让买家两头跑。",
+          "why": "尼日利亚 3C 销售同时发生在 Jumia、Konga、自营站与 WhatsApp 与 Instagram；平台店与自营站的退换规则不同，不写清归属，买家会拿着平台订单找自营客服，或反过来。",
+          "fix": "写 Orders placed on Jumia are fulfilled and serviced under Jumia's return policy; orders on this site follow the terms below，并在两个渠道页脚互相链接。",
+          "signals": [
+            "jumia",
+            "konga",
+            "whatsapp order",
+            "store pickup"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 1/6（Jumia、Konga 与社交电商）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "认证、隐私与本地信任",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "NG-CE-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "账号注册、下单、保修登记与 App 权限",
+          "rule": "注册与下单前要有 NDPA 隐私告知：控制者身份与联系方式、处理依据与目的、保存期限与共享对象。",
+          "why": "NDPA 2023 s.27(1)(a)-(b) 与 s.27(3) 要求直接向数据主体收集个人数据前告知控制者身份与联系方式、具体处理依据与目的等事项，并以隐私政策形式用清晰简明、透明易懂且易获取的格式呈现；3C 页面通常收集手机号、地址与设备标识，缺告知即属违规。",
+          "fix": "隐私页写清控制者名称与邮箱、处理依据（同意或履行合同）、目的（下单、配送、保修、营销）、保存期限与共享对象（支付网关、物流、云服务）。",
+          "signals": [
+            "privacy policy",
+            "ndpa",
+            "ndpc",
+            "personal data"
+          ],
+          "source": {
+            "type": "official",
+            "title": "NDPA 2023 s.27(1)(a)-(b)、s.27(3)：收集前告知义务",
+            "url": "https://old.ncc.gov.ng/documents/1193-nigeria-data-protection-act-2023/file"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "注册页、结算页与营销订阅",
+          "rule": "账号注册与结算的营销同意不得预勾选、不得作为下单条件，短信与 WhatsApp 群发要留同意记录与退订入口。",
+          "why": "NDPA 2023 s.26(7)(a)、s.26(3) 与 s.26(6) 要求同意是肯定行为，预先勾选不构成同意，沉默或不作为也不构成同意，征求同意的请求须用清晰简明的语言，且控制者对已取得同意负举证责任；把营销同意绑进注册流程等于拿一个无效同意做短信群发。",
+          "fix": "订阅框默认不勾选、与注册分开；短信与 WhatsApp 群发写发送者身份与退订方式（回复 STOP），并保留同意记录与时间戳。",
+          "signals": [
+            "pre-ticked",
+            "opt in",
+            "marketing consent",
+            "unsubscribe"
+          ],
+          "source": {
+            "type": "official",
+            "title": "NDPA 2023 s.26(7)(a)、s.26(3)、s.26(6)：同意须为肯定行为",
+            "url": "https://old.ncc.gov.ng/documents/1193-nigeria-data-protection-act-2023/file"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-TRUST-03",
+          "severity_hint": "high",
+          "applies_to": "预售、代购与跨境直邮的 3C 订单",
+          "rule": "不要承诺到港后补办 SONCAP 证书；货物离港后无法补证，只能按 SONCAP Default 罚则计费。",
+          "why": "SONCAP FAQ 明确货物离开发货国后无法再补办证书，此种情形按 CIF 货值的 20% 或 200 万奈拉（取较高者）征收；把补证说成常规操作，等于把一笔确定成本藏起来，买家最终会在清关环节遇到加价或扣货。",
+          "fix": "在 FAQ 写 Import clearance documents (Product Certificate and SONCAP Certificate) are issued before shipment；并把清关时效计入预计到货时间。",
+          "signals": [
+            "soncap default",
+            "cif",
+            "port clearance"
+          ],
+          "source": {
+            "type": "official",
+            "title": "SONCAP FAQ（SONCAP Default 罚则）：货物离港后无法补证",
+            "url": "https://son.gov.ng/soncap-faq/"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-TRUST-04",
+          "severity_hint": "medium",
+          "applies_to": "页脚、About 页与联系页",
+          "rule": "页脚要给 CAC 注册名称与 RC 编号、本地地址与可回拨电话，自营站与平台店的主体名称要一致。",
+          "why": "尼日利亚买家在付高单价 3C 前会确认这家公司能不能找到人，CAC 的 RC 编号与本地办公地址是最直接的可核凭据；团队知识库把 CAC 注册信息列为重要合规信任信号，主体名称与平台店不一致会直接被怀疑是骗子。",
+          "fix": "页脚写公司名 · RC 1234567 · 12 Adeola Odeku Street, Victoria Island, Lagos · +234 803 XXX XXXX，并与 Jumia 店铺主体、保修页保持一致。",
+          "signals": [
+            "cac",
+            "rc number",
+            "registered address",
+            "about us"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 6（CAC 注册信息作为信任信号）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "NG-CE-SVC-01",
+          "severity_hint": "high",
+          "applies_to": "全部页面的支持入口",
+          "rule": "至少给两个可用入口：WhatsApp Business（带 wa.me 链接）与电话，并写服务时间（WAT）。",
+          "why": "WhatsApp 是尼日利亚日常沟通与商务的核心平台，也是团队知识库记录的首选客服渠道；3C 售前咨询集中在 WhatsApp 上问型号、成色与是否双卡，只给邮件表单会让买家觉得没人管，只给机器人则直接被当成骗子。",
+          "fix": "页脚并列 WhatsApp us（wa.me/234803XXXXXXX，售前问型号与成色）· Call +234 803 XXX XXXX（保修与投诉）· Email，并标注 Mon–Fri 9:00–17:00 WAT；两个入口都接到真人，不用机器人先挡。",
+          "signals": [
+            "whatsapp",
+            "wa.me",
+            "call us",
+            "wat"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 6/7（WhatsApp 作为首选客服渠道）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-CE-SVC-02",
+          "severity_hint": "high",
+          "applies_to": "保修页与支持页",
+          "rule": "维修要走本地服务中心，页面要给拉各斯与阿布贾的地址、寄修方式与营业时间，不能只留海外客服。",
+          "why": "3C 维修需要原厂备件与刷机工具，海外客服无法处理尼日利亚本地机器；没有本地维修点，买家要自己找 Computer Village 的第三方摊位，一旦修坏就变成品牌与卖家的责任争议。",
+          "fix": "写 Walk-in: 12 Adeola Odeku Street, Victoria Island, Lagos（Mon–Fri 9:00–17:00）；Courier repair: 寄修地址与预计 5–10 working days。",
+          "signals": [
+            "warranty centre",
+            "lagos service",
+            "abuja service"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地维修中心与寄修惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CE-SVC-03",
+          "severity_hint": "medium",
+          "applies_to": "支持页与 FAQ",
+          "rule": "客服要给响应时效与服务时段（WAT），并说明周末、公共假日与开斋节期间是否计入。",
+          "why": "尼日利亚买家习惯先问再买，3C 尤其如此；没有响应时效会被读成付钱后就找不到人，而开斋节与圣诞期间客服停摆若不预告，会被当成跑路。",
+          "fix": "写 Warranty claims answered within 1 business day（Mon–Fri 9:00–17:00 WAT，不含公共假日）；寄修另写 assessment within 5 working days，开斋节与圣诞前一周挂 banner 预告。",
+          "signals": [
+            "response time",
+            "business day",
+            "public holiday"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（客服时效承诺惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CE-SVC-04",
+          "severity_hint": "medium",
+          "applies_to": "投诉处理页与售后 FAQ",
+          "rule": "要写明投诉升级路径与时限：先客服、再保修中心、最后可向 FCCPC 投诉，不要用删帖或私了代替。",
+          "why": "尼日利亚消费者对 FCCPC 的投诉入口有基本认知，公开写清升级路径反而提升信任；只在私聊里补偿而不留记录，一旦买家转向监管投诉，卖家无法证明已处理。",
+          "fix": "写 Complaint escalation: support within 1 business day → service centre assessment within 5 working days → unresolved cases may be reported to FCCPC，并保留工单编号。",
+          "signals": [
+            "complaint",
+            "escalate",
+            "fccpc complaint"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（投诉升级路径惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "brand",
+      "name": "品牌语气与本地化边界",
+      "source_sections": [
+        "Section 2",
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "NG-CE-BRAND-01",
+          "severity_hint": "high",
+          "applies_to": "付费广告、KOL 合作与线下物料",
+          "rule": "广告对外投放前须经 ARCON 事前审查取得 Certificate of Approval，页面上的 ARCON approved 表述必须有证书支撑。",
+          "why": "ARCON 要求广告在尼日利亚曝光前经 Advertising Standards Panel 事前审查，未取得加盖总干事印章的 Certificate of Approval 不得投放，批准还可被随时撤回；在页面上写 ARCON approved 却没有证书，会落入 FCCPA 2018 s.125(2)(a) 的虚假批准表述。",
+          "fix": "把广告脚本与素材交广告代理或 ARCON 走 vetting，留存证书编号与批准日期；页面只写已获批的表述，不写 ARCON endorsed。",
+          "signals": [
+            "arcon",
+            "certificate of approval",
+            "advertising standards panel"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Adverts Vetting 页面（pre-exposure clearance / Certificate of Approval）",
+            "url": "https://advertcouncil.gov.ng/_adverts_vetting.php"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-BRAND-02",
+          "severity_hint": "high",
+          "applies_to": "测评引用、KOL 证言与检测报告宣称",
+          "rule": "引用检测结果或证言要能证明确由声称的机构或人作出并获书面许可，不能编造实验室或 KOL 背书。",
+          "why": "FCCPA 2018 s.126(1)-(2) 要求宣称商品性能、功效或寿命经过他人检测，或发布相关证言时，须能证明该检测或证言确由声称的人作出并获书面许可；尼日利亚 3C 页面常见的 tested by international lab 通常查不到出处，属可被要求举证的高风险表述。",
+          "fix": "写 Tested by [lab name], report no. XXX, dated 12/09/2026，并保留原始报告与 KOL 授权书；拿不出证明就删除宣称。",
+          "signals": [
+            "tested by",
+            "lab tested",
+            "endorsed by",
+            "testimonial"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.126(1)-(2)：检测与证言须可举证",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-BRAND-03",
+          "severity_hint": "high",
+          "applies_to": "跨境品牌自营站与海外主体页面",
+          "rule": "境外主体的页面表述视为由进口到尼日利亚的经营者作出，页面要写清本地进口商或授权代理。",
+          "why": "FCCPA 2018 s.125(3) 规定作出表述的经营者位于尼日利亚境外时，该表述视为由将商品或服务进口到尼日利亚的经营者作出；跨境卖家的页面表述会落到本地进口商或代理身上，不写清主体会让本地合作方承担全部责任。",
+          "fix": "页脚写 Imported and distributed in Nigeria by [company], RC 1234567；跨境直邮写 Sold by [overseas entity], local support by [agent]。",
+          "signals": [
+            "imported by",
+            "authorised distributor",
+            "global brand"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.125(3)：境外表述视为由本地进口商作出",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-BRAND-04",
+          "severity_hint": "medium",
+          "applies_to": "全球 slogan、产品名与系列名",
+          "rule": "全球 slogan 与产品名保留原文，只翻译描述性文字；本地化预算放在价格、保修与支付上。",
+          "why": "3C 的品牌资产来自一致的产品名与系列名，机翻后既搜不到型号也对不上售后记录；团队知识库也指出尼日利亚消费者更在意质量保证与售后，而不是被改写过的口号。",
+          "fix": "产品名、系列名与功能名保留原文；描述段落改成自然英式英语；不要给型号起本地昵称。",
+          "signals": [
+            "slogan",
+            "tagline",
+            "worldwide"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（全球 master 与本地化边界）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "NG-CE-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首页首屏与产品页首屏",
+          "rule": "首屏要回答卖什么、为什么选它、下一步做什么，并按移动端小屏与低带宽优先设计。",
+          "why": "团队知识库记录 82.3% 的电商订单通过移动端完成，智能手机常是唯一上网设备；3C 首屏若只有一张大图和 Learn more，比价用户会直接返回搜索结果，慢网下还会白屏。",
+          "fix": "首屏给产品名加一句核心差异加 ₦ 价格加主 CTA（Buy now）与次 CTA（Chat on WhatsApp）；主图压到 200 KB 以内并懒加载。",
+          "signals": [
+            "welcome to",
+            "learn more",
+            "homepage"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 6（移动优先与信息层级）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-CE-CONT-02",
+          "severity_hint": "high",
+          "applies_to": "文案语气与模板句",
+          "rule": "3C 页面不要用 100% original、factory price、cheapest in Nigeria 这类无法核实的模板话术，换成可核对的信息。",
+          "why": "FCCPA 2018 s.123(1)(a)-(b) 禁止虚假、不正确或重大误导的推广表述，按整体印象判断；尼日利亚 3C 市场水货与翻新机混杂，100% original 与 factory price 恰恰是买家判定为骗局的高危词，转化反而下降。",
+          "fix": "改成 Original sealed pack with 12-month local warranty、Price includes VAT and delivery within Lagos、NCC type approval no. XXXXX；拿不出证据的形容词一律删掉。",
+          "signals": [
+            "100% original",
+            "factory price",
+            "cheapest",
+            "original sealed",
+            "best in nigeria"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 nigeria.md Section 4（Chinglish 对照与语体偏差）",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/nigeria.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "NG-CE-CONT-03",
+          "severity_hint": "high",
+          "applies_to": "结算页与促销页的价格一致性",
+          "rule": "结算页价格不得高于列表页或促销页展示的价格，分期手续费与运费要在进结算前写清。",
+          "why": "FCCPA 2018 s.115(3) 不得要求消费者支付高于展示价的价格，同时展示多个价格时不得高于其中较低或最低者；3C 高客单价下，结算页多出的手续费与运费最容易触发投诉。",
+          "fix": "结算页分项列商品小计、运费、分期手续费、折扣与应付总额；应付总额须等于商品页展示价加已声明费用。",
+          "signals": [
+            "checkout total",
+            "extra charges",
+            "price differs"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.115(3)：不得高于展示价，多价时取最低",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "NG-CE-CONT-04",
+          "severity_hint": "medium",
+          "applies_to": "规格区与对比模块",
+          "rule": "规格要用可截图的表格呈现，屏幕、芯片、电池、相机与支持频段能一眼比较，方便买家转给亲友参谋。",
+          "why": "3C 的购买决策是参数对比；把参数写成长段落，买家会跳到竞品页面去比，等于把决策场景让出去。尼日利亚买家常在 WhatsApp 上把两张参数图转给亲友征求意见，可截图的表格比长文更实用。",
+          "fix": "规格做成表格，给同系列型号的并排对比，并加一行与上代相比的差异；关键参数用可截图的短行呈现。",
+          "signals": [
+            "compare",
+            "specs",
+            "technical specifications"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（3C 规格呈现惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "NG-CE-CONT-05",
+          "severity_hint": "high",
+          "applies_to": "促销 banner 与 CTA",
+          "rule": "新品与闪购的 CTA 要克制：给具体让利与库存事实，不要用倒计时、最后 3 台这类制造压迫感的写法。",
+          "why": "FCCPA 2018 s.124(1)(a) 禁止在营销中使用压力、骚扰或不公平手段，限时与库存倒计时若与事实不符或制造压迫感即落入本条；尼日利亚买家对 419 诈骗高度警觉，手机发布页上的 Last 3 units 更容易被读成话术而不是稀缺。",
+          "fix": "主 CTA 写 Buy now / Chat on WhatsApp / Reserve in store；促销写 Save ₦25,000 until 30/11/2026，库存写 12 units left in Lagos warehouse（真实数字），不用倒计时插件。",
+          "signals": [
+            "countdown",
+            "last 3 units",
+            "flash sale",
+            "only today"
+          ],
+          "source": {
+            "type": "official",
+            "title": "FCCPA 2018 s.124(1)(a)：不得以压力或不正当影响促成交易",
+            "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    }
+  ]
+}

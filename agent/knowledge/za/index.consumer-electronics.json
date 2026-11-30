@@ -1,0 +1,987 @@
+{
+  "market": "ZA",
+  "market_name": "南非",
+  "version": "2026-11-29-v0.2",
+  "category": "consumer_electronics",
+  "category_name": "3C 数码",
+  "scope": "只适用于南非市场的 3C 数码（手机、平板、笔记本、穿戴、耳机、影像、配件）。覆盖 ICASA 型号核准（ECA 36/2005 s.35(1)）、CPA 68/2008 的虚假陈述与六个月保证、ECTA 25/2002 第 7 章的在线披露与七日冷却期、POPIA 4/2013 的收集告知与跨境传输。不含小家电的食品接触与厨房场景规则；合规判定由 knowledge/legal/za/rules.v0.1.json 负责。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "ZA-CE-LANG-01",
+          "severity_hint": "high",
+          "applies_to": "中文页、双语页与交易流程",
+          "rule": "交易与售后信息必须有完整英文；中文页要有一比一英文对照。",
+          "why": "英语是南非商务与电商的共同语，11 种官方语言并不要求全译，但价格、保修、退货、客服这些交易信息缺英文，等于把绝大多数本地买家挡在门外。",
+          "fix": "英文作默认语言；中文页每一屏保留英文对照；多语版本按客群人工校对后再上。",
+          "signals": [
+            "chinese only",
+            "english version",
+            "bilingual",
+            "language selector"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CE-LANG-02",
+          "severity_hint": "medium",
+          "applies_to": "全部产品页、条款与页脚",
+          "rule": "统一英式拼写与 DD/MM/YYYY 日期格式，不要英美混用。",
+          "why": "南非的学校、政府文书与主流媒体沿用英式拼写；3C 页面同时出现 color 与 colour、或一处 06/03/2026 一处 March 6, 2026，会显得整套内容没有本地校对。",
+          "fix": "统一 colour、centre、organise、catalogue、travelled；日期写 06/03/2026 或 6 March 2026。",
+          "signals": [
+            "color",
+            "center",
+            "organize",
+            "catalog",
+            "mm/dd"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 3/4",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CE-LANG-03",
+          "severity_hint": "high",
+          "applies_to": "屏幕尺寸、机身尺寸、容量、重量与功率",
+          "rule": "广告里的计量要用规定单位：机身与屏幕尺寸以 cm 为主，容量用 GB / TB，电池用 Wh。",
+          "why": "LMA 9/2014 s.35(1) 要求可计量商品的广告以规定的计量单位表示，使用其他单位须事先取得 NRCS 首席执行官的书面许可；只写「6.1 寸」「128G」这种中文习惯写法，既不合规也不被本地读者理解。",
+          "fix": "写「15.5 cm (6.1 in) display · 128 GB · 3 300 mAh (12.5 Wh)」，英寸只作括号附注；重量用 g，功率用 W。",
+          "signals": [
+            "inch",
+            "寸",
+            "mah",
+            "wh",
+            "oz"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Legal Metrology Act 9 of 2014 s.35(1)：广告计量须用规定单位",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/37661gon385.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-LANG-04",
+          "severity_hint": "medium",
+          "applies_to": "规格区的型号、版本与保修地区",
+          "rule": "要写清南非版型号与保修适用地区，不要只给美版或欧版型号。",
+          "why": "3C 是型号驱动品类：同一产品在不同地区版本上的频段、充电器与保修范围都不同；只写一个全球型号，买家收到货才发现频段或插头不匹配，退款与差评都会跟着来。",
+          "fix": "规格表首行写「Model: XXX (ZA) · Warranty: South Africa」；并行进口版本单独标注保修承担方。",
+          "signals": [
+            "us model",
+            "eu model",
+            "global version",
+            "model number",
+            "za version"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（3C 地区版本与型号差异）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CE-LANG-05",
+          "severity_hint": "medium",
+          "applies_to": "品类导航、产品名与营销词",
+          "rule": "不要直译中文 3C 品类与营销词，用本地通行的英文说法。",
+          "why": "hand machine、machine king、digital product 这类直译在英文里没有对应概念，既不进搜索词也说不清是什么；南非买家搜的是 phone、laptop、earbuds、power bank、smartwatch。",
+          "fix": "手机改 Smartphone；笔记本改 Laptop；耳机改 Earbuds / Headphones；充电宝改 Power Bank；智能手表改 Smartwatch。",
+          "signals": [
+            "hand machine",
+            "machine king",
+            "digital product",
+            "notebook computer",
+            "mobile telephone"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（本地 3C 品类词观察）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "name": "产品规格与兼容性",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "ZA-CE-SPEC-01",
+          "severity_hint": "high",
+          "applies_to": "带蓝牙 / Wi-Fi / 蜂窝模块的手机、平板、笔记本、耳机、手表、路由器",
+          "rule": "无线设备销售前须完成 ICASA 型号核准（type approval），页面写核准编号并对应到具体型号。",
+          "why": "ECA 36/2005 s.35(1) 规定任何电子通信设备（含无线电设备）未经 ICASA 批准不得使用、供应、销售、许诺销售、出租或租用；带蓝牙 / Wi-Fi 的 3C 产品在南非销售前必须先做型号核准。",
+          "fix": "规格区写「ICASA type approval no. …（model …）」并附标签图；未核准的型号先不要上架，也不要在广告里写 ICASA ready。",
+          "signals": [
+            "icasa",
+            "type approval",
+            "bluetooth",
+            "wi-fi",
+            "eca 36"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Electronic Communications Act 36 of 2005 s.35(1)：通信设备须经 ICASA 型号核准",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a36-050.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-SPEC-02",
+          "severity_hint": "high",
+          "applies_to": "充电器、适配器、移动电源与含适配器的整机",
+          "rule": "充电类产品要写 230V / 50Hz 与 Type M / Type N（SANS 164）插头，或明确说明不含充电器。",
+          "why": "南非市电 230V / 50Hz，插座为 Type M 大三圆脚与逐步普及的 Type N 六角三方脚；随箱给英式三脚或美规两脚插头，买家开箱就用不了。",
+          "fix": "写「Input: 100–240V, 50/60Hz · SA plug: Type M / Type N (SANS 164)」；不附充电器时写「Charger not included — requires USB-C PD 30 W」。",
+          "signals": [
+            "110v",
+            "120v",
+            "2-pin",
+            "two-pin",
+            "uk plug",
+            "us plug",
+            "europlug"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（SANS 164 插头与 230V 供电）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CE-SPEC-03",
+          "severity_hint": "medium",
+          "applies_to": "手机、笔记本、耳机、手表与移动电源的规格区",
+          "rule": "电池与充电参数要给数字：容量用 mAh 与 Wh、功率用 W、协议写 USB-C PD 或 QC。",
+          "why": "all-day battery、fast charge 既不可核对也无法比较；CPA s.41(1)(a) 禁止对重要事实作虚假或误导性陈述，电池与续航正是买家最常比对的可核参数。",
+          "fix": "写「5 000 mAh (19.3 Wh) · 25 W USB-C PD · 0–50% in 30 min（manufacturer test）」，并注明测试条件。",
+          "signals": [
+            "all-day battery",
+            "fast charge",
+            "usb-c pd",
+            "battery life",
+            "charging speed"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.41(1)(a)：不得对重要事实作虚假或误导性陈述",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-SPEC-04",
+          "severity_hint": "medium",
+          "applies_to": "手机、平板、笔记本与路由器的网络规格",
+          "rule": "要写清支持的南非运营商频段与 VoLTE、eSIM，不要笼统写 global bands。",
+          "why": "南非移动网络的频段组合与北美、东亚版本并不一致（LTE 以 B1/B3/B8/B28 为主，5G 以 n78 为主）；只写 global bands 而不列具体频段，买家装卡后发现只能降级到 3G，退货与差评随之而来。",
+          "fix": "写「5G: n1/n3/n28/n78 · LTE: B1/B3/B8/B28/B38/B40 · VoLTE: supported（network dependent）· Dual SIM（nano + eSIM）」，并注明以运营商实测为准。",
+          "signals": [
+            "global bands",
+            "band support",
+            "volte",
+            "dual sim",
+            "esim"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（南非运营商频段组合）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CE-SPEC-05",
+          "severity_hint": "medium",
+          "applies_to": "规格区与配件模块",
+          "rule": "盒内清单、配件代际与兼容性必须成套写清，不要假设买家已有对应配件。",
+          "why": "南非 3C 买家常在 Takealot 与 Amazon.co.za 之间比价，盒内少一根线或没有充电器是最常见的退货原因；不写清楚，按 ECTA s.44 直接退货运费还得由卖家承担。",
+          "fix": "写「In the box: phone, USB-C cable (1 m), SIM tool, quick start guide — charger not included」，兼容性写清 OS 版本与配件代际。",
+          "signals": [
+            "in the box",
+            "what's in the box",
+            "charger included",
+            "compatible with",
+            "accessories"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（3C 盒内清单与退换关系）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "name": "保修与售后服务",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "ZA-CE-WAR-01",
+          "severity_hint": "high",
+          "applies_to": "保修页与商品页保修模块",
+          "rule": "保修要写期限、覆盖部件、是否本地保修、索赔流程与维修网点，并说明法定 6 个月保证不因此缩短。",
+          "why": "CPA s.56(2)-(3) 的 6 个月默示保证是法定的，商业保修只能加不能减；只写 1-year warranty 而不写覆盖范围与索赔路径，等于把售后成本留给客服口头解释。",
+          "fix": "写「12-month manufacturer warranty · covers hardware defects · service via our Johannesburg centre · claim with serial number」，并加一句「This does not limit your 6-month statutory warranty under section 56 of the CPA」。",
+          "signals": [
+            "1-year warranty",
+            "warranty period",
+            "local warranty",
+            "repair centre",
+            "serial number"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.56(2)-(3)：六个月默示保证不可被商业保修缩短",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-WAR-02",
+          "severity_hint": "high",
+          "applies_to": "并行进口（grey import）、翻新机与开箱机",
+          "rule": "要区分官方渠道、授权经销商与并行进口，明确各自由谁承担保修；翻新机必须显著标注。",
+          "why": "CPA s.25(1) 要求供应带原厂商标的翻新、重建或重制商品时在商品上施加显著告示；把并行进口或翻新机当全新机卖，同时落入 s.41(3)(b)(iii) 的虚假陈述。",
+          "fix": "写「Grey import — warranty provided by <seller>, not the local distributor」；翻新机在标题与图片角标写 Refurbished，并单列翻新等级与保修期。",
+          "signals": [
+            "grey import",
+            "parallel import",
+            "refurbished",
+            "open box",
+            "authorised dealer"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.25(1)：翻新商品须施加显著告示",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-WAR-03",
+          "severity_hint": "high",
+          "applies_to": "条款页、结算勾选项与售后回复模板",
+          "rule": "不要写 no refund、no warranty、sold as is 这类排除法定权利的条款，写了也无效。",
+          "why": "CPA s.51(1)(b) 禁止在交易或协议中设置直接或间接放弃、剥夺消费者法定权利的条款，此类条款无效；ECTA s.48 同样规定排除第 7 章权利的约定无效。",
+          "fix": "改成「This policy does not affect your rights under the Consumer Protection Act 68 of 2008 or Chapter 7 of ECTA」；final sale 只用在法定允许的窄范围并写清条件。",
+          "signals": [
+            "no refund",
+            "no warranty",
+            "final sale",
+            "sold as is",
+            "non-refundable"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.51(1)(b)：剥夺消费者法定权利的条款无效",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-WAR-04",
+          "severity_hint": "high",
+          "applies_to": "条款页的免责、赔偿与风险转移条款",
+          "rule": "限制责任或要求买家承担风险的条款必须显著提示、用平实语言，并给买家阅读理解的合理机会。",
+          "why": "CPA s.49(1)-(5) 要求此类条款在缔约前提请消费者注意、使用平实语言并给充分机会阅读；藏在页脚小字里的免责既不生效，也容易被读成这牌子在躲责任。",
+          "fix": "结算页在付款按钮上方单独一段「Important: limitation of liability」并加粗；条款页给可下载 PDF 与版本日期，不要用全大写堆砌。",
+          "signals": [
+            "limitation of liability",
+            "indemnity",
+            "t&cs",
+            "fine print",
+            "not liable"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.49(1)-(5)：限责条款须显著提示并使用平实语言",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付、分期与 trade-in",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "ZA-CE-PAY-01",
+          "severity_hint": "high",
+          "applies_to": "结算页与商品页支付区",
+          "rule": "结算区要同时给卡、EFT 与本地网关（PayFast、Ozow、SnapScan、Zapper），并明确 3D Secure。",
+          "why": "高客单价 3C 对支付失败的容忍度更低：团队知识库记录约 71% 的潜在客户因支付网关问题放弃购物车，而 3D Secure 在南非是强制安全标准。",
+          "fix": "加购与结算页放支付图标行，写「Visa / Mastercard · EFT · PayFast · Ozow · SnapScan · Zapper · 3D Secure」，并在 FAQ 说明各方式到账时间。",
+          "signals": [
+            "payfast",
+            "ozow",
+            "snapscan",
+            "zapper",
+            "eft",
+            "3d secure"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 1/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CE-PAY-02",
+          "severity_hint": "high",
+          "applies_to": "结算流程的确认页与订单摘要",
+          "rule": "下单前必须给买家复核整笔交易、更正错误并撤回的机会。",
+          "why": "ECTA s.43(2)-(3) 要求供应者在下单前让消费者检视整笔电子交易、更正错误并撤回交易；缺少确认订单前的复核步骤会触发该条的 14 日撤销权。",
+          "fix": "结算最后一步给完整订单摘要（型号、数量、价格、运费、VAT、交付地址）与 Edit order / Cancel 按钮，确认后才生成订单号。",
+          "signals": [
+            "review order",
+            "confirm order",
+            "order summary",
+            "edit order",
+            "cancel order"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Electronic Communications and Transactions Act 25 of 2002 s.43(2)-(3)：下单前须可复核与撤回",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "以旧换新、回收抵扣与升级计划",
+          "rule": "trade-in 要写合作方、估价与最终价的差异原因、可抵扣范围、数据清除与资格条件。",
+          "why": "3C 以旧换新的报价通常是最高估价，收到机器后按成色下调；不写清差异原因与数据清除责任，纠纷时既没有依据，也踩到 POPIA 对旧设备里个人信息的处置要求。",
+          "fix": "写「Indicative valuation valid for 14 days · final price confirmed after inspection · trade-in credit applies to the same order · we wipe devices on receipt」，并给数据备份与清除说明。",
+          "signals": [
+            "trade-in",
+            "trade in",
+            "buy-back",
+            "valuation",
+            "data wipe"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（南非 3C 以旧换新惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CE-PAY-04",
+          "severity_hint": "medium",
+          "applies_to": "合约机、24 / 36 个月分期与 from RXXX per month",
+          "rule": "分期与合约要写总成本、期数、利率与提前解约罚则，不要只写月付金额。",
+          "why": "from R299 per month 在南非是合约机的标准写法，但只给月付而不给 24 个月总成本与利息，买家无法比较，也容易在 CPA s.41(1)(b) 的重要事实遗漏上出问题。",
+          "fix": "写「R299 × 24 months = R7 176 total · 0% interest · early settlement: remaining balance only」，并在价格旁给一次性买断价。",
+          "signals": [
+            "per month",
+            "p/m",
+            "contract",
+            "total cost",
+            "interest"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.41(1)(b)：不得遗漏构成欺骗的重要事实",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送、退换与渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "ZA-CE-LOG-01",
+          "severity_hint": "high",
+          "applies_to": "退货政策页与已激活设备说明",
+          "rule": "线上 3C 订单要写明 7 天无理由撤销权，以及已激活设备的处理边界。",
+          "why": "ECTA s.44(1)-(3) 赋予线上消费者收到商品后 7 天内无理由撤销的权利，唯一可收费用是直接退货成本，已付款项须在 30 天内退还；把已激活不退写成绝对规则，等于用商家政策压过法定权利。",
+          "fix": "写「7-day cancellation right from delivery; sealed items refunded in full; activated devices may be subject to a reasonable depreciation deduction only where disclosed before purchase」。",
+          "signals": [
+            "7 days",
+            "cooling-off",
+            "return shipping",
+            "unopened",
+            "sealed"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Electronic Communications and Transactions Act 25 of 2002 s.44(1)-(3)：七日冷却期",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-LOG-02",
+          "severity_hint": "high",
+          "applies_to": "预售、缺货与发货窗口说明",
+          "rule": "预售与缺货要给明确发货窗口，无法供货时立即通知并在 30 天内退款。",
+          "why": "ECTA s.46(1)-(3) 要求收到订单后 30 天内履行，逾期经 7 日书面通知后消费者可撤销；无法供货须立即通知并在 30 天内退款。3C 新品预售最容易踩这条。",
+          "fix": "写「Pre-order: dispatches 15 December · cancel any time before dispatch for a full refund」；缺货当天发邮件给等货或退款两个选项。",
+          "signals": [
+            "pre-order",
+            "backorder",
+            "30 days",
+            "dispatch date",
+            "out of stock"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Electronic Communications and Transactions Act 25 of 2002 s.46(1)-(3)：30 日内履行与退款",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-LOG-03",
+          "severity_hint": "high",
+          "applies_to": "高价值 3C 的配送与签收说明",
+          "rule": "高价值 3C 要写承运商、签收与保险，并说明不会投递到无人看管处。",
+          "why": "南非的包裹到岸后丢失争议是客服高频问题；高单价设备用 The Courier Guy 这类可追踪、可签收的本地网络，并明确签收要求，比一句 we ship fast 更能降低纠纷。",
+          "fix": "写「Shipped via The Courier Guy with signature on delivery and insurance; we do not leave parcels at unattended gates」，并给运单追踪入口。",
+          "signals": [
+            "courier guy",
+            "signature on delivery",
+            "insured",
+            "tracking",
+            "waybill"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（南非高价值包裹配送）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CE-LOG-04",
+          "severity_hint": "medium",
+          "applies_to": "自提、门店取件与乡镇配送",
+          "rule": "要给自提点与门店取件选项，并写清取件期限与逾期退回。",
+          "why": "Pargo 取件点与 PostNet 柜台覆盖到乡镇与郊区，上班族与没有固定收件地址的买家依赖自提；不给这个选项，二次派送成本会转成退货。",
+          "fix": "结算页给「Deliver to door / Collect at a Pargo point / Collect in store」，写明取件期限（通常 7 天）与逾期退回和退款规则。",
+          "signals": [
+            "pargo",
+            "postnet",
+            "collect in store",
+            "pickup point",
+            "collection"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（南非取件网络）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CE-LOG-05",
+          "severity_hint": "medium",
+          "applies_to": "Takealot、Amazon.co.za 等平台 listing",
+          "rule": "平台上架的型号，其发货方、保修口径与价格要与自营站一致。",
+          "why": "南非 3C 的比价主要在 Takealot、Amazon.co.za 与 Shein/Temu 之间发生；同型号在平台写 1 年本地保修、在自营站写国际保修，既构成不一致的商品说明，也会在比价时被当成两套货。",
+          "fix": "平台 listing 写清「Sold by <seller> · Fulfilled by <seller / Takealot> · 12-month local warranty」，并与自营站共用同一份规格与保修文本。",
+          "signals": [
+            "takealot",
+            "amazon.co.za",
+            "marketplace",
+            "fulfilled by",
+            "seller name"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Electronic Communications and Transactions Act 25 of 2002 s.43(1)：须披露供应者身份与交易条款",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "认证、隐私与本地信任",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "ZA-CE-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "认证宣称、规格区与信任条",
+          "rule": "认证要按品类对号入座：无线设备核对 ICASA 型号核准，电源类核对 NRCS LOA；不得泛写 government approved。",
+          "why": "CPA s.41(3)(a) 禁止虚假陈述供应者拥有其实际不具有的地位、隶属、赞助或批准；把 ICASA 核准或 NRCS LOA 写成政府认证、官方批准，正是本条针对的写法。",
+          "fix": "写「ICASA type approval no. …」「NRCS LOA no. …（model …）」，一个编号对应一个型号；没有编号就删掉整句认证表述。",
+          "signals": [
+            "government approved",
+            "sabs approved",
+            "officially certified",
+            "nrcs",
+            "loa"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.41(3)(a)：不得虚假陈述批准与隶属",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "注册、结算与 cookie 设置前的隐私告知",
+          "rule": "收集账号、地址与设备信息前要按 POPIA 告知目的、保存期限、接收方、跨境传输与投诉渠道。",
+          "why": "POPIA s.18(1)-(2) 要求在收集前让数据主体知悉收集的信息与来源、责任方名称地址、目的、提供是否自愿、法律依据、是否向第三国传输及该国保护水平、接收方类别、查阅更正与反对权，以及向信息监管局投诉的权利与联系方式。",
+          "fix": "隐私页按这 11 项分段写，并在注册与结算页给「We process your data as described in our Privacy Policy」的短链；cookie 在设置前给同意选项。",
+          "signals": [
+            "privacy policy",
+            "popia",
+            "information regulator",
+            "personal information",
+            "cookie"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Protection of Personal Information Act 4 of 2013 s.18(1)-(2)：收集前须告知",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013popi.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-TRUST-03",
+          "severity_hint": "high",
+          "applies_to": "把南非客户数据回传境外系统的流程",
+          "rule": "把南非客户的订单与个人信息回传境外系统，必须有充分保护水平、约束性协议或数据主体同意。",
+          "why": "POPIA s.72(1) 禁止向南非境外第三方传输数据主体的个人信息，除非接收方受提供充分保护水平的法律、约束性公司规则或约束性协议约束，或属于数据主体同意、履行合同所必需等法定情形；中国卖家把订单与客户数据回传国内系统正是典型跨境传输。",
+          "fix": "隐私页写「Your data may be transferred to <country> under <standard contractual clauses / binding group rules>; request details at <email>」，并对不必跨境的数据做最小化。",
+          "signals": [
+            "cross-border",
+            "data transfer",
+            "server in china",
+            "adequacy",
+            "binding rules"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Protection of Personal Information Act 4 of 2013 s.72(1)：跨境传输须有充分保护水平",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013popi.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-TRUST-04",
+          "severity_hint": "medium",
+          "applies_to": "页脚、About 页与经销商资料",
+          "rule": "页脚要给本地实体、地址、电话与协会或认证会员身份；跨境卖家写清本地授权经销商。",
+          "why": "团队知识库把实体存在信号列为南非信任信号的核心：本地地址、本地电话与 WhatsApp 联系方式缺一不可，纯线上无实体存在的品牌信任度最低；B2B 还要看 B-BBEE 等级。",
+          "fix": "页脚写公司注册名与注册号（CIPC）、约翰内斯堡或开普敦地址、电话、support 邮箱与服务时间 SAST，并列 ACA / ASA 会员身份。",
+          "signals": [
+            "company registration",
+            "cipc",
+            "johannesburg",
+            "b-bbee",
+            "aca"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "ZA-CE-SVC-01",
+          "severity_hint": "high",
+          "applies_to": "页脚、产品页与售前咨询入口",
+          "rule": "3C 客服要给 WhatsApp 与人工入口，不要只留一个表单。",
+          "why": "WhatsApp 在南非是事实上的国民通信工具，3C 买家习惯先问再买（尤其比价与保修问题）；只给表单会让售前问题直接变成流失。",
+          "fix": "页脚与产品页并列「WhatsApp us（wa.me/27XXXXXXXXX）· Live chat · Email」，客服时间标 SAST。",
+          "signals": [
+            "whatsapp",
+            "wa.me",
+            "live chat",
+            "contact form",
+            "sast"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CE-SVC-02",
+          "severity_hint": "medium",
+          "applies_to": "联系页、客服说明与保修页",
+          "rule": "电话要给完整可拨的 +27 号码，并说明限电（load shedding）期间可能延迟。",
+          "why": "南非号码是 10 位国内格式，国际写法在 +27 后去掉首位 0；同时全国性限电会中断客服与仓储作业，不提前说明，响应延迟就会被读成不回复。",
+          "fix": "写「+27 11 XXX XXXX · Mon–Fri 08:00–17:00 SAST · response may be delayed during load shedding」，并给 WhatsApp 兜底。",
+          "signals": [
+            "+27",
+            "tel:",
+            "load shedding",
+            "call centre",
+            "phone"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（南非编号计划与限电影响）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CE-SVC-03",
+          "severity_hint": "medium",
+          "applies_to": "客服页、保修索赔与技术支持入口",
+          "rule": "客服页要区分售前、保修索赔与技术支持三条路径，并给各自的入口与所需信息。",
+          "why": "3C 的售后问题分三类：买前咨询、到货缺陷、使用与固件问题；只留一个 Contact us，买家会把技术问题发给售前，来回几轮才转对，差评往往就产生在这几轮里。",
+          "fix": "写「Sales: <WhatsApp> · Warranty claim: <form + serial number + proof of purchase> · Tech support: <email + model>」，并给常见问题自助入口。",
+          "signals": [
+            "warranty claim",
+            "tech support",
+            "proof of purchase",
+            "rma",
+            "help centre"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（3C 售后分流）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CE-SVC-04",
+          "severity_hint": "high",
+          "applies_to": "服务条款、页脚与授权维修说明",
+          "rule": "要写明本地服务主体与授权维修点；跨境卖家要写清谁承担保修。",
+          "why": "3C 买家最担心的是坏了寄给谁；团队知识库显示南非消费者非常重视可靠的售后支持，尤其技术产品与高价商品，没有本地维修点的品牌在比价阶段就会被排除。",
+          "fix": "写「Serviced by <本地公司>, <地址> · Authorised service centre: <名称 / 城市>」，跨境卖家写明保修由本地经销商承担还是返厂。",
+          "signals": [
+            "authorised service centre",
+            "local office",
+            "service centre",
+            "service partner",
+            "returns address"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "brand",
+      "name": "品牌语气与本地化边界",
+      "source_sections": [
+        "Section 2",
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "ZA-CE-BRAND-01",
+          "severity_hint": "medium",
+          "applies_to": "品牌站、产品命名与本地化预算分配",
+          "rule": "全球品牌资产（产品名、系列名、slogan）保留原文，本地化预算优先给价格、库存、保修与支付。",
+          "why": "3C 的品牌识别来自一致的命名与语气；把 Pro、Ultra 这类系列名翻成中文再翻回英文，只会让买家搜不到型号。真正影响下单的是本地价格、有没有货、谁保修。",
+          "fix": "产品名与系列名保持英文原样，只翻译描述性与场景文案；本地化投入按价格、库存、保修、支付、文案的顺序排。",
+          "signals": [
+            "global slogan",
+            "brand name",
+            "master brand",
+            "tagline",
+            "series name"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（全球 3C 品牌本地化边界）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CE-BRAND-02",
+          "severity_hint": "high",
+          "applies_to": "首屏、详情页与广告文案",
+          "rule": "最高级宣称（world's best、No.1、most accurate）必须有测试机构、样本与日期；没有依据就改成可核对参数。",
+          "why": "CPA s.41(3)(b)(i) 把宣称商品具有其实际不具备的性能特征、益处或品质列为虚假陈述，此类功效宣称只能靠测试报告自证；Africa's leading 同样需要依据。",
+          "fix": "写「Fastest charging in our 2026 range（internal lab, 30 units, July 2026）」或直接给参数；删掉无法举证的 No.1。",
+          "signals": [
+            "world's best",
+            "no.1",
+            "number one",
+            "best in the world",
+            "leading brand"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Protection Act 68 of 2008 s.41(3)(b)(i)：不得宣称实际不具备的性能与品质",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/321864670.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        },
+        {
+          "id": "ZA-CE-BRAND-03",
+          "severity_hint": "medium",
+          "applies_to": "邮件、客服话术与 B2B 首封接触",
+          "rule": "语气务实友好，不要教会式公文英语；B2B 首次接触保留 Mr / Mrs / Dr 头衔。",
+          "why": "团队知识库记录的南非商务风格是比英式更务实、更友好，堆砌 hereby、aforementioned、pursuant to 会显得不自然；同时头衔与敬语在首次会面和正式场合仍有分量。",
+          "fix": "用「Hi Sarah / Thanks for reaching out / Here's what happens next」；B2B 首封写「Dear Mr Dlamini」，关系建立后再转直呼其名。",
+          "signals": [
+            "dear valued customer",
+            "hereby",
+            "aforementioned",
+            "pursuant to",
+            "kindly"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 2/4",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CE-BRAND-04",
+          "severity_hint": "high",
+          "applies_to": "创意素材、赞助与节庆 campaign",
+          "rule": "种族隔离、种族、土地与政党政治不进创意；彩虹之国与体育联想可以用，但必须真实。",
+          "why": "团队知识库把种族、土地、犯罪与政党话题列为高压线，Afrikaans 的使用也带历史联想；体育（橄榄球、足球、板球）是安全话题，但不要把它绑定到某一族群。",
+          "fix": "素材审查清单加一栏「是否涉及种族、土地、政党」；节庆与赞助优先用体育、braai 美食、音乐与自然场景。",
+          "signals": [
+            "apartheid",
+            "rainbow nation",
+            "political",
+            "township",
+            "rugby"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 5/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "ZA-CE-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首页与产品页首屏",
+          "rule": "首屏要回答卖什么、为什么选它、下一步做什么，并按移动端优先排版。",
+          "why": "超过 90% 的南非互联网用户通过移动设备上网，3C 页面尤其如此；首屏只放品牌口号，等于把最贵的版面用来打招呼。",
+          "fix": "首屏一句产品定位 + Buy / Learn more 成对 CTA + 信任条（ICASA 核准、12 个月保修、本地退货地址）。",
+          "signals": [
+            "welcome to",
+            "hero banner",
+            "mobile first",
+            "learn more"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CE-CONT-02",
+          "severity_hint": "medium",
+          "applies_to": "规格区与型号对比模块",
+          "rule": "规格要用可扫描的表格或对比模块呈现，关键差异（屏幕、芯片、电池、相机）要能一眼比较。",
+          "why": "南非 3C 买家在 Takealot 与品牌站之间横向比参数；把参数写成长段落，既不能比也不利于搜索抓取，最后只剩价格可比。",
+          "fix": "规格做成表格并按显示、性能、电池、相机、连接分组；同系列至少给一个对比入口。",
+          "signals": [
+            "specifications",
+            "compare models",
+            "spec sheet",
+            "tech specs"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（3C 规格呈现）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CE-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "主 CTA、促销话术与库存提示",
+          "rule": "CTA 要明确克制：Buy、Learn more、Trade in 优于限时抢购与最后机会。",
+          "why": "团队知识库指出南非消费者对高压销售手法反感，甚至可能引发对诈骗的警觉；3C 高客单价下，紧迫话术更容易被读成骗局。",
+          "fix": "主 CTA 写 Buy now / Compare models / Trade in your old device；促销写具体让利（Save R1 000）而不是闪烁倒计时。",
+          "signals": [
+            "hurry",
+            "limited time",
+            "last chance",
+            "only 2 left",
+            "click here"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 south-africa.md Section 4/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/africa/south-africa.md"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "佐证"
+        },
+        {
+          "id": "ZA-CE-CONT-04",
+          "severity_hint": "medium",
+          "applies_to": "首页到商品页的购买路径",
+          "rule": "首页可以不标价，但必须一步进入商店并看到含 VAT 的兰特价格。",
+          "why": "品牌站常见首页讲产品、价格在商店的结构，但南非买家把能不能马上看到到手价当成可信度信号；从产品页到可购买状态超过两步，转化会明显下降。",
+          "fix": "产品页固定 Buy 按钮直达含税价与库存状态；首页与产品页之间不超过一次点击就能到价格。",
+          "signals": [
+            "add to cart",
+            "shop now",
+            "price on request",
+            "vat",
+            "in stock"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（品牌站购买路径）",
+            "url": null
+          },
+          "accessed": "2026-11-29",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "ZA-CE-CONT-05",
+          "severity_hint": "high",
+          "applies_to": "页脚与法律信息入口",
+          "rule": "页脚要能直达 Order Status、Returns & Refunds、Privacy、Support 与可存储复现的条款。",
+          "why": "ECTA s.43(1) 要求电商网站披露条款（含保证）及其访问、存储与复现方式，以及交易记录的获取与保存期限；把这些藏进二级页面，既不合规也让买家找不到退货入口。",
+          "fix": "页脚四列固定放「Order status · Delivery · Returns & refunds · Privacy & POPIA · Terms（PDF, v2026-11）· Contact」。",
+          "signals": [
+            "order status",
+            "returns policy",
+            "terms and conditions",
+            "footer links",
+            "track order"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Electronic Communications and Transactions Act 25 of 2002 s.43(1)：条款须可访问、存储与复现",
+            "url": "https://www.gov.za/sites/default/files/gcis_document/201409/a25-02.pdf"
+          },
+          "accessed": "2026-11-29",
+          "confidence": "已核实"
+        }
+      ]
+    }
+  ]
+}
