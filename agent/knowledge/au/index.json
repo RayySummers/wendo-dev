@@ -1,0 +1,914 @@
+{
+  "market": "AU",
+  "market_name": "澳大利亚",
+  "category": "small_appliances",
+  "category_name": "小家电",
+  "version": "2026-11-30-v0.1",
+  "scope": "只适用于澳大利亚市场的小家电（厨房电器、清洁电器、环境电器、个护电器）。监管口径与 AU-385 节点表（src/data/mvp/au-nodes.json，16 节点）一致：电气安全是州法（EESS 仅 QLD/VIC/WA/TAS，NSW 走声明制品批准）、小家电全部是 EESS Level 3、GEMS 不覆盖小家电、RCM 同时覆盖 EESS 与 ACMA、无强制语言条款。合规判定由 knowledge/legal/au/rules.v0.1.json 负责。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "AU-LANG-01",
+          "severity_hint": "medium",
+          "applies_to": "全部页面的标题、卖点、规格与条款",
+          "rule": "面向澳大利亚市场的文案统一用澳式拼写（以 Macquarie Dictionary 为准），不得英美混用。",
+          "why": "澳大利亚拼写以英式为基础并已本土化：-our / -re / -ise / 双写 L 是标准。program 是澳大利亚政府与 Macquarie Dictionary 的首选拼写（Style Manual 亦用 program），programme 属英式写法，在澳大利亚不用；analog 同样是澳式首选。混用 -or 与 -our 会让本地读者觉得是没校对过的机翻稿。",
+          "fix": "统一 colour / centre / organise / catalogue / cancelled / travelling / defence / licence(n.)；program 不写 programme，analog 不写 analogue。",
+          "signals": [
+            "color",
+            "center",
+            "organize",
+            "catalog",
+            "jewelry",
+            "defense",
+            "personalize",
+            "customize",
+            "favor",
+            "behavior",
+            "programme"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 australia.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/australia.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "AU-LANG-02",
+          "severity_hint": "medium",
+          "applies_to": "标题、卖点、品类导航与客服话术",
+          "rule": "美式日常词要换成本地说法：mobile、petrol station、lift、flat/unit、torch、biscuit、bin。",
+          "why": "澳大利亚买家对 cookie / elevator / trash can 这类美式词有明确的\"这不是给我们的\"反应；换成本地词是零成本的本地化动作。",
+          "fix": "mobile phone、petrol station、lift、flat 或 unit、torch、nappy、bin、tap、biscuit、holiday、footpath、queue。",
+          "signals": [
+            "cell phone",
+            "gas station",
+            "elevator",
+            "apartment",
+            "flashlight",
+            "diaper",
+            "trash can",
+            "faucet",
+            "drugstore",
+            "soccer"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 australia.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/australia.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "AU-LANG-03",
+          "severity_hint": "high",
+          "applies_to": "养生壶、电炖锅、料理机等中文思维命名的品类",
+          "rule": "中文直译的品类词在澳大利亚没有对应认知，要换成本地常用说法。",
+          "why": "Health Pot（养生壶）、Stew Cooker（电炖锅）、Food Menu（菜谱）这类直译词既不进本地搜索词，也说不清用途；澳大利亚厨房里对应的是 glass kettle、slow cooker、recipes。",
+          "fix": "改成 Multifunction Glass Kettle、Slow Cooker、Recipes；品类导航用 Air Fryer、Rice Cooker、Kettle、Stick Mixer。",
+          "signals": [
+            "health pot",
+            "stew cooker",
+            "food menu",
+            "electric heating pot",
+            "multi cooker"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（澳大利亚电商品类词观察）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "AU-LANG-04",
+          "severity_hint": "medium",
+          "applies_to": "规格表、包装信息、促销日期与价格",
+          "rule": "规格用公制与摄氏度，日期写 DD/MM/YYYY 或 6 March 2026，价格用 A$ 并加千分位。",
+          "why": "澳大利亚全面使用公制，日期把日放在前面：03/06/2026 会被读成 6 月 3 日。价格写 $ 会被误读为美元，必须写 A$ 或 AUD。",
+          "fix": "写 1.7 L、230 V / 50 Hz、24 cm、1800 W、°C；日期写 6 March 2026；价格写 A$129.00 或 AUD 129.00。",
+          "signals": [
+            "fahrenheit",
+            "inch",
+            "inches",
+            "oz",
+            "ounce",
+            "lbs",
+            "mm/dd",
+            "usd",
+            "us$"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（澳大利亚单位与货币书写惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "AU-LANG-05",
+          "severity_hint": "medium",
+          "applies_to": "全部正文与客服话术",
+          "rule": "语体要简洁直接：避免 hereby / aforementioned / pursuant to 这类过度正式用语。",
+          "why": "澳大利亚商务英语偏好简洁、口语化的表达；堆砌正式用语会显得疏远，甚至像法律函件，反而降低信任。",
+          "fix": "hereby → 直接删；aforementioned → the；pursuant to → under；Please kindly do the needful → Could you handle this。",
+          "signals": [
+            "hereby",
+            "aforementioned",
+            "pursuant to",
+            "thereof",
+            "kindly do the needful"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 australia.md Section 4/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/australia.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "信任与合规资质",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "AU-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "合规声明、认证徽章与页脚资质区",
+          "rule": "RCM 一个标志同时覆盖电气安全（EESS）与电磁兼容（ACMA）；不是两个标，也不能只声明其中一项就贴 RCM。",
+          "why": "EESS 与 ACMA 都使用 RCM，所以\"贴了 RCM\"在法律上同时声明两件事都合规；只做了电气安全没做 EMC 就贴 RCM，属虚假声明。",
+          "fix": "写 RCM marked，并分别给出电气安全（EESS 证书/登记）与 EMC（DoC）证据；不要写两个不同的标志。",
+          "signals": [
+            "rcm",
+            "eess",
+            "acma",
+            "emc",
+            "saa",
+            "c-tick"
+          ],
+          "source": {
+            "type": "official",
+            "title": "EESS：Marking of Electrical Equipment（RCM 同时覆盖 ACMA）",
+            "url": "https://www.eess.gov.au/rcm/marking-of-electrical-equipment/"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "AU-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "准入规划、渠道洽谈与商品页资质区",
+          "rule": "电气安全在澳大利亚是州法：EESS 只在昆州、维州、西澳、塔州生效，NSW 走另一套「声明制品」上市前批准。不得写成「全澳 EESS 强制注册」。",
+          "why": "EESS 是州级制度，签署政府间协议的只有 QLD / VIC / WA / TAS；NSW 保留自己的上市前型号批准，烤面包机、电风扇、电热水壶、厨房机、液体加热器具（含电饭煲）、便携烹饪器具（含搅拌机）都在 NSW 的声明制品清单内。同一台产品在四州靠 EESS 就能卖，在 NSW 还缺一道批准。",
+          "fix": "先问清铺货到哪些州：只做 EESS 四州按证书 + 供应商登记 + 型号登记 + RCM 走；含 NSW 或全澳则另办 NSW 型号批准（NSW 承认他州批准与认可外部方案，不必重复测试）。",
+          "signals": [
+            "eess",
+            "nsw",
+            "declared",
+            "全澳",
+            "全国",
+            "各州"
+          ],
+          "source": {
+            "type": "official",
+            "title": "EESS：Participating Jurisdictions；NSW Gas and Electricity (Consumer Safety) Act 2017 s.8(1)",
+            "url": "https://www.eess.gov.au/about/participating-jurisdictions/"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "AU-TRUST-03",
+          "severity_hint": "high",
+          "applies_to": "责任供应商、进口人与发票信息",
+          "rule": "EESS 的责任供应商（Responsible Supplier）必须是澳大利亚或新西兰法律实体并持 ABN / IRD 号码；海外公司不能直接注册，也不能用代理代替。",
+          "why": "责任供应商是整条链的锚点：证书、登记、贴标、留证全挂在它名下。中国主体拿不到 ABN，所以要么由澳大利亚进口人/经销商担任，要么在当地设实体；这个决定不定，后面的证书与型号登记都无法启动。",
+          "fix": "页脚写清澳洲进口人/责任供应商名称与 ABN；自己建渠道的，先确认澳方实体与 ABN 是否就位。",
+          "signals": [
+            "responsible supplier",
+            "abn",
+            "acn",
+            "imported by",
+            "进口商"
+          ],
+          "source": {
+            "type": "official",
+            "title": "EESS：Responsible Supplier（须澳/新实体 + ABN/IRD）",
+            "url": "https://www.eess.gov.au/responsible-supplier/manufacturers-and-importers-responsible-suppliers/"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "AU-TRUST-04",
+          "severity_hint": "high",
+          "applies_to": "电源线、插头与电气规格区",
+          "rule": "澳大利亚用 AS/NZS 3112 的 I 型三脚插头、230 V / 50 Hz；插头本身在 EESS 里是 Level 3（高风险）在岸电气设备，须有自己的证书与登记。",
+          "why": "插头不改货插不进墙，这是体验问题；更关键的是 EESS 把 Plug 单列为 Level 3 设备（类别规范 AS/NZS 3112），电源线组件不能当配件随手换。整机有证、线材没证是常见缺口；拿到证书后再换插头还可能触发证书变更或重测。",
+          "fix": "写 AS/NZS 3112 (Type I) 3-pin plug, 230 V / 50 Hz；先定插头与软线方案，再送检、再拿证、再登记。",
+          "signals": [
+            "eu plug",
+            "us plug",
+            "schuko",
+            "2-pin",
+            "110v",
+            "120v",
+            "欧标",
+            "美标",
+            "adapter"
+          ],
+          "source": {
+            "type": "official",
+            "title": "EESS In-Scope Equipment Definitions & Risk Levels v4.3：Plug 为 Level 3，AS/NZS 3112",
+            "url": "https://www.eess.gov.au/wp-content/uploads/2024/07/EESS-Inscope-Equipment-Definitions-and-Risk-Levels-v4.3-Approved.pdf"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "AU-TRUST-05",
+          "severity_hint": "medium",
+          "applies_to": "产品、包装、说明书与保修文件",
+          "rule": "含纽扣/硬币电池的产品（含遥控器、计时模块）须符合强制性安全标准与信息标准：电池不得脱出、可换电池仓须幼儿难以打开、紧固件须防脱落，说明与包装须带规定警示。",
+          "why": "《消费品（含按钮/纽扣电池的产品）安全标准 2020》与信息标准 2020 是 ACL 项下的强制性标准，适用日 2022-06-22 起；家电本体多半不用纽扣电池，但遥控器与计时模块常用，是出海最容易漏的附带项。",
+          "fix": "按标准做电池仓设计与测试；说明书补警示词、安全警示符号、远离儿童、误吞后果与立即就医；包装正面印国际通用安全警示符号。",
+          "signals": [
+            "button battery",
+            "coin battery",
+            "纽扣电池",
+            "遥控器",
+            "remote"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Consumer Goods (Products Containing Button/Coin Batteries) Safety Standard 2020；Information Standard 2020",
+            "url": "https://www.legislation.gov.au/F2020L01656/latest/text"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "价格、GST 与促销表达",
+      "source_sections": [
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "AU-PRICE-01",
+          "severity_hint": "high",
+          "applies_to": "商品页价格区、促销页与结算页",
+          "rule": "出现构成对价一部分的金额时，必须同时以显著方式、单一数字标明含 GST 的总价；已知的最低运费也须一并标明。",
+          "why": "ACL s.48 要求单一总价：把分期、附加费、运费拆开写，或让买家到结算页才算总价，属 drip pricing。澳大利亚 GST 为 10%，含税标价是本地惯例也是合规要求。",
+          "fix": "写 A$129.00 incl. GST；分期与附加费必须与总价同时出现，且总价不得更小更淡。",
+          "signals": [
+            "ex gst",
+            "plus gst",
+            "before gst",
+            "gst excluded",
+            "不含税",
+            "usd",
+            "us$"
+          ],
+          "source": {
+            "type": "official",
+            "title": "ACL s.48(1),(3),(7)；ACCC Price displays guidance",
+            "url": "https://www.accc.gov.au/business/pricing/price-displays"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "AU-PRICE-02",
+          "severity_hint": "high",
+          "applies_to": "划线价、折扣幅度与「最低价」比较",
+          "rule": "划线价与折扣幅度必须基于真实、近期的实际售价；不得就价格作虚假或误导性陈述。",
+          "why": "ACL s.29(1)(i) 专门禁止价格方面的虚假或误导性陈述；ACCC 的立场是没有真实基准的划线价与「was A$299 now A$129」属误导。",
+          "fix": "划线价写 Former price A$199 (sold at this price until 30 Sep 2026)；没有真实成交记录就不划线。",
+          "signals": [
+            "was $",
+            "rrp",
+            "save 50%",
+            "lowest price",
+            "原价",
+            "划线价"
+          ],
+          "source": {
+            "type": "official",
+            "title": "ACL s.29(1)(i)；ACCC Price displays guidance",
+            "url": "https://www.accc.gov.au/business/pricing/price-displays"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "AU-PRICE-03",
+          "severity_hint": "high",
+          "applies_to": "倒计时、库存提示与促销 banner",
+          "rule": "限时、限量、清仓这类稀缺性宣称必须有依据；明知或应知无法在合理期间、合理数量按该价格供货的，不得发布。",
+          "why": "ACL s.35(1) 禁止 bait advertising：以特定价格广告却在明知无法合理供货时不披露。倒计时与「仅剩 3 件」一旦不真实，同时踩 s.35 与 s.18。",
+          "fix": "倒计时来自真实活动结束时间、库存数来自真实库存并保留记录；写清活动截止日期（含时区）。",
+          "signals": [
+            "only 3 left",
+            "hurry",
+            "last chance",
+            "ends tonight",
+            "limited stock",
+            "仅剩",
+            "限时"
+          ],
+          "source": {
+            "type": "official",
+            "title": "ACL s.35(1)",
+            "url": "https://www.legislation.gov.au/C2004A00109/latest/text"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "AU-PRICE-04",
+          "severity_hint": "medium",
+          "applies_to": "赠品、返现与「免费」表述",
+          "rule": "返现、赠品、奖品与其他免费项目必须确实有意提供并按承诺兑现；承诺须在指定或合理时间内履行。",
+          "why": "ACL s.32(1)-(2) 专门管返现与赠品：先涨价再送、赠品缺货、返现要填一堆条件才发，都属禁止行为。",
+          "fix": "写 Free gift: A$20 e-gift card, sent within 14 days of dispatch；并列资格条件与发放时间。",
+          "signals": [
+            "free gift",
+            "cashback",
+            "bonus",
+            "赠送",
+            "返现"
+          ],
+          "source": {
+            "type": "official",
+            "title": "ACL s.32(1)-(2)",
+            "url": "https://www.legislation.gov.au/C2004A00109/latest/text"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付与结算习惯",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "AU-PAY-01",
+          "severity_hint": "medium",
+          "applies_to": "商品页支付图标区与结算页",
+          "rule": "至少提供 Visa/Mastercard、Apple Pay / Google Pay、PayPal 与 Afterpay；只给银行转账会明显流失。",
+          "why": "澳大利亚卡支付与数字钱包渗透高，Afterpay 在年轻客群几乎默认；支付图标缺席是结算前流失的主要原因之一。",
+          "fix": "支付区并列 Visa / Mastercard / Apple Pay / Google Pay / PayPal / Afterpay；FAQ 写清是否支持 BPAY 与 American Express。",
+          "signals": [
+            "visa",
+            "mastercard",
+            "paypal",
+            "afterpay",
+            "apple pay",
+            "google pay",
+            "bpay"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（澳大利亚支付习惯）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "AU-PAY-02",
+          "severity_hint": "medium",
+          "applies_to": "分期与先买后付文案",
+          "rule": "Afterpay / Zip 要写期数、每期金额、逾期费与资格条件；不得暗示所有客户都能获得。",
+          "why": "澳大利亚 BNPL 不受与信用卡相同的信贷监管，因此披露责任落在商家文案上；写成\"人人都能 0% 分期\"会造成下单后失败与投诉。",
+          "fix": "写 4 interest-free payments of A$32.25 with Afterpay, subject to eligibility；并列逾期费与合作方条款。",
+          "signals": [
+            "afterpay",
+            "zip",
+            "pay later",
+            "0% interest",
+            "分期"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（澳大利亚 BNPL 披露）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "AU-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "支付安全说明与隐私区",
+          "rule": "写 3-D Secure、PCI DSS 与具体支付服务商；不写 100% secure 这类无法核实的绝对化表述。",
+          "why": "绝对化的安全表述无法举证，且落入 ACL s.18 的误导性行为；写清具体机制更容易建立信任。",
+          "fix": "写 Payments processed by <provider> over 3-D Secure；删掉 100% secure / bank-level 之类措辞。",
+          "signals": [
+            "100% secure",
+            "bank-level",
+            "fully secure",
+            "绝对安全"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（支付安全表述边界）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "AU-PAY-04",
+          "severity_hint": "high",
+          "applies_to": "结算页与价格分项",
+          "rule": "结算页按小计 / 运费 / GST / 应付总额分项，总额与商品页报价一致；不得在最后一步新增费用。",
+          "why": "ACL s.48 与 ACCC 价格指引要求单一含税总价；结算页临时加手续费、包装费属 drip pricing。",
+          "fix": "结算页固定四行并显示 GST 金额；已知的最低运费在商品页就要出现。",
+          "signals": [
+            "subtotal",
+            "handling fee",
+            "service fee",
+            "booking fee",
+            "手续费"
+          ],
+          "source": {
+            "type": "official",
+            "title": "ACL s.48；ACCC Price displays guidance",
+            "url": "https://www.accc.gov.au/business/pricing/price-displays"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送与退换",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "AU-LOG-01",
+          "severity_hint": "medium",
+          "applies_to": "配送说明、商品页与订单确认邮件",
+          "rule": "写清承运商与时效区间，并区分首府城市与偏远地区（regional / remote）；只写 fast delivery 不算完成。",
+          "why": "澳大利亚地域辽阔，悉尼/墨尔本都市圈 1–3 天、西澳与北领地偏远地区常需 7–14 天；不写区域差异，偏远地区买家会给差评。",
+          "fix": "写 Free delivery to metro areas in 2–5 business days; regional and remote areas may take 7–14 business days。",
+          "signals": [
+            "fast delivery",
+            "next day",
+            "3-5 days",
+            "free shipping",
+            "次日达"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（澳大利亚配送半径）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "AU-LOG-02",
+          "severity_hint": "low",
+          "applies_to": "配送选项与订单跟踪",
+          "rule": "提供 AusPost 网点或 Parcel Locker 自取选项，并写清取件期限与逾期退回规则。",
+          "why": "澳大利亚 Australia Post 的网点与 Parcel Locker 覆盖广，上班族自取是刚需；只给送货上门会增加二次派送与丢件。",
+          "fix": "写 Collect from Australia Post Parcel Locker, held for 10 days；并列逾期退回与退款规则。",
+          "signals": [
+            "parcel locker",
+            "auspost",
+            "click and collect",
+            "取件",
+            "自提"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（澳大利亚取件网络）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "AU-LOG-03",
+          "severity_hint": "low",
+          "applies_to": "运费政策与促销 banner",
+          "rule": "写可核对的免运门槛（如 Free delivery on orders over A$99），不写无条件 free shipping。",
+          "why": "小家电重量段的无门槛免运在澳大利亚跨州运输成本下通常不可持续；写出来又做不到，等于埋一个 s.48 的总价缺口。",
+          "fix": "写 Free standard delivery on orders over A$99; A$9.95 below。",
+          "signals": [
+            "free shipping",
+            "free delivery",
+            "免运费",
+            "包邮"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（免运门槛惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "AU-LOG-04",
+          "severity_hint": "high",
+          "applies_to": "退货政策与「不退不换」类表述",
+          "rule": "不得排除、限制或修改 ACL 消费者保证；「不退不换」「保证作废」类条款不具约束力，同时对消费者权利的虚假陈述另受处罚。",
+          "why": "ACL s.64(1) 规定排除消费者保证的条款无效；s.29(1)(m) 进一步禁止就条件、保证、权利或救济的存在与效果作虚假或误导性陈述——写上去既不生效，又构成独立的违法行为。",
+          "fix": "写 Our goods come with guarantees that cannot be excluded under the Australian Consumer Law；把维修/更换/退款路径写清，而不是写 No refunds。",
+          "signals": [
+            "no refund",
+            "no returns",
+            "no exchange",
+            "final sale",
+            "不退不换",
+            "概不退款"
+          ],
+          "source": {
+            "type": "official",
+            "title": "ACL s.64(1)、s.29(1)(m)",
+            "url": "https://www.legislation.gov.au/C2004A00109/latest/text"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "AU-LOG-05",
+          "severity_hint": "medium",
+          "applies_to": "退货窗口、退货运费与改变主意退货",
+          "rule": "「改变主意」退货是商家自愿政策，要写清窗口、商品状态与退货运费归属；不得把它写成法律义务或与法定保证混为一谈。",
+          "why": "澳大利亚没有网上下单的法定冷静期（与英国不同）；把自愿退货政策写成\"法定权利\"会造成两类问题：承诺过宽，以及让买家误以为法定保证只有 30 天。",
+          "fix": "写 Change-of-mind returns accepted within 30 days, unused and in original packaging, return postage paid by you；法定保证另起一段说明。",
+          "signals": [
+            "change of mind",
+            "cooling off",
+            "30 day returns",
+            "冷静期",
+            "七天无理由"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（澳大利亚退货政策边界）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "AU-SVC-01",
+          "severity_hint": "medium",
+          "applies_to": "联系我们页、页脚与订单邮件",
+          "rule": "至少并列邮箱与电话，服务时间用 AEST/AEDT 标注；只给社媒私信不够。",
+          "why": "澳大利亚横跨三个时区，写\"9am–5pm\"不标时区会让西澳与昆州买家算错（部分地区不实行夏令时）。",
+          "fix": "写 Mon–Fri 9:00–17:00 AEST (QLD/NSW/VIC/ACT/TAS); 7:00–15:00 in WA；并列邮箱、+61 电话与表单。",
+          "signals": [
+            "contact us",
+            "dm us",
+            "whatsapp only",
+            "客服",
+            "联系我们"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 australia.md Section 1/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/australia.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "AU-SVC-02",
+          "severity_hint": "low",
+          "applies_to": "页脚电话与保修卡",
+          "rule": "电话用 +61 与合规号段（1300 / 1800 为本地计费或免费、04 为手机）；不要用 190 高费率号段或占位号码。",
+          "why": "澳大利亚买家会拿页脚电话判断是不是本地商家；190 号段与 +61 2 XXXX XXXX 这类占位号码是最直接的不信任信号。",
+          "fix": "写 1300 123 456 或 +61 2 9PAGE；避免 190 号段。",
+          "signals": [
+            "+61 1234",
+            "1900",
+            "1902",
+            "placeholder"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（澳大利亚电话号段惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "AU-SVC-03",
+          "severity_hint": "low",
+          "applies_to": "FAQ、联系我们页与自动回复",
+          "rule": "写可核对的响应承诺（如 we reply within 1 business day），并说明周末与公共假日不计。",
+          "why": "写 24/7 却没人值班会在旺季集中爆差评；写清 business day 口径更容易守住。",
+          "fix": "写 We reply within 1 business day (Mon–Fri, excluding public holidays)。",
+          "signals": [
+            "24/7",
+            "anytime",
+            "instant reply",
+            "全天候"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（客服 SLA 表述）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "AU-SVC-04",
+          "severity_hint": "high",
+          "applies_to": "订阅入口、弹窗与短信/邮件营销",
+          "rule": "商业电子讯息须事先取得同意（明示或可合理推断），须标明授权发送方并提供至少 30 天内有效的联系方式与可用退订。",
+          "why": "Spam Act 2003 s.16(1) 管未经同意的商业电子讯息，s.17(1) 要求标明发送者身份与至少 30 天有效的联系方式，s.18(1)(c)-(e) 要求清晰显著的退订且退订地址在发送后至少 30 天内可用。预勾选同意与\"回复 STOP 可退订但地址失效\"都不满足。",
+          "fix": "用未预勾选的 opt-in，标明发送方与 ABN/地址；每封带可用退订链接；退订地址至少保留 30 天。",
+          "signals": [
+            "newsletter",
+            "subscribe",
+            "sms",
+            "订阅",
+            "预勾选",
+            "unsubscribe"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Spam Act 2003 s.16(1)、s.17(1)、s.18(1)(c)-(e)",
+            "url": "https://www.legislation.gov.au/C2004A01214/latest/text"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "name": "文化语境与节庆",
+      "source_sections": [
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "AU-CUL-01",
+          "severity_hint": "high",
+          "applies_to": "品牌视觉、素材与包装形象",
+          "rule": "使用原住民与托雷斯海峡岛民图像、符号、地名或艺术风格前必须获得许可并表达尊重；不得做文化挪用。",
+          "why": "原住民文化在澳大利亚是高度敏感且受法律与行业规范保护的领域（ICIP，原住民文化知识产权）；未经许可使用dot painting、图腾或\"部落\"叙事会引发强烈反弹与渠道拒收。",
+          "fix": "没有正式许可就不用原住民元素；确需使用时与社区或授权机构合作并标注；用\"outback\"等中性地理词时避免暗示原住民文化。",
+          "signals": [
+            "aboriginal",
+            "torres strait",
+            "土著",
+            "部落",
+            "dot painting",
+            "dreamtime"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 australia.md Section 5/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/australia.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "AU-CUL-02",
+          "severity_hint": "high",
+          "applies_to": "促销排期、主题与广告素材",
+          "rule": "4 月 25 日 ANZAC Day 前后不得把 ANZAC 用于商业目的，也不得使用军事或战争意象做促销。",
+          "why": "ANZAC 的商业使用在澳大利亚受专门保护（联邦与州法均限制 ANZAC 一词的商用）；在这一天做促销是本地品牌最严重的失误之一。",
+          "fix": "4 月下旬避开军事、战争、纪念日主题；促销活动不要以 ANZAC 命名或用 poppy 做装饰。",
+          "signals": [
+            "anzac",
+            "lest we forget",
+            "remembrance",
+            "澳新军团"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 australia.md Section 5/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/australia.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "AU-CUL-03",
+          "severity_hint": "medium",
+          "applies_to": "品牌叙事、卖点与形象定位",
+          "rule": "避免过度自我推销与精英主义定位；澳大利亚文化对 tall poppy 有明确反感，谦逊 + 事实支撑更有效。",
+          "why": "澳大利亚社会平等意识强，\"我们是行业第一\"这类宣言容易触发 tall poppy 反应；真实案例、本地服务与可核对数据比自我加冕有效。",
+          "fix": "把 We are the leading manufacturer 换成 Specialists in small kitchen appliances since 2008；用客户案例替代自我评级。",
+          "signals": [
+            "leading",
+            "world class",
+            "the best",
+            "行业第一",
+            "领导者"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 australia.md Section 5/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/australia.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "AU-CUL-04",
+          "severity_hint": "low",
+          "applies_to": "零售档期与库存计划",
+          "rule": "零售主峰是 Christmas / Boxing Day 与 6 月 30 日财年结算（EOFY），不是农历新年；1 月是清仓与返校季。",
+          "why": "澳大利亚零售节奏由财年（7 月 1 日起）与夏季圣诞驱动：EOFY（6 月）是全年第二大促，Boxing Day 是清仓主战场；把中式年货节奏套过来会错过两个窗口。",
+          "fix": "主力投放放在 11 月中到 12 月 24 日与 6 月；1 月做清仓与 back to school。",
+          "signals": [
+            "christmas",
+            "boxing day",
+            "eofy",
+            "financial year",
+            "节庆"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 australia.md Section 1/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/australia.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "AU-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首页首屏与商品页首屏",
+          "rule": "首屏要回答卖什么、为什么选你、下一步做什么；用 Welcome to our store 占首屏是纯转化损失。",
+          "why": "澳大利亚买家在首屏几秒内决定是否继续；把最贵的版面用来写欢迎语，等于把\"为什么买你\"推迟到第二屏。",
+          "fix": "首屏放品类词 + 一个可核对卖点 + 主 CTA（如 1.7 L glass kettle, 2400 W, free delivery over A$99）。",
+          "signals": [
+            "welcome to our store",
+            "welcome to our website",
+            "欢迎光临"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 australia.md Section 4/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/australia.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "AU-CONT-02",
+          "severity_hint": "high",
+          "applies_to": "全部英文文案、邮件模板与客服话术",
+          "rule": "中式英语套话要换成本地自然说法，逐句改而不是整段机翻。",
+          "why": "Welcome to call us for any question 在澳大利亚读者眼里不是礼貌而是翻译腔；Please kindly revert 的 revert 在澳式商务语境是\"恢复\"，不是\"回复\"。",
+          "fix": "Welcome to call us → Get in touch / Give us a call；Please kindly revert → Let us know；Quality is our life → Built to last；Don't hesitate to contact us → Feel free to reach out。",
+          "signals": [
+            "welcome to call",
+            "kindly",
+            "revert",
+            "do the needful",
+            "hope for your early reply",
+            "don't hesitate"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 australia.md Section 4/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/australia.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "AU-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "CTA 按钮、banner 与促销文案",
+          "rule": "用 Learn more / Get started / Shop now 这类清晰但不高压迫的 CTA；避免 Act now! / Don't miss out! 式紧迫感。",
+          "why": "澳大利亚消费者对高压销售有明确的戒备，过度紧迫感会被读成骗局信号；真实的活动时间与价格本身就是最好的紧迫感。",
+          "fix": "主 CTA 用 Shop now / Learn more / Get a quote；限时活动写真实截止日期。",
+          "signals": [
+            "act now",
+            "don't miss",
+            "hurry",
+            "buy now",
+            "立即购买",
+            "抢购"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 australia.md Section 6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/asiapacific/australia.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "AU-CONT-04",
+          "severity_hint": "medium",
+          "applies_to": "商品页信息层级与规格区",
+          "rule": "价格（含 GST）、配送时效、退货与保修要在商品页可见；规格用表格横排容量、功率、电压、尺寸、噪音。",
+          "why": "澳大利亚买家把\"总价 / 多久到 / 能不能退\"当作决定是否继续看的三件事；埋在 FAQ 里会推高跳出率。",
+          "fix": "首屏下方放四宫格：Price incl. GST / Delivery / Returns / Warranty；规格用可横向比较的表格。",
+          "signals": [
+            "faq",
+            "specifications",
+            "规格",
+            "参数"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（澳大利亚商品页信息层级）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "AU-CONT-05",
+          "severity_hint": "high",
+          "applies_to": "标题、卖点、比较页与所有最高级表述",
+          "rule": "best、No.1、world's most 这类最高级必须有合理依据；对未来事项（寿命、时效、效果）的声称也须有合理依据，否则推定为误导。",
+          "why": "ACL s.18 以整体印象判断误导；s.4(1)-(2) 规定对未来事项的陈述若无合理依据即推定为误导；ACCC 可依 s.219(2) 发出 substantiation notice 要求 21 天内举证。",
+          "fix": "把 best 换成可核对参数（2400 W、1.7 L、58 dB）；对寿命与时效能给测试条件的就写条件，给不出就不写。",
+          "signals": [
+            "best",
+            "no.1",
+            "world's",
+            "most powerful",
+            "guaranteed",
+            "lifetime",
+            "100%",
+            "第一"
+          ],
+          "source": {
+            "type": "official",
+            "title": "ACL s.18、s.4(1)-(2)、s.219(2)",
+            "url": "https://www.legislation.gov.au/C2004A00109/latest/text"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    }
+  ]
+}

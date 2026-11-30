@@ -1,0 +1,929 @@
+{
+  "market": "UK",
+  "market_name": "英国",
+  "category": "small_appliances",
+  "category_name": "小家电",
+  "version": "2026-11-30-v0.1",
+  "scope": "只适用于英国（GB：英格兰、苏格兰、威尔士）市场的小家电（厨房电器、清洁电器、环境电器、个护电器）。北爱尔兰适用 EU 规则（CE/UKNI），本索引不覆盖。合规判定由 knowledge/legal/uk/rules.v0.1.json 负责，本索引不复制法条正文。",
+  "dimensions": [
+    {
+      "id": "language",
+      "name": "语言与本地化表达",
+      "source_sections": [
+        "Section 3",
+        "Section 4",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "UK-LANG-01",
+          "severity_hint": "medium",
+          "applies_to": "全部页面的标题、卖点、规格与条款",
+          "rule": "面向英国市场的文案必须统一英式拼写，同一页里不能英美混用。",
+          "why": "英式英语是英国市场的默认标准，英国读者对英美混用极敏感：同一个页面里 color 与 colour 并存，会被读成没校对过、或者直接机翻，品牌可信度先掉一层。",
+          "fix": "统一 colour / centre / organise / catalogue / travelled / jewellery / defence / licence(n.)；把 color / center / organize / catalog / jewelry / defense 全部换掉。",
+          "signals": [
+            "color",
+            "center",
+            "organize",
+            "catalog",
+            "jewelry",
+            "defense",
+            "personalize",
+            "customize",
+            "favor",
+            "behavior",
+            "liter",
+            "meter"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-LANG-02",
+          "severity_hint": "medium",
+          "applies_to": "标题、卖点、品类导航与客服话术",
+          "rule": "英美同义不同词的日常用词要换成本地说法，不能把美式词直接搬过来。",
+          "why": "英国买家对 cookie / elevator / apartment 这类美式词有明确的\"这不是给我们的\"反应；换成 biscuit / lift / flat 是零成本的本地化动作。",
+          "fix": "mobile phone（非 cell phone）、petrol station、lift、flat、torch、holiday、pavement、biscuit、rubbish、pharmacy/chemist、football、maths、queue。",
+          "signals": [
+            "cell phone",
+            "gas station",
+            "elevator",
+            "apartment",
+            "flashlight",
+            "vacation",
+            "sidewalk",
+            "cookie",
+            "trash",
+            "drugstore",
+            "soccer",
+            "math "
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-LANG-03",
+          "severity_hint": "high",
+          "applies_to": "养生壶、电炖锅、料理机等中文思维命名的品类",
+          "rule": "中文直译的品类词在英国没有对应认知，要换成本地常用说法。",
+          "why": "Health Pot（养生壶）、Stew Cooker（电炖锅）、Food Menu（菜谱）这类直译词既不进本地搜索词，也说不清用途；英国厨房里对应的说法是 glass kettle、slow cooker、recipes。",
+          "fix": "改成 Multifunction Glass Kettle、Slow Cooker、Recipes；品类导航用可搜索词 Air Fryer、Rice Cooker、Kettle、Vacuum Cleaner。",
+          "signals": [
+            "health pot",
+            "stew cooker",
+            "food menu",
+            "electric heating pot",
+            "multi cooker",
+            "yogurt maker"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（基于英国电商品类词观察）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-LANG-04",
+          "severity_hint": "medium",
+          "applies_to": "规格表、包装信息、促销日期与价格",
+          "rule": "规格用公制与摄氏度，日期写 DD/MM/YYYY 或 6 March 2026，价格用 £ 加千分位。",
+          "why": "英国日常与商业文书以公制为主、日期把日放在前面：写成 03/06/2026 会被读成 6 月 3 日，写成 6/3/2026 会被读成 3 月 6 日，同一条信息两种解读。英制可以作补充，但不能替代公制。",
+          "fix": "写 1.7 L、230 V / 50 Hz、24 cm、1800 W、°C；日期写 6 March 2026 或 06/03/2026；价格写 £129.99。",
+          "signals": [
+            "fahrenheit",
+            "inch",
+            "inches",
+            "oz",
+            "ounce",
+            "lbs",
+            "mm/dd",
+            "11/",
+            "12/"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国单位与日期书写惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-LANG-05",
+          "severity_hint": "low",
+          "applies_to": "全部正文、条款与邮件模板",
+          "rule": "语法与语体按英式来：at the weekend、in hospital、have got、集体名词可作复数。",
+          "why": "英国读者对 gotten、on the weekend、write me 这类美式语法有明确的违和感；这类细节单独看很小，堆在一起就是\"不是写给我们\"的信号。",
+          "fix": "at the weekend（非 on the weekend）、in hospital、I have got、The team are……；避免 gotten、write me、real quick。",
+          "signals": [
+            "gotten",
+            "on the weekend",
+            "in the hospital",
+            "write me",
+            "real quick"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 3/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "信任与合规资质",
+      "source_sections": [
+        "Section 5",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "UK-TRUST-01",
+          "severity_hint": "high",
+          "applies_to": "合规声明、认证徽章与页脚资质区",
+          "rule": "GB 市场 UKCA 与 CE 并行被承认，任选其一都可以，但必须完成对应法规的符合性评估并保存技术文件；不得声称 CE 已失效。",
+          "why": "《2024 年产品安全与计量（修订）条例》下 CE 标志在 GB 继续被承认；把 CE 说成失效属过时信息。另一头，UKCA 只有制造商在完成附表 2 符合性评估后才可加贴，非制造商加贴本身就违法。",
+          "fix": "写 UKCA (or CE) marked 并给出符合性声明与技术文件所在位置；删掉 \"CE no longer valid in the UK\" 这类过时表述。",
+          "signals": [
+            "ukca",
+            "ce mark",
+            "ce marked",
+            "ce certified",
+            "ce no longer"
+          ],
+          "source": {
+            "type": "official",
+            "title": "EESR 2016 reg.34 + GOV.UK：CE/UKCA 并行承认指引",
+            "url": "https://www.gov.uk/guidance/using-the-ukca-marking"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-TRUST-02",
+          "severity_hint": "high",
+          "applies_to": "说明书、安全警示与包装随附文件",
+          "rule": "电气设备与无线电设备投放 GB 市场必须随附清晰、易读、易理解的英文说明与安全信息；只给中文或多语但无英文不满足。",
+          "why": "这是 EESR 2016 reg.9 与 Radio Equipment Regulations 2017 reg.13(1) 的硬性义务，不是\"建议本地化\"；无线产品还要说明频段与最大射频功率，缺这两项本身就是合规缺口。",
+          "fix": "提供完整英文说明书 PDF 与独立的安全警示页；无线产品补 frequency band 与 maximum RF power 两项。",
+          "signals": [
+            "说明书",
+            "manual",
+            "instruction",
+            "user guide",
+            "中文",
+            "仅中文"
+          ],
+          "source": {
+            "type": "official",
+            "title": "EESR 2016 reg.9；Radio Equipment Regulations 2017 reg.13(1)",
+            "url": "https://www.legislation.gov.uk/uksi/2016/1101/regulation/9"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-TRUST-03",
+          "severity_hint": "high",
+          "applies_to": "认证徽章、奖项、媒体背书与\"官方推荐\"表述",
+          "rule": "页面上每一个认证、奖项、媒体背书徽章都要能对应到真实、有效、覆盖该产品的授权；未取得授权不得展示信任标志或质量标志。",
+          "why": "DMCCA 2024 Schedule 20 para 3 与 para 4 把\"未获授权展示信任标志\"和\"虚假声称获得批准/背书\"列为在任何情况下都不公平的清单行为；即使曾经获授权，未遵守授权条件同样落入本条。",
+          "fix": "逐个徽章留一份授权凭证（有效期、覆盖型号）；拿不出授权的直接下掉，不要用 Good Housekeeping / Which? 这类英国读者认识的标志做装饰。",
+          "signals": [
+            "certified",
+            "approved",
+            "award",
+            "winner",
+            "trusted by",
+            "as seen in",
+            "no.1"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DMCCA 2024 Sch.20 para 3-4",
+            "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20/paragraph/3"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-TRUST-04",
+          "severity_hint": "high",
+          "applies_to": "电源线、插头与电气规格区",
+          "rule": "供应到 GB 的电器必须装配符合 BS 1363 的三脚插头，并配符合 BS 1362 且按制造商说明选型的保险丝；只给欧标/美标插头或转换插头不满足。",
+          "why": "Plugs and Sockets etc. (Safety) Regulations 1994 reg.12(1) 要求随电器提供正确装配的 BS 1363 插头与 BS 1362 保险丝；转换插头必须是为获批类型且需工具才能拆下。只写\"含转换插头\"解决不了合规问题，也解决不了买家插不进墙的问题。",
+          "fix": "标 \"UK 3-pin plug (BS 1363) fitted, BS 1362 fuse\"；不要写 EU plug + adapter included。",
+          "signals": [
+            "eu plug",
+            "us plug",
+            "adapter",
+            "adaptor",
+            "欧标",
+            "美标",
+            "schuko",
+            "2-pin"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Plugs and Sockets etc. (Safety) Regulations 1994 reg.12(1)",
+            "url": "https://www.legislation.gov.uk/uksi/1994/1768/regulation/12"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-TRUST-05",
+          "severity_hint": "medium",
+          "applies_to": "产品、包装、说明书与保修文件",
+          "rule": "电子电气设备要标打叉带轮垃圾桶符号；含电池的产品，电池本身也要标同一个符号。尺寸所限可印在包装、说明书与保修文件上。",
+          "why": "WEEE 2013 reg.22(1) 与 Batteries Regulations 2008 reg.5(1) 都是标识义务，不是环保宣传；电池太小无法本体标注时，可改印在包装上（至少 1×1 cm）。",
+          "fix": "在产品或包装印打叉带轮垃圾桶符号，并在说明书里说明回收渠道（当地 household waste recycling centre）；含电池的补电池符号。",
+          "signals": [
+            "weee",
+            "打叉",
+            "crossed out",
+            "battery",
+            "电池"
+          ],
+          "source": {
+            "type": "official",
+            "title": "WEEE 2013 reg.22(1)；Batteries Regulations 2008 reg.5(1)",
+            "url": "https://www.legislation.gov.uk/uksi/2013/3113/regulation/22"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "价格、VAT 与促销表达",
+      "source_sections": [
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "UK-PRICE-01",
+          "severity_hint": "high",
+          "applies_to": "商品页价格区、促销页与结算页",
+          "rule": "面向英国消费者的销售价格必须以英镑表示；同时接受外币的，还要给出外币价格与佣金或明确换算率。",
+          "why": "Price Marking Order 2004 art.6(1) 要求销售价格以英镑标示；只挂美元或欧元的页面，英国买家既算不出到手价，也不符合价格标示义务。",
+          "fix": "写 £129.99（含 VAT）；若同时收美元，并列 US$ 价格与换算率或卡组织换算说明。",
+          "signals": [
+            "usd",
+            "us$",
+            "eur",
+            "€",
+            "usd$",
+            "美元",
+            "欧元"
+          ],
+          "source": {
+            "type": "official",
+            "title": "Price Marking Order 2004 art.6(1)",
+            "url": "https://www.legislation.gov.uk/uksi/2004/102/article/6"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-PRICE-02",
+          "severity_hint": "high",
+          "applies_to": "商品页主价格、促销 banner 与结算页",
+          "rule": "购买邀请必须披露包含 VAT（标准税率 20%）与消费者购买时必然发生的费用的总价；无法预先计算的，须说明计算方式，且显著度不得低于总价本身。",
+          "why": "DMCCA 2024 s.230(2)(b)、(g)、(4) 把\"总价\"定义为含税费的价格；把 VAT 留到结算页才出现，等同于遗漏购买邀请中的重要信息。英国 VAT 标准税率为 20%（GOV.UK VAT rates，本单核对于 2026-11-30）。",
+          "fix": "商品卡直接写 £129.99 incl. VAT；不要写 £108.33 ex VAT 让买家自己加 20%。运费门槛与安装费等必然费用一并进总价。",
+          "signals": [
+            "ex vat",
+            "before vat",
+            "plus vat",
+            "excl. vat",
+            "vat excluded",
+            "price excludes",
+            "不含税"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DMCCA 2024 s.230；GOV.UK VAT rates（标准税率 20%）",
+            "url": "https://www.legislation.gov.uk/ukpga/2024/13/section/230"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-PRICE-03",
+          "severity_hint": "high",
+          "applies_to": "促销倒计时、库存提示与折扣区",
+          "rule": "限时、限量、即将结束这类稀缺性宣称必须真实；不得虚假声称仅在限时或特定条件下供应，也不得在明知无法按该价格合理供货时发出购买邀请。",
+          "why": "DMCCA 2024 Schedule 20 para 7 禁止虚假的限时声称，para 5 禁止在无法合理供货时以该价格发出购买邀请；这两条正是\"倒计时 + 仅剩 2 件\"组合最容易踩的地方。",
+          "fix": "倒计时与库存数必须来自真实库存与真实活动结束时间，并保留记录；做不到就改成常态价格，不写 Only 2 left。",
+          "signals": [
+            "only 2 left",
+            "last chance",
+            "ends today",
+            "hurry",
+            "limited stock",
+            "while stocks last",
+            "仅剩",
+            "限时"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DMCCA 2024 Sch.20 para 5、para 7",
+            "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20/paragraph/7"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        },
+        {
+          "id": "UK-PRICE-04",
+          "severity_hint": "high",
+          "applies_to": "赠品、满赠、试用与\"免费\"标签",
+          "rule": "若消费者除回应商业行为与支付配送费外还需支付任何费用，不得把商品描述为免费、赠品、不收费或类似表述。",
+          "why": "DMCCA 2024 Schedule 20 para 23 专门针对\"免费\"话术：把运费、包装费、会员费藏在\"免费领取\"后面，属在任何情况下都不公平的清单行为。",
+          "fix": "写 Free gift with orders over £50（并说明是否需付运费）；若要收运费，就不要用 free 这个词。",
+          "signals": [
+            "free gift",
+            "free of charge",
+            "complimentary",
+            "赠送",
+            "免费"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DMCCA 2024 Sch.20 para 23",
+            "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20/paragraph/23"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "支付与结算习惯",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "UK-PAY-01",
+          "severity_hint": "medium",
+          "applies_to": "商品页支付图标区与结算页",
+          "rule": "至少提供银行卡（Visa/Mastercard）、Apple Pay / Google Pay 与 PayPal；只给银行转账或只给信用卡会明显流失。",
+          "why": "英国是卡片与数字钱包高度渗透的市场，Apple Pay / Google Pay 在移动端已成默认；页面上没有熟悉的支付图标，买家在结算前就会怀疑能不能付。",
+          "fix": "支付区并列 Visa / Mastercard / Apple Pay / Google Pay / PayPal 图标，并在 FAQ 写清是否支持 American Express。",
+          "signals": [
+            "visa",
+            "mastercard",
+            "paypal",
+            "apple pay",
+            "google pay",
+            "bank transfer"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国支付方式与转化观察）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-PAY-02",
+          "severity_hint": "medium",
+          "applies_to": "分期、先买后付与\"0% 利息\"表述",
+          "rule": "Klarna / Clearpay 这类先买后付要写清期数、是否免息、逾期后果与合作方；只放一个图标回答不了\"总共付多少\"。",
+          "why": "先买后付在英国年轻客群里渗透高，但英国对这一类产品的监管安排仍在变化，所以文案只写可核对的事实（期数、每期金额、逾期费），不要写\"受 FCA 保护\"这类未经核实的表述。",
+          "fix": "写 3 interest-free payments of £43.33 with Klarna；并列逾期费与资格条件。",
+          "signals": [
+            "klarna",
+            "clearpay",
+            "bnpl",
+            "pay later",
+            "0% interest",
+            "分期"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国 BNPL 披露惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-PAY-03",
+          "severity_hint": "medium",
+          "applies_to": "支付安全说明与隐私区",
+          "rule": "写 3-D Secure、PCI DSS 与支付由哪家服务商处理；不写 100% secure、bank-level security 这类无法核实的绝对化表述。",
+          "why": "支付安全的绝对化表述既无法举证，又会被 DMCCA 2024 s.226(1) 的\"虚假或误导性信息\"覆盖；写清具体机制反而更容易建立信任。",
+          "fix": "写 Payments processed by <provider> over 3-D Secure；删掉 100% secure / unbreakable / military-grade 之类措辞。",
+          "signals": [
+            "100% secure",
+            "bank-level",
+            "fully secure",
+            "unbreakable",
+            "military-grade",
+            "绝对安全"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（支付安全表述边界）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-PAY-04",
+          "severity_hint": "high",
+          "applies_to": "购物车与结算页",
+          "rule": "结算页按小计 / 运费 / VAT / 应付总额分项，且总额与商品页报价一致；不得在最后一步新增费用。",
+          "why": "DMCCA 2024 s.230 要求总价含必然发生的费用；结算页临时加手续费、服务费，属于把重要信息藏到最后一步，是英国买家放弃购物车最常见的原因之一。",
+          "fix": "结算页固定四行：Subtotal / Delivery / VAT (20%) / Total；总额在进入结算前就能算出来。",
+          "signals": [
+            "checkout",
+            "subtotal",
+            "handling fee",
+            "service fee",
+            "booking fee",
+            "手续费"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DMCCA 2024 s.230(2)(b)、(g)、(4)",
+            "url": "https://www.legislation.gov.uk/ukpga/2024/13/section/230"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "配送与退换",
+      "source_sections": [
+        "Section 1",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "UK-LOG-01",
+          "severity_hint": "medium",
+          "applies_to": "配送说明、商品页与订单确认邮件",
+          "rule": "写清承运商与时效区间（标准件 2–4 个工作日），并给出截单时间；只写 fast delivery 不算完成。",
+          "why": "英国本土配送高度成熟，买家已经习惯按承运商判断可靠性（Royal Mail / Evri / DPD / Parcelforce）；不写承运商与截单时间，买家无法判断什么时候能到。",
+          "fix": "写 Free UK delivery in 2–4 working days with Evri; order by 2pm for same-day dispatch。",
+          "signals": [
+            "fast delivery",
+            "quick shipping",
+            "3-5 days",
+            "free shipping",
+            "次日达"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国配送惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-LOG-02",
+          "severity_hint": "low",
+          "applies_to": "配送选项与订单跟踪说明",
+          "rule": "提供取件点或 locker 自取选项，并写清取件期限与逾期退回规则。",
+          "why": "英国上班族白天多不在家，Collect+ 网点与 locker 自取是刚需；只给送货上门会带来二次派送与丢件纠纷。",
+          "fix": "写 Collect from 5,000+ Collect+ points, hold for 10 days；并列逾期未取的退回与退款规则。",
+          "signals": [
+            "click and collect",
+            "locker",
+            "pickup point",
+            "取件",
+            "自提"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国取件网络）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-LOG-03",
+          "severity_hint": "low",
+          "applies_to": "运费政策与促销 banner",
+          "rule": "写可核对的免运门槛（如 Free UK delivery over £50），不写无条件 free shipping，也不要把运费藏到结算页。",
+          "why": "无门槛免运在英国小家电这种重量段通常不可持续，写出来又做不到，等于给自己埋一个 DMCCA s.230 的总价缺口。",
+          "fix": "写 Free standard UK delivery on orders over £50; £3.95 below。",
+          "signals": [
+            "free shipping",
+            "free delivery",
+            "免运费",
+            "包邮"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（免运门槛惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-LOG-04",
+          "severity_hint": "high",
+          "applies_to": "退货政策页、商品页 FAQ 与结算页",
+          "rule": "网上下单的消费者有 14 天法定取消权，从收货日起算；退货运费若由消费者承担，必须在购买前明确告知，否则由商家承担；未告知的，取消期可延长。",
+          "why": "Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013（SI 2013/3134）reg.29-31 规定 14 天取消权与告知义务；未在购买前告知取消权与退运费归属，取消期可延长至最长 12 个月。规则库未把该条单列为规则（属 Layer 3 交易流程），本条目按 SI 原文与团队法规 README 的口径写。",
+          "fix": "写 You have 14 days from delivery to cancel; return postage is paid by you（并写清怎么发起）；把这句放在商品页而不是只放退货政策页。",
+          "signals": [
+            "no returns",
+            "no cancellation",
+            "final sale",
+            "non-refundable",
+            "不退不换",
+            "拆封不退"
+          ],
+          "source": {
+            "type": "official",
+            "title": "SI 2013/3134 reg.29-31（Consumer Contracts Regulations 2013）",
+            "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/30"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-LOG-05",
+          "severity_hint": "high",
+          "applies_to": "保修条款、退货政策与\"售出不负责\"类表述",
+          "rule": "商品不符合合同时，消费者有 30 天短期拒绝权可要求全额退款；商家不能用不退不换、售出不负责这类条款排除法定权利。",
+          "why": "CRA 2015 s.22 给 30 天短期拒绝权，s.31(1) 明确排除或限制 s.9-17 责任的条款对消费者不具约束力——写上去也不生效，还会被贸易标准部门当作执法线索。",
+          "fix": "写 This does not affect your statutory rights；把 30 天退款、维修/更换、减价的权利路径写清，而不是写 No refunds。",
+          "signals": [
+            "no refund",
+            "no returns",
+            "sold as seen",
+            "不退不换",
+            "概不退款"
+          ],
+          "source": {
+            "type": "official",
+            "title": "CRA 2015 s.22、s.31(1)",
+            "url": "https://www.legislation.gov.uk/ukpga/2015/15/section/31"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "name": "客服与联络渠道",
+      "source_sections": [
+        "Section 1",
+        "Section 6",
+        "Section 7"
+      ],
+      "rules": [
+        {
+          "id": "UK-SVC-01",
+          "severity_hint": "medium",
+          "applies_to": "联系我们页、页脚与订单邮件",
+          "rule": "至少并列邮箱与电话，服务时间用 UK 时间（GMT/BST）标注；只给社媒私信不够。",
+          "why": "英国买家在出问题时第一选择是邮件，第二是电话；只留 Instagram DM 会让纠纷升级到平台投诉。冬令时与夏令时切换时，写死 +00:00 会让买家算错上班时间。",
+          "fix": "写 Mon–Fri 9:00–17:30 (UK time)；并列 support@ 邮箱、+44 电话与在线表单。",
+          "signals": [
+            "contact us",
+            "whatsapp only",
+            "dm us",
+            "客服",
+            "联系我们"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 1/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-SVC-02",
+          "severity_hint": "low",
+          "applies_to": "页脚电话、发票与保修卡",
+          "rule": "电话用 +44 与合规号段（0800 免费、03 按市话计费）；不要用 090 高费率号段，也不要放模板占位号码。",
+          "why": "英国买家对 090 号段有明确的\"收费陷阱\"联想；占位号码（如 +44 1234 567890）会被直接当成骗子站点。",
+          "fix": "写 +44 20 7946 0958 或 0330 123 4567；避免 090 与 084 号段。",
+          "signals": [
+            "+44 1234",
+            "090",
+            "084",
+            "0844",
+            "0845",
+            "placeholder"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国电话号段惯例）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-SVC-03",
+          "severity_hint": "low",
+          "applies_to": "FAQ、联系我们页与自动回复",
+          "rule": "写可核对的响应承诺（如 we reply within 1 working day），并说明周末与 bank holiday 不计。",
+          "why": "写 24/7 却没有人值班，会在旺季集中爆出差评；写清 workday 口径反而更容易守住。",
+          "fix": "写 We reply within 1 working day (Mon–Fri, excluding bank holidays)。",
+          "signals": [
+            "24/7",
+            "anytime",
+            "immediately",
+            "instant reply",
+            "全天候"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（客服 SLA 表述）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-SVC-04",
+          "severity_hint": "high",
+          "applies_to": "订阅入口、弹窗、Cookie banner 与短信营销",
+          "rule": "邮件/短信营销须事先取得同意（软 opt-in 仅限既有客户、同类产品、且初始收集时已提供免费拒绝方式），每封都要有可用退订；Cookie 与像素须先取得同意或属严格必要。",
+          "why": "PECR 2003 reg.22(2) 管未经请求的直销邮件，reg.6(1) 管终端设备上的存储与访问；预勾选的同意框与默认开启的营销像素都不满足\"同意\"。",
+          "fix": "用未预勾选的 opt-in 框，写明发送频率与内容；每封邮件带一键退订；Cookie 分类同意后再加载营销像素。",
+          "signals": [
+            "newsletter",
+            "subscribe",
+            "sign up",
+            "cookie",
+            "订阅",
+            "预勾选"
+          ],
+          "source": {
+            "type": "official",
+            "title": "PECR 2003 reg.6(1)、reg.22(2)",
+            "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/22"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "name": "文化语境与节庆",
+      "source_sections": [
+        "Section 5",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "UK-CUL-01",
+          "severity_hint": "medium",
+          "applies_to": "品牌叙事、地区配送说明与节庆文案",
+          "rule": "面向全英时用 British / UK，不要用 English 代替 British；涉及苏格兰、威尔士、北爱尔兰时分别表述。",
+          "why": "把 UK 写成 England 是英国本地最容易被点出来的失误之一，对苏格兰与威尔士客群尤其如此；这不是政治正确问题，是基本的地理准确性。",
+          "fix": "写 UK-wide delivery、British customers；分地区时写 Scotland / Wales / Northern Ireland，不写 England and Wales 代替全英。",
+          "signals": [
+            "england",
+            "english customers",
+            "britain",
+            "uk and ireland",
+            "英格兰"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 5/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CUL-02",
+          "severity_hint": "low",
+          "applies_to": "促销排期、首页 banner 与库存计划",
+          "rule": "零售节奏围绕 Christmas（11 月下旬到 12 月中）、Boxing Day、Black Friday/Cyber Monday 与 Easter；1 月是折扣与退货季。",
+          "why": "英国的消费峰谷比东南亚更集中：12 月 24 日之后主力促销基本结束，1 月转为清仓与退货处理；把中式年货节奏套过来会错过窗口。",
+          "fix": "把主力投放放在 11 月中到 12 月 15 日；预留 1 月的退货与换货客服人力。",
+          "signals": [
+            "christmas sale",
+            "boxing day",
+            "black friday",
+            "easter",
+            "节庆"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 1/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CUL-03",
+          "severity_hint": "medium",
+          "applies_to": "品牌故事、社媒文案与背书素材",
+          "rule": "避开脱欧立场、苏格兰独立、北爱尔兰历史与阶级嘲讽；不得暗示皇室或政府官方背书。",
+          "why": "DMCCA 2024 Schedule 20 para 4 禁止虚假声称获得公共或私人机构的批准、背书或授权；皇室背书在英国是高度敏感且容易被误读的表述，By Appointment 这类字样有专门授权体系，不能自行使用。",
+          "fix": "删掉 Royal 相关暗示与政治表态；确有授权的写清授权方与范围。",
+          "signals": [
+            "royal",
+            "by appointment",
+            "brexit",
+            "buckingham",
+            "王室",
+            "皇室"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DMCCA 2024 Sch.20 para 4",
+            "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20/paragraph/4"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CUL-04",
+          "severity_hint": "low",
+          "applies_to": "视觉设计、配色与场景图",
+          "rule": "蓝、绿、海军蓝是安全主色，紫色关联皇室、红色关联足球俱乐部与警示；素材用真实家庭场景，避免过度奢华排场。",
+          "why": "英国消费者对\"豪宅 + 摆拍\"的家电图有明确的距离感，真实厨房与普通住宅场景转化更好；红色在足球语境里会撞上具体俱乐部，投放前要看地区。",
+          "fix": "主色用 navy / trust blue，辅色用绿色表达节能；场景图用英国常见厨房（小台面、嵌入式烤箱）。",
+          "signals": [
+            "gold",
+            "marble",
+            "luxury mansion",
+            "红",
+            "紫"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 5/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "信息层级与表达自然度",
+      "source_sections": [
+        "Section 4",
+        "Section 6"
+      ],
+      "rules": [
+        {
+          "id": "UK-CONT-01",
+          "severity_hint": "high",
+          "applies_to": "首页首屏与商品页首屏",
+          "rule": "首屏要回答卖什么、为什么选你、下一步做什么；用 Welcome to our store 占首屏是纯转化损失。",
+          "why": "英国买家平均在首屏几秒内决定是否继续；把最贵的版面用来写欢迎语，等于把\"为什么买你\"推迟到第二屏。",
+          "fix": "首屏放品类词 + 一个可核对卖点 + 主 CTA（如 1.7 L glass kettle, 3 kW rapid boil, free UK delivery）。",
+          "signals": [
+            "welcome to our store",
+            "welcome to our website",
+            "欢迎光临",
+            "welcome"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 4/6",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CONT-02",
+          "severity_hint": "high",
+          "applies_to": "全部英文文案、邮件模板与客服话术",
+          "rule": "中式英语套话要换成本地自然说法，逐句改而不是整段机翻。",
+          "why": "Welcome to call us for any question 这类句子在英国读者眼里不是\"礼貌\"而是\"翻译腔\"；Please kindly revert 里的 revert 在英国商务语境是\"恢复\"，不是\"回复\"。",
+          "fix": "Welcome to call us → Get in touch；Please kindly revert → Let us know / We'll get back to you；Quality is our life → Built to last；Hope for your early reply → Looking forward to hearing from you。",
+          "signals": [
+            "welcome to call",
+            "kindly",
+            "revert",
+            "do the needful",
+            "hope for your early reply",
+            "don't hesitate",
+            "our humble"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 4/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CONT-03",
+          "severity_hint": "medium",
+          "applies_to": "CTA 按钮、banner 与促销文案",
+          "rule": "用 Learn more / Get started / Explore the range 这类温和 CTA；Buy now!! 与感叹号堆叠在英国显得廉价，虚假紧迫感还受 DMCCA 约束。",
+          "why": "英国消费者偏好非侵入式引导，强硬推销与堆叠感叹号会直接降低品牌档次；而限时施压一旦不真实，就落到 Schedule 20 para 7。",
+          "fix": "主 CTA 用 Learn more / Shop the range / Get in touch；最多一个感叹号，且不用于催促。",
+          "signals": [
+            "buy now",
+            "order now",
+            "don't miss",
+            "act now",
+            "立即购买",
+            "抢购"
+          ],
+          "source": {
+            "type": "internal",
+            "title": "团队国家知识库 united-kingdom.md Section 6/7",
+            "url": "https://github.com/RayySummers/wendo-knowledge-base/blob/main/references/regions/europe/united-kingdom.md"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "佐证"
+        },
+        {
+          "id": "UK-CONT-04",
+          "severity_hint": "medium",
+          "applies_to": "商品页信息层级与规格区",
+          "rule": "价格（含 VAT）、配送时效、退货窗口与保修要在商品页首屏或首屏下方可见；规格用表格横排容量、功率、电压、尺寸、噪音。",
+          "why": "英国买家把\"总价 / 什么时候到 / 能不能退\"当作决定是否继续看的三件事；这三项埋在 FAQ 里，跳出率就会上去。",
+          "fix": "首屏下方放四宫格：Price incl. VAT / Delivery / 14-day returns / 2-year warranty；规格用可横向比较的表格。",
+          "signals": [
+            "faq",
+            "specifications",
+            "规格",
+            "参数"
+          ],
+          "source": {
+            "type": "editorial",
+            "title": "团队编辑判断（英国商品页信息层级）",
+            "url": null
+          },
+          "accessed": "2026-11-30",
+          "confidence": "编辑判断"
+        },
+        {
+          "id": "UK-CONT-05",
+          "severity_hint": "high",
+          "applies_to": "标题、卖点、比较页与所有最高级表述",
+          "rule": "best、No.1、world's most 这类最高级必须有可核查证据（测试机构、样本、日期），发布前就要持有书面证据。",
+          "why": "DMCCA 2024 s.226(1) 禁止虚假或误导性信息；CAP Code rule 3.7 要求在发布前持有书面证据；CMA 可依 s.195 直接要求举证，举证不足即可认定该声称不准确。",
+          "fix": "把 best 换成可核对参数（1800 W、1.7 L、58 dB）；确需最高级时写清依据（Which? Best Buy 2026，测试日期 2026-03）。",
+          "signals": [
+            "best",
+            "no.1",
+            "number 1",
+            "world's",
+            "most powerful",
+            "guaranteed",
+            "100%",
+            "第一"
+          ],
+          "source": {
+            "type": "official",
+            "title": "DMCCA 2024 s.226(1)；CAP Code rule 3.7",
+            "url": "https://www.asa.org.uk/type/non_broadcast/code_section/03.html"
+          },
+          "accessed": "2026-11-30",
+          "confidence": "已核实"
+        }
+      ]
+    }
+  ]
+}
