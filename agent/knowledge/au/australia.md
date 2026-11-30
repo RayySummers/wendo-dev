@@ -88,7 +88,7 @@
 | 双写 L | cancelled, travelling, counsellor | canceled, traveling, counselor |
 | 词汇选择 | flat, lift, petrol, bonnet | apartment, elevator, gas, hood |
 | 词汇选择 | football, maths, post | soccer, math, mail |
-| 拼写差异 | program, defence, licence (n.) | program, defense, license |
+| 拼写差异 | program, defence, licence (n.) | programme, defense, license |
 | 过去分词 | learnt, spelt, burnt | learned, spelled, burned |
 
 ### 拼写差异

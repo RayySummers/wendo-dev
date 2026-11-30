@@ -20,8 +20,8 @@
           "severity_hint": "medium",
           "applies_to": "全部页面的标题、卖点、规格与条款",
           "rule": "面向澳大利亚市场的文案统一用澳式拼写（以 Macquarie Dictionary 为准），不得英美混用。",
-          "why": "澳大利亚拼写以英式为基础并已本土化：-our / -re / -ise / 双写 L 是标准。program 与 analog 两种写法在本地都用（Macquarie 以 -og 为首选，政府 Style Manual 也用 program），不作硬性判据，但同一份文案必须前后一致。混用 -or 与 -our 会让本地读者觉得是没校对过的机翻稿。",
-          "fix": "统一 colour / centre / organise / catalogue / cancelled / travelling / defence / licence(n.)；program / analogue 这类两可词保持全文一致即可。",
+          "why": "澳大利亚拼写以英式为基础并已本土化：-our / -re / -ise / 双写 L 是标准。program 是澳大利亚政府与 Macquarie Dictionary 的首选拼写（Style Manual 亦用 program），programme 属英式写法，在澳大利亚不用；analog 同样是澳式首选。混用 -or 与 -our 会让本地读者觉得是没校对过的机翻稿。",
+          "fix": "统一 colour / centre / organise / catalogue / cancelled / travelling / defence / licence(n.)；program 不写 programme，analog 不写 analogue。",
           "signals": [
             "color",
             "center",
@@ -32,7 +32,8 @@
             "personalize",
             "customize",
             "favor",
-            "behavior"
+            "behavior",
+            "programme"
           ],
           "source": {
             "type": "internal",

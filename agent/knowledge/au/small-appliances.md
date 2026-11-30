@@ -72,7 +72,7 @@
 ## 7. 语言（AU-LANG-01~05）
 
 - **[佐证] 澳式拼写与用词**：以 Macquarie Dictionary 为准——colour / centre / organise /
-  catalogue / defence / licence(n.)；program / analogue 两种写法都在用，保持全文一致即可。
+  catalogue / defence / licence(n.)；program（不写 programme）、analog（不写 analogue）是澳式首选。
   用 mobile、lift、torch、biscuit，避免 cell phone / elevator。
 - **[编辑判断] 直译品类词**：Health Pot → glass kettle，Stew Cooker → slow cooker，
   Food Menu → Recipes；直译词不进搜索词。
